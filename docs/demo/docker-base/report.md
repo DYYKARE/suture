@@ -260,7 +260,7 @@ Baseline before any change: smoke passed (2.93s).
  EXPOSE 8080
 ```
 
-## Deferred
+## Deferred at plan time
 
 | package | version | findings | why |
 |---|---|---|---|

@@ -403,7 +403,7 @@ FAILED (errors=1)
  # left over from an auth experiment, nothing imports it any more
 ```
 
-## Deferred
+## Deferred at plan time
 
 | package | version | findings | why |
 |---|---|---|---|

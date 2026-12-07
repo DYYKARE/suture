@@ -286,7 +286,7 @@ Baseline before any change: install passed (6.52s), tests passed (2.29s).
  }
 ```
 
-## Deferred
+## Deferred at plan time
 
 | package | version | findings | why |
 |---|---|---|---|
