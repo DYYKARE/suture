@@ -1,0 +1,1433 @@
+{
+  "tool": {
+    "name": "suture",
+    "version": "0.1.0"
+  },
+  "generated": "2026-12-07T17:47:48Z",
+  "project": "docker-base-demo",
+  "mode": "online",
+  "statement": "SUTURE is defensive remediation tooling. It contains no exploit code and does not attempt exploitation; 'reachable' means an import path exists, not that an attack was performed.",
+  "summary": {
+    "components": 12,
+    "findings": 26,
+    "by_priority": {
+      "P1": 9,
+      "P2": 14,
+      "P3": 3,
+      "P4": 0
+    },
+    "in_kev": 0,
+    "reach": {
+      "imported": 0,
+      "indirect": 0,
+      "unknown": 26,
+      "not-imported": 0
+    },
+    "scan_seconds": 13.13,
+    "groups_planned": 1,
+    "deferred": 1,
+    "groups_kept": 1,
+    "groups_rolled_back": 0,
+    "apply_seconds": 15.44,
+    "aborted": "",
+    "findings_fixed": 26,
+    "findings_remaining": 0,
+    "new_findings_introduced": 0
+  },
+  "notes": [
+    "CISA KEV catalog 2026.12.04 (1814 entries)"
+  ],
+  "images": {
+    "alpine:3.14.0": {
+      "os": "alpine",
+      "version_id": "3.14.0",
+      "ecosystem": "Alpine:v3.14",
+      "pretty": "Alpine Linux v3.14",
+      "package_count": 11
+    }
+  },
+  "findings": [
+    {
+      "id": "CVE-2021-3711",
+      "ids": [
+        "ALPINE-CVE-2021-3711"
+      ],
+      "cves": [
+        "CVE-2021-3711"
+      ],
+      "summary": "In order to decrypt SM2 encrypted data an application is expected to call the API function EVP_PKEY_decrypt(). Typically an application will",
+      "ecosystem": "Alpine:v3.14",
+      "package": "openssl",
+      "version": "1.1.1k-r0",
+      "source": "Dockerfile",
+      "purl": "pkg:apk/alpine/openssl@1.1.1k-r0",
+      "direct": false,
+      "kind": "os-package",
+      "severity": {
+        "score": 9.8,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.88583,
+        "percentile": 0.99774,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "unknown",
+        "detail": "operating system package in the container image; import scanning does not apply",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 91,
+      "priority": "P1",
+      "explanation": [
+        "Severity: CVSS base 9.8 (Critical) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H, 39 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 88.58% chance of exploitation activity in the next 30 days (higher than 100% of all scored CVEs), 35.0 of 35 points.",
+        "Reachability (unknown): operating system package in the container image; import scanning does not apply, 7 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 91/100, P1: fix now."
+      ],
+      "fixed_in": [
+        "1.1.1l-r0"
+      ],
+      "image": "alpine:3.14.0"
+    },
+    {
+      "id": "CVE-2022-37434",
+      "ids": [
+        "ALPINE-CVE-2022-37434"
+      ],
+      "cves": [
+        "CVE-2022-37434"
+      ],
+      "summary": "zlib through 1.2.12 has a heap-based buffer over-read or buffer overflow in inflate in inflate.c via a large gzip header extra field. NOTE:",
+      "ecosystem": "Alpine:v3.14",
+      "package": "zlib",
+      "version": "1.2.11-r3",
+      "source": "Dockerfile",
+      "purl": "pkg:apk/alpine/zlib@1.2.11-r3",
+      "direct": false,
+      "kind": "os-package",
+      "severity": {
+        "score": 9.8,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.19243,
+        "percentile": 0.97421,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "unknown",
+        "detail": "operating system package in the container image; import scanning does not apply",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 90,
+      "priority": "P1",
+      "explanation": [
+        "Severity: CVSS base 9.8 (Critical) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H, 39 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 19.24% chance of exploitation activity in the next 30 days (higher than 97% of all scored CVEs), 33.7 of 35 points.",
+        "Reachability (unknown): operating system package in the container image; import scanning does not apply, 7 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 90/100, P1: fix now."
+      ],
+      "fixed_in": [
+        "1.2.12-r2"
+      ],
+      "image": "alpine:3.14.0"
+    },
+    {
+      "id": "CVE-2022-0778",
+      "ids": [
+        "ALPINE-CVE-2022-0778"
+      ],
+      "cves": [
+        "CVE-2022-0778"
+      ],
+      "summary": "The BN_mod_sqrt() function, which computes a modular square root, contains a bug that can cause it to loop forever for non-prime moduli. Int",
+      "ecosystem": "Alpine:v3.14",
+      "package": "libretls",
+      "version": "3.3.3-r0",
+      "source": "Dockerfile",
+      "purl": "pkg:apk/alpine/libretls@3.3.3-r0",
+      "direct": false,
+      "kind": "os-package",
+      "severity": {
+        "score": 7.5,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.73188,
+        "percentile": 0.99467,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "unknown",
+        "detail": "operating system package in the container image; import scanning does not apply",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 82,
+      "priority": "P1",
+      "explanation": [
+        "Severity: CVSS base 7.5 (High) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H, 30 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 73.19% chance of exploitation activity in the next 30 days (higher than 99% of all scored CVEs), 35.0 of 35 points.",
+        "Reachability (unknown): operating system package in the container image; import scanning does not apply, 7 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 82/100, P1: fix now."
+      ],
+      "fixed_in": [
+        "3.3.3p1-r3"
+      ],
+      "image": "alpine:3.14.0"
+    },
+    {
+      "id": "CVE-2021-3712",
+      "ids": [
+        "ALPINE-CVE-2021-3712"
+      ],
+      "cves": [
+        "CVE-2021-3712"
+      ],
+      "summary": "ASN.1 strings are represented internally within OpenSSL as an ASN1_STRING structure which contains a buffer holding the string data and a fi",
+      "ecosystem": "Alpine:v3.14",
+      "package": "openssl",
+      "version": "1.1.1k-r0",
+      "source": "Dockerfile",
+      "purl": "pkg:apk/alpine/openssl@1.1.1k-r0",
+      "direct": false,
+      "kind": "os-package",
+      "severity": {
+        "score": 7.4,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.48084,
+        "percentile": 0.9889,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "unknown",
+        "detail": "operating system package in the container image; import scanning does not apply",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 82,
+      "priority": "P1",
+      "explanation": [
+        "Severity: CVSS base 7.4 (High) computed from CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:H, 30 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 48.08% chance of exploitation activity in the next 30 days (higher than 99% of all scored CVEs), 35.0 of 35 points.",
+        "Reachability (unknown): operating system package in the container image; import scanning does not apply, 7 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 82/100, P1: fix now."
+      ],
+      "fixed_in": [
+        "1.1.1l-r0"
+      ],
+      "image": "alpine:3.14.0"
+    },
+    {
+      "id": "CVE-2022-0778",
+      "ids": [
+        "ALPINE-CVE-2022-0778"
+      ],
+      "cves": [
+        "CVE-2022-0778"
+      ],
+      "summary": "The BN_mod_sqrt() function, which computes a modular square root, contains a bug that can cause it to loop forever for non-prime moduli. Int",
+      "ecosystem": "Alpine:v3.14",
+      "package": "openssl",
+      "version": "1.1.1k-r0",
+      "source": "Dockerfile",
+      "purl": "pkg:apk/alpine/openssl@1.1.1k-r0",
+      "direct": false,
+      "kind": "os-package",
+      "severity": {
+        "score": 7.5,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.73188,
+        "percentile": 0.99467,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "unknown",
+        "detail": "operating system package in the container image; import scanning does not apply",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 82,
+      "priority": "P1",
+      "explanation": [
+        "Severity: CVSS base 7.5 (High) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H, 30 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 73.19% chance of exploitation activity in the next 30 days (higher than 99% of all scored CVEs), 35.0 of 35 points.",
+        "Reachability (unknown): operating system package in the container image; import scanning does not apply, 7 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 82/100, P1: fix now."
+      ],
+      "fixed_in": [
+        "1.1.1n-r0"
+      ],
+      "image": "alpine:3.14.0"
+    },
+    {
+      "id": "CVE-2022-4450",
+      "ids": [
+        "ALPINE-CVE-2022-4450"
+      ],
+      "cves": [
+        "CVE-2022-4450"
+      ],
+      "summary": "The function PEM_read_bio_ex() reads a PEM file from a BIO and parses and\ndecodes the \"name\" (e.g. \"CERTIFICATE\"), any header data and the p",
+      "ecosystem": "Alpine:v3.14",
+      "package": "openssl",
+      "version": "1.1.1k-r0",
+      "source": "Dockerfile",
+      "purl": "pkg:apk/alpine/openssl@1.1.1k-r0",
+      "direct": false,
+      "kind": "os-package",
+      "severity": {
+        "score": 7.5,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.288,
+        "percentile": 0.98199,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "unknown",
+        "detail": "operating system package in the container image; import scanning does not apply",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 82,
+      "priority": "P1",
+      "explanation": [
+        "Severity: CVSS base 7.5 (High) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H, 30 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 28.80% chance of exploitation activity in the next 30 days (higher than 98% of all scored CVEs), 35.0 of 35 points.",
+        "Reachability (unknown): operating system package in the container image; import scanning does not apply, 7 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 82/100, P1: fix now."
+      ],
+      "fixed_in": [
+        "1.1.1t-r0"
+      ],
+      "image": "alpine:3.14.0"
+    },
+    {
+      "id": "CVE-2023-0286",
+      "ids": [
+        "ALPINE-CVE-2023-0286"
+      ],
+      "cves": [
+        "CVE-2023-0286"
+      ],
+      "summary": "There is a type confusion vulnerability relating to X.400 address processing\ninside an X.509 GeneralName. X.400 addresses were parsed as an",
+      "ecosystem": "Alpine:v3.14",
+      "package": "openssl",
+      "version": "1.1.1k-r0",
+      "source": "Dockerfile",
+      "purl": "pkg:apk/alpine/openssl@1.1.1k-r0",
+      "direct": false,
+      "kind": "os-package",
+      "severity": {
+        "score": 7.4,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.61757,
+        "percentile": 0.99194,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "unknown",
+        "detail": "operating system package in the container image; import scanning does not apply",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 82,
+      "priority": "P1",
+      "explanation": [
+        "Severity: CVSS base 7.4 (High) computed from CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:H, 30 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 61.76% chance of exploitation activity in the next 30 days (higher than 99% of all scored CVEs), 35.0 of 35 points.",
+        "Reachability (unknown): operating system package in the container image; import scanning does not apply, 7 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 82/100, P1: fix now."
+      ],
+      "fixed_in": [
+        "1.1.1t-r0"
+      ],
+      "image": "alpine:3.14.0"
+    },
+    {
+      "id": "CVE-2018-25032",
+      "ids": [
+        "ALPINE-CVE-2018-25032"
+      ],
+      "cves": [
+        "CVE-2018-25032"
+      ],
+      "summary": "zlib before 1.2.12 allows memory corruption when deflating (i.e., when compressing) if the input has many distant matches.",
+      "ecosystem": "Alpine:v3.14",
+      "package": "zlib",
+      "version": "1.2.11-r3",
+      "source": "Dockerfile",
+      "purl": "pkg:apk/alpine/zlib@1.2.11-r3",
+      "direct": false,
+      "kind": "os-package",
+      "severity": {
+        "score": 7.5,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.51733,
+        "percentile": 0.98977,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "unknown",
+        "detail": "operating system package in the container image; import scanning does not apply",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 82,
+      "priority": "P1",
+      "explanation": [
+        "Severity: CVSS base 7.5 (High) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H, 30 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 51.73% chance of exploitation activity in the next 30 days (higher than 99% of all scored CVEs), 35.0 of 35 points.",
+        "Reachability (unknown): operating system package in the container image; import scanning does not apply, 7 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 82/100, P1: fix now."
+      ],
+      "fixed_in": [
+        "1.2.12-r0"
+      ],
+      "image": "alpine:3.14.0"
+    },
+    {
+      "id": "CVE-2022-4304",
+      "ids": [
+        "ALPINE-CVE-2022-4304"
+      ],
+      "cves": [
+        "CVE-2022-4304"
+      ],
+      "summary": "A timing based side channel exists in the OpenSSL RSA Decryption implementation\nwhich could be sufficient to recover a plaintext across a ne",
+      "ecosystem": "Alpine:v3.14",
+      "package": "openssl",
+      "version": "1.1.1k-r0",
+      "source": "Dockerfile",
+      "purl": "pkg:apk/alpine/openssl@1.1.1k-r0",
+      "direct": false,
+      "kind": "os-package",
+      "severity": {
+        "score": 5.9,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.23509,
+        "percentile": 0.97862,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "unknown",
+        "detail": "operating system package in the container image; import scanning does not apply",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 76,
+      "priority": "P1",
+      "explanation": [
+        "Severity: CVSS base 5.9 (Medium) computed from CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N, 24 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 23.51% chance of exploitation activity in the next 30 days (higher than 98% of all scored CVEs), 35.0 of 35 points.",
+        "Reachability (unknown): operating system package in the container image; import scanning does not apply, 7 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 76/100, P1: fix now."
+      ],
+      "fixed_in": [
+        "1.1.1t-r0"
+      ],
+      "image": "alpine:3.14.0"
+    },
+    {
+      "id": "CVE-2021-36159",
+      "ids": [
+        "ALPINE-CVE-2021-36159"
+      ],
+      "cves": [
+        "CVE-2021-36159"
+      ],
+      "summary": "libfetch before 2021-07-26, as used in apk-tools, xbps, and other products, mishandles numeric strings for the FTP and HTTP protocols. The F",
+      "ecosystem": "Alpine:v3.14",
+      "package": "apk-tools",
+      "version": "2.12.5-r1",
+      "source": "Dockerfile",
+      "purl": "pkg:apk/alpine/apk-tools@2.12.5-r1",
+      "direct": false,
+      "kind": "os-package",
+      "severity": {
+        "score": 9.1,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.02637,
+        "percentile": 0.8611,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "unknown",
+        "detail": "operating system package in the container image; import scanning does not apply",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 58,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 9.1 (Critical) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H, 36 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 2.64% chance of exploitation activity in the next 30 days (higher than 86% of all scored CVEs), 4.6 of 35 points.",
+        "Reachability (unknown): operating system package in the container image; import scanning does not apply, 7 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 58/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "2.12.6-r0"
+      ],
+      "image": "alpine:3.14.0"
+    },
+    {
+      "id": "CVE-2022-28391",
+      "ids": [
+        "ALPINE-CVE-2022-28391"
+      ],
+      "cves": [
+        "CVE-2022-28391"
+      ],
+      "summary": "BusyBox through 1.35.0 allows remote attackers to execute arbitrary code if netstat is used to print a DNS PTR record's value to a VT compat",
+      "ecosystem": "Alpine:v3.14",
+      "package": "busybox",
+      "version": "1.33.1-r2",
+      "source": "Dockerfile",
+      "purl": "pkg:apk/alpine/busybox@1.33.1-r2",
+      "direct": false,
+      "kind": "os-package",
+      "severity": {
+        "score": 8.8,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.03521,
+        "percentile": 0.89622,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "unknown",
+        "detail": "operating system package in the container image; import scanning does not apply",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 58,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 8.8 (High) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H, 35 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 3.52% chance of exploitation activity in the next 30 days (higher than 90% of all scored CVEs), 6.2 of 35 points.",
+        "Reachability (unknown): operating system package in the container image; import scanning does not apply, 7 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 58/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "1.33.1-r7"
+      ],
+      "image": "alpine:3.14.0"
+    },
+    {
+      "id": "CVE-2023-0215",
+      "ids": [
+        "ALPINE-CVE-2023-0215"
+      ],
+      "cves": [
+        "CVE-2023-0215"
+      ],
+      "summary": "The public API function BIO_new_NDEF is a helper function used for streaming\nASN.1 data via a BIO. It is primarily used internally to OpenSS",
+      "ecosystem": "Alpine:v3.14",
+      "package": "openssl",
+      "version": "1.1.1k-r0",
+      "source": "Dockerfile",
+      "purl": "pkg:apk/alpine/openssl@1.1.1k-r0",
+      "direct": false,
+      "kind": "os-package",
+      "severity": {
+        "score": 7.5,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.05253,
+        "percentile": 0.92784,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "unknown",
+        "detail": "operating system package in the container image; import scanning does not apply",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 56,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 7.5 (High) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H, 30 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 5.25% chance of exploitation activity in the next 30 days (higher than 93% of all scored CVEs), 9.2 of 35 points.",
+        "Reachability (unknown): operating system package in the container image; import scanning does not apply, 7 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 56/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "1.1.1t-r0"
+      ],
+      "image": "alpine:3.14.0"
+    },
+    {
+      "id": "CVE-2023-0464",
+      "ids": [
+        "ALPINE-CVE-2023-0464"
+      ],
+      "cves": [
+        "CVE-2023-0464"
+      ],
+      "summary": "A security vulnerability has been identified in all supported versions\n\nof OpenSSL related to the verification of X.509 certificate chains\nt",
+      "ecosystem": "Alpine:v3.14",
+      "package": "openssl",
+      "version": "1.1.1k-r0",
+      "source": "Dockerfile",
+      "purl": "pkg:apk/alpine/openssl@1.1.1k-r0",
+      "direct": false,
+      "kind": "os-package",
+      "severity": {
+        "score": 7.5,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.03985,
+        "percentile": 0.90837,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "unknown",
+        "detail": "operating system package in the container image; import scanning does not apply",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 54,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 7.5 (High) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H, 30 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 3.98% chance of exploitation activity in the next 30 days (higher than 91% of all scored CVEs), 7.0 of 35 points.",
+        "Reachability (unknown): operating system package in the container image; import scanning does not apply, 7 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 54/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "1.1.1t-r1"
+      ],
+      "image": "alpine:3.14.0"
+    },
+    {
+      "id": "CVE-2021-42378",
+      "ids": [
+        "ALPINE-CVE-2021-42378"
+      ],
+      "cves": [
+        "CVE-2021-42378"
+      ],
+      "summary": "A use-after-free in Busybox's awk applet leads to denial of service and possibly code execution when processing a crafted awk pattern in the",
+      "ecosystem": "Alpine:v3.14",
+      "package": "busybox",
+      "version": "1.33.1-r2",
+      "source": "Dockerfile",
+      "purl": "pkg:apk/alpine/busybox@1.33.1-r2",
+      "direct": false,
+      "kind": "os-package",
+      "severity": {
+        "score": 7.2,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.02756,
+        "percentile": 0.86755,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "unknown",
+        "detail": "operating system package in the container image; import scanning does not apply",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 51,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 7.2 (High) computed from CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H, 29 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 2.76% chance of exploitation activity in the next 30 days (higher than 87% of all scored CVEs), 4.8 of 35 points.",
+        "Reachability (unknown): operating system package in the container image; import scanning does not apply, 7 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 51/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "1.33.1-r6"
+      ],
+      "image": "alpine:3.14.0"
+    },
+    {
+      "id": "CVE-2021-42379",
+      "ids": [
+        "ALPINE-CVE-2021-42379"
+      ],
+      "cves": [
+        "CVE-2021-42379"
+      ],
+      "summary": "A use-after-free in Busybox's awk applet leads to denial of service and possibly code execution when processing a crafted awk pattern in the",
+      "ecosystem": "Alpine:v3.14",
+      "package": "busybox",
+      "version": "1.33.1-r2",
+      "source": "Dockerfile",
+      "purl": "pkg:apk/alpine/busybox@1.33.1-r2",
+      "direct": false,
+      "kind": "os-package",
+      "severity": {
+        "score": 7.2,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.02795,
+        "percentile": 0.86937,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "unknown",
+        "detail": "operating system package in the container image; import scanning does not apply",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 51,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 7.2 (High) computed from CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H, 29 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 2.79% chance of exploitation activity in the next 30 days (higher than 87% of all scored CVEs), 4.9 of 35 points.",
+        "Reachability (unknown): operating system package in the container image; import scanning does not apply, 7 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 51/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "1.33.1-r6"
+      ],
+      "image": "alpine:3.14.0"
+    },
+    {
+      "id": "CVE-2021-42380",
+      "ids": [
+        "ALPINE-CVE-2021-42380"
+      ],
+      "cves": [
+        "CVE-2021-42380"
+      ],
+      "summary": "A use-after-free in Busybox's awk applet leads to denial of service and possibly code execution when processing a crafted awk pattern in the",
+      "ecosystem": "Alpine:v3.14",
+      "package": "busybox",
+      "version": "1.33.1-r2",
+      "source": "Dockerfile",
+      "purl": "pkg:apk/alpine/busybox@1.33.1-r2",
+      "direct": false,
+      "kind": "os-package",
+      "severity": {
+        "score": 7.2,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.03087,
+        "percentile": 0.88161,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "unknown",
+        "detail": "operating system package in the container image; import scanning does not apply",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 51,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 7.2 (High) computed from CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H, 29 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 3.09% chance of exploitation activity in the next 30 days (higher than 88% of all scored CVEs), 5.4 of 35 points.",
+        "Reachability (unknown): operating system package in the container image; import scanning does not apply, 7 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 51/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "1.33.1-r6"
+      ],
+      "image": "alpine:3.14.0"
+    },
+    {
+      "id": "CVE-2021-42381",
+      "ids": [
+        "ALPINE-CVE-2021-42381"
+      ],
+      "cves": [
+        "CVE-2021-42381"
+      ],
+      "summary": "A use-after-free in Busybox's awk applet leads to denial of service and possibly code execution when processing a crafted awk pattern in the",
+      "ecosystem": "Alpine:v3.14",
+      "package": "busybox",
+      "version": "1.33.1-r2",
+      "source": "Dockerfile",
+      "purl": "pkg:apk/alpine/busybox@1.33.1-r2",
+      "direct": false,
+      "kind": "os-package",
+      "severity": {
+        "score": 7.2,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.02795,
+        "percentile": 0.86938,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "unknown",
+        "detail": "operating system package in the container image; import scanning does not apply",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 51,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 7.2 (High) computed from CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H, 29 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 2.79% chance of exploitation activity in the next 30 days (higher than 87% of all scored CVEs), 4.9 of 35 points.",
+        "Reachability (unknown): operating system package in the container image; import scanning does not apply, 7 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 51/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "1.33.1-r6"
+      ],
+      "image": "alpine:3.14.0"
+    },
+    {
+      "id": "CVE-2021-42382",
+      "ids": [
+        "ALPINE-CVE-2021-42382"
+      ],
+      "cves": [
+        "CVE-2021-42382"
+      ],
+      "summary": "A use-after-free in Busybox's awk applet leads to denial of service and possibly code execution when processing a crafted awk pattern in the",
+      "ecosystem": "Alpine:v3.14",
+      "package": "busybox",
+      "version": "1.33.1-r2",
+      "source": "Dockerfile",
+      "purl": "pkg:apk/alpine/busybox@1.33.1-r2",
+      "direct": false,
+      "kind": "os-package",
+      "severity": {
+        "score": 7.2,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.02756,
+        "percentile": 0.86756,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "unknown",
+        "detail": "operating system package in the container image; import scanning does not apply",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 51,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 7.2 (High) computed from CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H, 29 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 2.76% chance of exploitation activity in the next 30 days (higher than 87% of all scored CVEs), 4.8 of 35 points.",
+        "Reachability (unknown): operating system package in the container image; import scanning does not apply, 7 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 51/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "1.33.1-r6"
+      ],
+      "image": "alpine:3.14.0"
+    },
+    {
+      "id": "CVE-2021-42384",
+      "ids": [
+        "ALPINE-CVE-2021-42384"
+      ],
+      "cves": [
+        "CVE-2021-42384"
+      ],
+      "summary": "A use-after-free in Busybox's awk applet leads to denial of service and possibly code execution when processing a crafted awk pattern in the",
+      "ecosystem": "Alpine:v3.14",
+      "package": "busybox",
+      "version": "1.33.1-r2",
+      "source": "Dockerfile",
+      "purl": "pkg:apk/alpine/busybox@1.33.1-r2",
+      "direct": false,
+      "kind": "os-package",
+      "severity": {
+        "score": 7.2,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.02756,
+        "percentile": 0.86756,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "unknown",
+        "detail": "operating system package in the container image; import scanning does not apply",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 51,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 7.2 (High) computed from CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H, 29 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 2.76% chance of exploitation activity in the next 30 days (higher than 87% of all scored CVEs), 4.8 of 35 points.",
+        "Reachability (unknown): operating system package in the container image; import scanning does not apply, 7 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 51/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "1.33.1-r6"
+      ],
+      "image": "alpine:3.14.0"
+    },
+    {
+      "id": "CVE-2021-42385",
+      "ids": [
+        "ALPINE-CVE-2021-42385"
+      ],
+      "cves": [
+        "CVE-2021-42385"
+      ],
+      "summary": "A use-after-free in Busybox's awk applet leads to denial of service and possibly code execution when processing a crafted awk pattern in the",
+      "ecosystem": "Alpine:v3.14",
+      "package": "busybox",
+      "version": "1.33.1-r2",
+      "source": "Dockerfile",
+      "purl": "pkg:apk/alpine/busybox@1.33.1-r2",
+      "direct": false,
+      "kind": "os-package",
+      "severity": {
+        "score": 7.2,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.02795,
+        "percentile": 0.86938,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "unknown",
+        "detail": "operating system package in the container image; import scanning does not apply",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 51,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 7.2 (High) computed from CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H, 29 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 2.79% chance of exploitation activity in the next 30 days (higher than 87% of all scored CVEs), 4.9 of 35 points.",
+        "Reachability (unknown): operating system package in the container image; import scanning does not apply, 7 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 51/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "1.33.1-r6"
+      ],
+      "image": "alpine:3.14.0"
+    },
+    {
+      "id": "CVE-2021-42386",
+      "ids": [
+        "ALPINE-CVE-2021-42386"
+      ],
+      "cves": [
+        "CVE-2021-42386"
+      ],
+      "summary": "A use-after-free in Busybox's awk applet leads to denial of service and possibly code execution when processing a crafted awk pattern in the",
+      "ecosystem": "Alpine:v3.14",
+      "package": "busybox",
+      "version": "1.33.1-r2",
+      "source": "Dockerfile",
+      "purl": "pkg:apk/alpine/busybox@1.33.1-r2",
+      "direct": false,
+      "kind": "os-package",
+      "severity": {
+        "score": 7.2,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.02756,
+        "percentile": 0.86755,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "unknown",
+        "detail": "operating system package in the container image; import scanning does not apply",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 51,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 7.2 (High) computed from CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H, 29 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 2.76% chance of exploitation activity in the next 30 days (higher than 87% of all scored CVEs), 4.8 of 35 points.",
+        "Reachability (unknown): operating system package in the container image; import scanning does not apply, 7 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 51/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "1.33.1-r6"
+      ],
+      "image": "alpine:3.14.0"
+    },
+    {
+      "id": "CVE-2021-42383",
+      "ids": [
+        "ALPINE-CVE-2021-42383"
+      ],
+      "cves": [
+        "CVE-2021-42383"
+      ],
+      "summary": "A use-after-free in Busybox's awk applet leads to denial of service and possibly code execution when processing a crafted awk pattern in the",
+      "ecosystem": "Alpine:v3.14",
+      "package": "busybox",
+      "version": "1.33.1-r2",
+      "source": "Dockerfile",
+      "purl": "pkg:apk/alpine/busybox@1.33.1-r2",
+      "direct": false,
+      "kind": "os-package",
+      "severity": {
+        "score": 7.2,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.02215,
+        "percentile": 0.83283,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "unknown",
+        "detail": "operating system package in the container image; import scanning does not apply",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 50,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 7.2 (High) computed from CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H, 29 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 2.21% chance of exploitation activity in the next 30 days (higher than 83% of all scored CVEs), 3.9 of 35 points.",
+        "Reachability (unknown): operating system package in the container image; import scanning does not apply, 7 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 50/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "1.33.1-r6"
+      ],
+      "image": "alpine:3.14.0"
+    },
+    {
+      "id": "CVE-2022-2097",
+      "ids": [
+        "ALPINE-CVE-2022-2097"
+      ],
+      "cves": [
+        "CVE-2022-2097"
+      ],
+      "summary": "AES OCB mode for 32-bit x86 platforms using the AES-NI assembly optimised implementation will not encrypt the entirety of the data under som",
+      "ecosystem": "Alpine:v3.14",
+      "package": "openssl",
+      "version": "1.1.1k-r0",
+      "source": "Dockerfile",
+      "purl": "pkg:apk/alpine/openssl@1.1.1k-r0",
+      "direct": false,
+      "kind": "os-package",
+      "severity": {
+        "score": 5.3,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.0494,
+        "percentile": 0.92408,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "unknown",
+        "detail": "operating system package in the container image; import scanning does not apply",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 47,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 5.3 (Medium) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N, 21 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 4.94% chance of exploitation activity in the next 30 days (higher than 92% of all scored CVEs), 8.6 of 35 points.",
+        "Reachability (unknown): operating system package in the container image; import scanning does not apply, 7 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 47/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "1.1.1q-r0"
+      ],
+      "image": "alpine:3.14.0"
+    },
+    {
+      "id": "CVE-2023-0465",
+      "ids": [
+        "ALPINE-CVE-2023-0465"
+      ],
+      "cves": [
+        "CVE-2023-0465"
+      ],
+      "summary": "Applications that use a non-default option when verifying certificates may be\nvulnerable to an attack from a malicious CA to circumvent cert",
+      "ecosystem": "Alpine:v3.14",
+      "package": "openssl",
+      "version": "1.1.1k-r0",
+      "source": "Dockerfile",
+      "purl": "pkg:apk/alpine/openssl@1.1.1k-r0",
+      "direct": false,
+      "kind": "os-package",
+      "severity": {
+        "score": 5.3,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.01772,
+        "percentile": 0.78977,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "unknown",
+        "detail": "operating system package in the container image; import scanning does not apply",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 41,
+      "priority": "P3",
+      "explanation": [
+        "Severity: CVSS base 5.3 (Medium) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N, 21 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 1.77% chance of exploitation activity in the next 30 days (higher than 79% of all scored CVEs), 3.1 of 35 points.",
+        "Reachability (unknown): operating system package in the container image; import scanning does not apply, 7 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 41/100, P3: schedule."
+      ],
+      "fixed_in": [
+        "1.1.1t-r2"
+      ],
+      "image": "alpine:3.14.0"
+    },
+    {
+      "id": "CVE-2021-42375",
+      "ids": [
+        "ALPINE-CVE-2021-42375"
+      ],
+      "cves": [
+        "CVE-2021-42375"
+      ],
+      "summary": "An incorrect handling of a special element in Busybox's ash applet leads to denial of service when processing a crafted shell command, due t",
+      "ecosystem": "Alpine:v3.14",
+      "package": "busybox",
+      "version": "1.33.1-r2",
+      "source": "Dockerfile",
+      "purl": "pkg:apk/alpine/busybox@1.33.1-r2",
+      "direct": false,
+      "kind": "os-package",
+      "severity": {
+        "score": 5.5,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00409,
+        "percentile": 0.37315,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "unknown",
+        "detail": "operating system package in the container image; import scanning does not apply",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 40,
+      "priority": "P3",
+      "explanation": [
+        "Severity: CVSS base 5.5 (Medium) computed from CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H, 22 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.41% chance of exploitation activity in the next 30 days (higher than 37% of all scored CVEs), 0.7 of 35 points.",
+        "Reachability (unknown): operating system package in the container image; import scanning does not apply, 7 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 40/100, P3: schedule."
+      ],
+      "fixed_in": [
+        "1.33.1-r5"
+      ],
+      "image": "alpine:3.14.0"
+    },
+    {
+      "id": "CVE-2021-42374",
+      "ids": [
+        "ALPINE-CVE-2021-42374"
+      ],
+      "cves": [
+        "CVE-2021-42374"
+      ],
+      "summary": "An out-of-bounds heap read in Busybox's unlzma applet leads to information leak and denial of service when crafted LZMA-compressed input is",
+      "ecosystem": "Alpine:v3.14",
+      "package": "busybox",
+      "version": "1.33.1-r2",
+      "source": "Dockerfile",
+      "purl": "pkg:apk/alpine/busybox@1.33.1-r2",
+      "direct": false,
+      "kind": "os-package",
+      "severity": {
+        "score": 5.3,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:N/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00628,
+        "percentile": 0.51633,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "unknown",
+        "detail": "operating system package in the container image; import scanning does not apply",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 39,
+      "priority": "P3",
+      "explanation": [
+        "Severity: CVSS base 5.3 (Medium) computed from CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:N/A:H, 21 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.63% chance of exploitation activity in the next 30 days (higher than 52% of all scored CVEs), 1.1 of 35 points.",
+        "Reachability (unknown): operating system package in the container image; import scanning does not apply, 7 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 39/100, P3: schedule."
+      ],
+      "fixed_in": [
+        "1.33.1-r4"
+      ],
+      "image": "alpine:3.14.0"
+    }
+  ],
+  "plan": {
+    "groups": [
+      {
+        "id": "G1",
+        "title": "base image library/alpine:3.14.0 -> 3.14.10",
+        "risk": "low",
+        "kind": "base-image",
+        "changes": [
+          {
+            "ecosystem": "docker",
+            "package": "library/alpine",
+            "source": "Dockerfile",
+            "line": 2,
+            "current": "3.14.0",
+            "target": "3.14.10",
+            "bump": "patch",
+            "clears": [],
+            "remaining": [],
+            "reason": "newest tag in the same version line and variant; OS package fixes are measured by rescanning the new image",
+            "spec": "alpine:3.14.0",
+            "mode": "pin"
+          }
+        ],
+        "fallback": null,
+        "diff": "--- a/Dockerfile\n+++ b/Dockerfile\n@@ -1,5 +1,5 @@\n # Old Alpine base on purpose: a SUTURE demo target.\n-FROM alpine:3.14.0\n+FROM alpine:3.14.10\n RUN apk add --no-cache busybox-extras \\\n     && mkdir -p /www && echo ok > /www/health\n EXPOSE 8080\n",
+        "score": 91
+      }
+    ],
+    "deferred": [
+      {
+        "package": "library/alpine",
+        "version": "3.14.0",
+        "findings": [
+          "CVE-2021-3711",
+          "CVE-2022-37434",
+          "CVE-2022-0778",
+          "CVE-2021-3712",
+          "CVE-2022-0778",
+          "CVE-2022-4450",
+          "CVE-2023-0286",
+          "CVE-2018-25032",
+          "CVE-2022-4304",
+          "CVE-2021-36159",
+          "CVE-2022-28391",
+          "CVE-2023-0215",
+          "CVE-2023-0464",
+          "CVE-2021-42378",
+          "CVE-2021-42379",
+          "CVE-2021-42380",
+          "CVE-2021-42381",
+          "CVE-2021-42382",
+          "CVE-2021-42384",
+          "CVE-2021-42385",
+          "CVE-2021-42386",
+          "CVE-2021-42383",
+          "CVE-2022-2097",
+          "CVE-2023-0465",
+          "CVE-2021-42375",
+          "CVE-2021-42374"
+        ],
+        "source": "Dockerfile",
+        "reason": "newer release line 3.25.0 exists; changing release line is outside the tag family and needs a human decision. This line is end of life since 2023-05-01, so that move is the real fix"
+      }
+    ],
+    "notes": [
+      "alpine:3.14.0: release line alpine-linux 3.14 reached end of life on 2023-05-01 (endoflife.date). Advisory feeds stop tracking a line after EOL, so a clean rescan inside this line does not mean the image is free of known flaws."
+    ]
+  },
+  "apply": {
+    "workspace_mode": "git",
+    "branch": "suture/remediate-20261207-114733",
+    "baseline": {
+      "ok": true,
+      "steps": [
+        {
+          "name": "smoke",
+          "ok": true,
+          "seconds": 2.93,
+          "detail": "GET /health -> 200",
+          "output": "ok\n"
+        }
+      ],
+      "behaviour_diff": ""
+    },
+    "groups": [
+      {
+        "group": "G1",
+        "title": "base image library/alpine:3.14.0 -> 3.14.10",
+        "risk": "low",
+        "outcome": "kept",
+        "changes": [
+          {
+            "ecosystem": "docker",
+            "package": "library/alpine",
+            "source": "Dockerfile",
+            "line": 2,
+            "current": "3.14.0",
+            "target": "3.14.10",
+            "bump": "patch",
+            "clears": [],
+            "remaining": [],
+            "reason": "newest tag in the same version line and variant; OS package fixes are measured by rescanning the new image",
+            "spec": "alpine:3.14.0",
+            "mode": "pin"
+          }
+        ],
+        "verification": {
+          "ok": true,
+          "steps": [
+            {
+              "name": "smoke",
+              "ok": true,
+              "seconds": 2.16,
+              "detail": "GET /health -> 200",
+              "output": "ok\n"
+            }
+          ],
+          "behaviour_diff": ""
+        },
+        "reason": "",
+        "commit": "e78e7b5",
+        "seconds": 5.68,
+        "files": [
+          "Dockerfile"
+        ],
+        "diff": "--- a/Dockerfile\n+++ b/Dockerfile\n@@ -1,5 +1,5 @@\n # Old Alpine base on purpose: a SUTURE demo target.\n-FROM alpine:3.14.0\n+FROM alpine:3.14.10\n RUN apk add --no-cache busybox-extras \\\n     && mkdir -p /www && echo ok > /www/health\n EXPOSE 8080\n"
+      }
+    ],
+    "written": [],
+    "seconds": 15.44,
+    "note": "",
+    "aborted": ""
+  },
+  "residual_findings": []
+}

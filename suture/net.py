@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -75,18 +76,28 @@ class Fetcher:
             "User-Agent": USER_AGENT, "Accept": "application/json",
             **({"Content-Type": "application/json"} if body else {}),
         })
-        try:
-            with urllib.request.urlopen(req, timeout=self.timeout) as r:  # noqa: S310 (https only, fixed hosts)
-                data = json.loads(r.read().decode("utf-8"))
-        except urllib.error.HTTPError as e:
-            if e.code == 404:
-                data = None
-            else:
-                raise
+        data = self._get_with_retry(req)
         if shape is not None and data is not None:
             data = shape(data)
         self.store(key, f"{method} {url}" + (f" {body.decode()}" if body else ""), data)
         return data
+
+    def _get_with_retry(self, req, attempts: int = 4):
+        """404 means "no data" and is cached as null. 429, 5xx and network errors are retried."""
+        for i in range(attempts):
+            try:
+                with urllib.request.urlopen(req, timeout=self.timeout) as r:  # noqa: S310 (https only, fixed hosts)
+                    return json.loads(r.read().decode("utf-8"))
+            except urllib.error.HTTPError as e:
+                if e.code == 404:
+                    return None
+                if e.code != 429 and e.code < 500 or i == attempts - 1:
+                    raise
+            except (urllib.error.URLError, TimeoutError):
+                if i == attempts - 1:
+                    raise
+            time.sleep(1.5 * 2 ** i)
+        return None
 
     def download(self, url: str, dest: Path) -> Path:
         if self.offline:

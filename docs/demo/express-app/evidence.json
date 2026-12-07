@@ -1,0 +1,1798 @@
+{
+  "tool": {
+    "name": "suture",
+    "version": "0.1.0"
+  },
+  "generated": "2026-12-07T17:46:01Z",
+  "project": "express-demo",
+  "mode": "online",
+  "statement": "SUTURE is defensive remediation tooling. It contains no exploit code and does not attempt exploitation; 'reachable' means an import path exists, not that an attack was performed.",
+  "summary": {
+    "components": 65,
+    "findings": 23,
+    "by_priority": {
+      "P1": 2,
+      "P2": 13,
+      "P3": 8,
+      "P4": 0
+    },
+    "in_kev": 0,
+    "reach": {
+      "imported": 10,
+      "indirect": 13,
+      "unknown": 0,
+      "not-imported": 0
+    },
+    "scan_seconds": 13.61,
+    "groups_planned": 3,
+    "deferred": 6,
+    "groups_kept": 3,
+    "groups_rolled_back": 0,
+    "apply_seconds": 36.22,
+    "aborted": "",
+    "findings_fixed": 21,
+    "findings_remaining": 2,
+    "new_findings_introduced": 0
+  },
+  "notes": [
+    "CISA KEV catalog 2026.12.04 (1814 entries)"
+  ],
+  "images": {},
+  "findings": [
+    {
+      "id": "CVE-2021-23337",
+      "ids": [
+        "CVE-2021-23337",
+        "GHSA-35jh-r3h4-6jhm"
+      ],
+      "cves": [
+        "CVE-2021-23337"
+      ],
+      "summary": "Command Injection in lodash",
+      "ecosystem": "npm",
+      "package": "lodash",
+      "version": "4.17.15",
+      "source": "package-lock.json",
+      "purl": "pkg:npm/lodash@4.17.15",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 7.2,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.20608,
+        "percentile": 0.97593,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "imported",
+        "detail": "imported by first-party code at app.js:4",
+        "evidence": [
+          "app.js:4"
+        ]
+      },
+      "internet_facing": true,
+      "score": 89,
+      "priority": "P1",
+      "explanation": [
+        "Severity: CVSS base 7.2 (High) computed from CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H, 29 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 20.61% chance of exploitation activity in the next 30 days (higher than 98% of all scored CVEs), 35.0 of 35 points.",
+        "Reachability (imported): imported by first-party code at app.js:4, 15 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 89/100, P1: fix now."
+      ],
+      "fixed_in": [
+        "4.17.21"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2022-24999",
+      "ids": [
+        "CVE-2022-24999",
+        "GHSA-hrpp-h998-j3pp"
+      ],
+      "cves": [
+        "CVE-2022-24999"
+      ],
+      "summary": "qs vulnerable to Prototype Pollution",
+      "ecosystem": "npm",
+      "package": "qs",
+      "version": "6.7.0",
+      "source": "package-lock.json",
+      "purl": "pkg:npm/qs@6.7.0",
+      "direct": false,
+      "kind": "package",
+      "severity": {
+        "score": 7.5,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.20035,
+        "percentile": 0.97523,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'express' is imported at app.js:2",
+        "evidence": [
+          "app.js:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 85,
+      "priority": "P1",
+      "explanation": [
+        "Severity: CVSS base 7.5 (High) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H, 30 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 20.04% chance of exploitation activity in the next 30 days (higher than 98% of all scored CVEs), 35.0 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'express' is imported at app.js:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 85/100, P1: fix now."
+      ],
+      "fixed_in": [
+        "6.10.3",
+        "6.2.4",
+        "6.3.3",
+        "6.4.1",
+        "6.5.3",
+        "6.6.1",
+        "6.7.3",
+        "6.8.3",
+        "6.9.7"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2020-8203",
+      "ids": [
+        "CVE-2020-8203",
+        "GHSA-p6mc-m468-83gw"
+      ],
+      "cves": [
+        "CVE-2020-8203"
+      ],
+      "summary": "Prototype Pollution in lodash",
+      "ecosystem": "npm",
+      "package": "lodash",
+      "version": "4.17.15",
+      "source": "package-lock.json",
+      "purl": "pkg:npm/lodash@4.17.15",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 7.4,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.05213,
+        "percentile": 0.92744,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "imported",
+        "detail": "imported by first-party code at app.js:4",
+        "evidence": [
+          "app.js:4"
+        ]
+      },
+      "internet_facing": true,
+      "score": 64,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 7.4 (High) computed from CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:H, 30 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 5.21% chance of exploitation activity in the next 30 days (higher than 93% of all scored CVEs), 9.1 of 35 points.",
+        "Reachability (imported): imported by first-party code at app.js:4, 15 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 64/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "4.17.19"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2026-4800",
+      "ids": [
+        "CVE-2026-4800",
+        "GHSA-r5fr-rjxr-66jc"
+      ],
+      "cves": [
+        "CVE-2026-4800"
+      ],
+      "summary": "lodash vulnerable to Code Injection via `_.template` imports key names",
+      "ecosystem": "npm",
+      "package": "lodash",
+      "version": "4.17.15",
+      "source": "package-lock.json",
+      "purl": "pkg:npm/lodash@4.17.15",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 8.1,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.03067,
+        "percentile": 0.88092,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "imported",
+        "detail": "imported by first-party code at app.js:4",
+        "evidence": [
+          "app.js:4"
+        ]
+      },
+      "internet_facing": true,
+      "score": 63,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 8.1 (High) computed from CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H, 32 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 3.07% chance of exploitation activity in the next 30 days (higher than 88% of all scored CVEs), 5.4 of 35 points.",
+        "Reachability (imported): imported by first-party code at app.js:4, 15 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 63/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "4.18.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2020-28500",
+      "ids": [
+        "CVE-2020-28500",
+        "GHSA-29mw-wpgm-hmr9"
+      ],
+      "cves": [
+        "CVE-2020-28500"
+      ],
+      "summary": "Regular Expression Denial of Service (ReDoS) in lodash",
+      "ecosystem": "npm",
+      "package": "lodash",
+      "version": "4.17.15",
+      "source": "package-lock.json",
+      "purl": "pkg:npm/lodash@4.17.15",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 5.3,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.07424,
+        "percentile": 0.94618,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "imported",
+        "detail": "imported by first-party code at app.js:4",
+        "evidence": [
+          "app.js:4"
+        ]
+      },
+      "internet_facing": true,
+      "score": 59,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 5.3 (Medium) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L, 21 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 7.42% chance of exploitation activity in the next 30 days (higher than 95% of all scored CVEs), 13.0 of 35 points.",
+        "Reachability (imported): imported by first-party code at app.js:4, 15 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 59/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "4.17.21"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2022-23539",
+      "ids": [
+        "CVE-2022-23539",
+        "GHSA-8cf7-32gw-wr33"
+      ],
+      "cves": [
+        "CVE-2022-23539"
+      ],
+      "summary": "jsonwebtoken unrestricted key type could lead to legacy keys usage",
+      "ecosystem": "npm",
+      "package": "jsonwebtoken",
+      "version": "8.5.1",
+      "source": "package-lock.json",
+      "purl": "pkg:npm/jsonwebtoken@8.5.1",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 8.1,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00535,
+        "percentile": 0.46679,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "imported",
+        "detail": "imported by first-party code at app.js:3",
+        "evidence": [
+          "app.js:3"
+        ]
+      },
+      "internet_facing": true,
+      "score": 58,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 8.1 (High) computed from CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N, 32 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.53% chance of exploitation activity in the next 30 days (higher than 47% of all scored CVEs), 0.9 of 35 points.",
+        "Reachability (imported): imported by first-party code at app.js:3, 15 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 58/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "9.0.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2025-13465",
+      "ids": [
+        "CVE-2025-13465",
+        "GHSA-xxjr-mmjv-4gpg"
+      ],
+      "cves": [
+        "CVE-2025-13465"
+      ],
+      "summary": "Lodash has Prototype Pollution Vulnerability in `_.unset`, `_.omit`, and `_.pullAt` functions",
+      "ecosystem": "npm",
+      "package": "lodash",
+      "version": "4.17.15",
+      "source": "package-lock.json",
+      "purl": "pkg:npm/lodash@4.17.15",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 6.5,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+        "cvss4_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:H/SI:H/SA:H/E:P"
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.01823,
+        "percentile": 0.79581,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "imported",
+        "detail": "imported by first-party code at app.js:4",
+        "evidence": [
+          "app.js:4"
+        ]
+      },
+      "internet_facing": true,
+      "score": 54,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 6.5 (Medium) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L, 26 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 1.82% chance of exploitation activity in the next 30 days (higher than 80% of all scored CVEs), 3.2 of 35 points.",
+        "Reachability (imported): imported by first-party code at app.js:4, 15 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 54/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "4.17.23"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2024-45590",
+      "ids": [
+        "CVE-2024-45590",
+        "GHSA-qwcr-r2fm-qrc7"
+      ],
+      "cves": [
+        "CVE-2024-45590"
+      ],
+      "summary": "body-parser vulnerable to denial of service when url encoding is enabled",
+      "ecosystem": "npm",
+      "package": "body-parser",
+      "version": "1.19.0",
+      "source": "package-lock.json",
+      "purl": "pkg:npm/body-parser@1.19.0",
+      "direct": false,
+      "kind": "package",
+      "severity": {
+        "score": 7.5,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "cvss4_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00956,
+        "percentile": 0.6272,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'express' is imported at app.js:2",
+        "evidence": [
+          "app.js:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 52,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 7.5 (High) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H, 30 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.96% chance of exploitation activity in the next 30 days (higher than 63% of all scored CVEs), 1.7 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'express' is imported at app.js:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 52/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "1.20.3"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2022-23540",
+      "ids": [
+        "CVE-2022-23540",
+        "GHSA-qwph-4952-7xr6"
+      ],
+      "cves": [
+        "CVE-2022-23540"
+      ],
+      "summary": "jsonwebtoken vulnerable to signature validation bypass due to insecure default algorithm in jwt.verify()",
+      "ecosystem": "npm",
+      "package": "jsonwebtoken",
+      "version": "8.5.1",
+      "source": "package-lock.json",
+      "purl": "pkg:npm/jsonwebtoken@8.5.1",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 6.4,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:H/A:L",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00583,
+        "percentile": 0.4939,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "imported",
+        "detail": "imported by first-party code at app.js:3",
+        "evidence": [
+          "app.js:3"
+        ]
+      },
+      "internet_facing": true,
+      "score": 52,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 6.4 (Medium) computed from CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:H/A:L, 26 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.58% chance of exploitation activity in the next 30 days (higher than 49% of all scored CVEs), 1.0 of 35 points.",
+        "Reachability (imported): imported by first-party code at app.js:3, 15 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 52/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "9.0.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2024-45296",
+      "ids": [
+        "CVE-2024-45296",
+        "CVE-2026-4867",
+        "GHSA-37ch-88jc-xwx2",
+        "GHSA-9wv6-86v2-598j"
+      ],
+      "cves": [
+        "CVE-2024-45296",
+        "CVE-2026-4867"
+      ],
+      "summary": "path-to-regexp vulnerable to Regular Expression Denial of Service via multiple route parameters",
+      "ecosystem": "npm",
+      "package": "path-to-regexp",
+      "version": "0.1.7",
+      "source": "package-lock.json",
+      "purl": "pkg:npm/path-to-regexp@0.1.7",
+      "direct": false,
+      "kind": "package",
+      "severity": {
+        "score": 7.5,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "cvss4_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:P"
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00932,
+        "percentile": 0.61993,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'express' is imported at app.js:2",
+        "evidence": [
+          "app.js:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 52,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 7.5 (High) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H, 30 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.93% chance of exploitation activity in the next 30 days (higher than 62% of all scored CVEs), 1.6 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'express' is imported at app.js:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 52/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "0.1.10",
+        "0.1.13",
+        "1.9.0",
+        "3.3.0",
+        "6.3.0",
+        "8.0.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2026-111181",
+      "ids": [
+        "CVE-2026-111181",
+        "GHSA-27r3-jxmh-p828"
+      ],
+      "cves": [
+        "CVE-2026-111181"
+      ],
+      "summary": "body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body",
+      "ecosystem": "npm",
+      "package": "body-parser",
+      "version": "1.19.0",
+      "source": "package-lock.json",
+      "purl": "pkg:npm/body-parser@1.19.0",
+      "direct": false,
+      "kind": "package",
+      "severity": {
+        "score": 7.5,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00552,
+        "percentile": 0.4765,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'express' is imported at app.js:2",
+        "evidence": [
+          "app.js:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 51,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 7.5 (High) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H, 30 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.55% chance of exploitation activity in the next 30 days (higher than 48% of all scored CVEs), 1.0 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'express' is imported at app.js:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 51/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "1.20.9",
+        "2.4.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2024-29041",
+      "ids": [
+        "CVE-2024-29041",
+        "GHSA-rv95-896h-c2vc"
+      ],
+      "cves": [
+        "CVE-2024-29041"
+      ],
+      "summary": "Express.js Open Redirect in malformed URLs",
+      "ecosystem": "npm",
+      "package": "express",
+      "version": "4.17.1",
+      "source": "package-lock.json",
+      "purl": "pkg:npm/express@4.17.1",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 6.1,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00786,
+        "percentile": 0.57577,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "imported",
+        "detail": "imported by first-party code at app.js:2",
+        "evidence": [
+          "app.js:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 51,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 6.1 (Medium) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N, 24 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.79% chance of exploitation activity in the next 30 days (higher than 58% of all scored CVEs), 1.4 of 35 points.",
+        "Reachability (imported): imported by first-party code at app.js:2, 15 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 51/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "4.19.2",
+        "5.0.0-beta.3"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2024-52798",
+      "ids": [
+        "CVE-2024-52798",
+        "GHSA-rhx6-c78j-4q9w"
+      ],
+      "cves": [
+        "CVE-2024-52798"
+      ],
+      "summary": "path-to-regexp contains a ReDoS",
+      "ecosystem": "npm",
+      "package": "path-to-regexp",
+      "version": "0.1.7",
+      "source": "package-lock.json",
+      "purl": "pkg:npm/path-to-regexp@0.1.7",
+      "direct": false,
+      "kind": "package",
+      "severity": {
+        "score": 7.5,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "cvss4_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:P"
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00787,
+        "percentile": 0.57607,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'express' is imported at app.js:2",
+        "evidence": [
+          "app.js:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 51,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 7.5 (High) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H, 30 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.79% chance of exploitation activity in the next 30 days (higher than 58% of all scored CVEs), 1.4 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'express' is imported at app.js:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 51/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "0.1.12"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2024-43796",
+      "ids": [
+        "CVE-2024-43796",
+        "GHSA-qw6h-vgh9-j6wx"
+      ],
+      "cves": [
+        "CVE-2024-43796"
+      ],
+      "summary": "express vulnerable to XSS via response.redirect()",
+      "ecosystem": "npm",
+      "package": "express",
+      "version": "4.17.1",
+      "source": "package-lock.json",
+      "purl": "pkg:npm/express@4.17.1",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 5.0,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:L",
+        "cvss4_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:L"
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00486,
+        "percentile": 0.43548,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "imported",
+        "detail": "imported by first-party code at app.js:2",
+        "evidence": [
+          "app.js:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 46,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 5.0 (Medium) computed from CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:L, 20 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.49% chance of exploitation activity in the next 30 days (higher than 44% of all scored CVEs), 0.9 of 35 points.",
+        "Reachability (imported): imported by first-party code at app.js:2, 15 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 46/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "4.20.0",
+        "5.0.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2022-23541",
+      "ids": [
+        "CVE-2022-23541",
+        "GHSA-hjrf-2m68-5959"
+      ],
+      "cves": [
+        "CVE-2022-23541"
+      ],
+      "summary": "jsonwebtoken's insecure implementation of key retrieval function could lead to Forgeable Public/Private Tokens from RSA to HMAC",
+      "ecosystem": "npm",
+      "package": "jsonwebtoken",
+      "version": "8.5.1",
+      "source": "package-lock.json",
+      "purl": "pkg:npm/jsonwebtoken@8.5.1",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 5.0,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:L",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00826,
+        "percentile": 0.58842,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "imported",
+        "detail": "imported by first-party code at app.js:3",
+        "evidence": [
+          "app.js:3"
+        ]
+      },
+      "internet_facing": true,
+      "score": 46,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 5.0 (Medium) computed from CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:L, 20 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.83% chance of exploitation activity in the next 30 days (higher than 59% of all scored CVEs), 1.4 of 35 points.",
+        "Reachability (imported): imported by first-party code at app.js:3, 15 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 46/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "9.0.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2026-110816",
+      "ids": [
+        "CVE-2026-110816",
+        "GHSA-6pq8-jhm2-2vcw"
+      ],
+      "cves": [
+        "CVE-2026-110816"
+      ],
+      "summary": "qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS)",
+      "ecosystem": "npm",
+      "package": "qs",
+      "version": "6.7.0",
+      "source": "package-lock.json",
+      "purl": "pkg:npm/qs@6.7.0",
+      "direct": false,
+      "kind": "package",
+      "severity": {
+        "score": 5.3,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+        "cvss4_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00423,
+        "percentile": 0.38632,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'express' is imported at app.js:2",
+        "evidence": [
+          "app.js:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 42,
+      "priority": "P3",
+      "explanation": [
+        "Severity: CVSS base 5.3 (Medium) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L, 21 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.42% chance of exploitation activity in the next 30 days (higher than 39% of all scored CVEs), 0.7 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'express' is imported at app.js:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 42/100, P3: schedule."
+      ],
+      "fixed_in": [
+        "6.16.1"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2026-82417",
+      "ids": [
+        "CVE-2026-82417",
+        "GHSA-4mjr-xmp4-gh2g"
+      ],
+      "cves": [
+        "CVE-2026-82417"
+      ],
+      "summary": "qs: Denial of Service via Attacker Controlled isBuffer",
+      "ecosystem": "npm",
+      "package": "qs",
+      "version": "6.7.0",
+      "source": "package-lock.json",
+      "purl": "pkg:npm/qs@6.7.0",
+      "direct": false,
+      "kind": "package",
+      "severity": {
+        "score": 5.3,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+        "cvss4_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00396,
+        "percentile": 0.3592,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'express' is imported at app.js:2",
+        "evidence": [
+          "app.js:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 42,
+      "priority": "P3",
+      "explanation": [
+        "Severity: CVSS base 5.3 (Medium) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L, 21 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.40% chance of exploitation activity in the next 30 days (higher than 36% of all scored CVEs), 0.7 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'express' is imported at app.js:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 42/100, P3: schedule."
+      ],
+      "fixed_in": [
+        "6.16.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2024-43799",
+      "ids": [
+        "CVE-2024-43799",
+        "GHSA-m6fv-jmcg-4jfg"
+      ],
+      "cves": [
+        "CVE-2024-43799"
+      ],
+      "summary": "send vulnerable to template injection that can lead to XSS",
+      "ecosystem": "npm",
+      "package": "send",
+      "version": "0.17.1",
+      "source": "package-lock.json",
+      "purl": "pkg:npm/send@0.17.1",
+      "direct": false,
+      "kind": "package",
+      "severity": {
+        "score": 5.0,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:L",
+        "cvss4_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:L"
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00541,
+        "percentile": 0.47068,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'express' is imported at app.js:2",
+        "evidence": [
+          "app.js:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 41,
+      "priority": "P3",
+      "explanation": [
+        "Severity: CVSS base 5.0 (Medium) computed from CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:L, 20 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.54% chance of exploitation activity in the next 30 days (higher than 47% of all scored CVEs), 0.9 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'express' is imported at app.js:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 41/100, P3: schedule."
+      ],
+      "fixed_in": [
+        "0.19.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2024-43800",
+      "ids": [
+        "CVE-2024-43800",
+        "GHSA-cm22-4g7w-348p"
+      ],
+      "cves": [
+        "CVE-2024-43800"
+      ],
+      "summary": "serve-static vulnerable to template injection that can lead to XSS",
+      "ecosystem": "npm",
+      "package": "serve-static",
+      "version": "1.14.1",
+      "source": "package-lock.json",
+      "purl": "pkg:npm/serve-static@1.14.1",
+      "direct": false,
+      "kind": "package",
+      "severity": {
+        "score": 5.0,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:L",
+        "cvss4_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:L"
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00631,
+        "percentile": 0.51776,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'express' is imported at app.js:2",
+        "evidence": [
+          "app.js:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 41,
+      "priority": "P3",
+      "explanation": [
+        "Severity: CVSS base 5.0 (Medium) computed from CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:L, 20 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.63% chance of exploitation activity in the next 30 days (higher than 52% of all scored CVEs), 1.1 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'express' is imported at app.js:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 41/100, P3: schedule."
+      ],
+      "fixed_in": [
+        "1.16.0",
+        "2.1.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2025-15284",
+      "ids": [
+        "CVE-2025-15284",
+        "GHSA-6rw7-vpxm-498p"
+      ],
+      "cves": [
+        "CVE-2025-15284"
+      ],
+      "summary": "qs's arrayLimit bypass in its bracket notation allows DoS via memory exhaustion",
+      "ecosystem": "npm",
+      "package": "qs",
+      "version": "6.7.0",
+      "source": "package-lock.json",
+      "purl": "pkg:npm/qs@6.7.0",
+      "direct": false,
+      "kind": "package",
+      "severity": {
+        "score": 3.7,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+        "cvss4_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:L"
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00466,
+        "percentile": 0.42105,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'express' is imported at app.js:2",
+        "evidence": [
+          "app.js:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 36,
+      "priority": "P3",
+      "explanation": [
+        "Severity: CVSS base 3.7 (Low) computed from CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L, 15 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.47% chance of exploitation activity in the next 30 days (higher than 42% of all scored CVEs), 0.8 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'express' is imported at app.js:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 36/100, P3: schedule."
+      ],
+      "fixed_in": [
+        "6.14.1"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2026-2391",
+      "ids": [
+        "CVE-2026-2391",
+        "GHSA-w7fw-mjwx-w883"
+      ],
+      "cves": [
+        "CVE-2026-2391"
+      ],
+      "summary": "qs's arrayLimit bypass in comma parsing allows denial of service",
+      "ecosystem": "npm",
+      "package": "qs",
+      "version": "6.7.0",
+      "source": "package-lock.json",
+      "purl": "pkg:npm/qs@6.7.0",
+      "direct": false,
+      "kind": "package",
+      "severity": {
+        "score": 3.7,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00534,
+        "percentile": 0.46661,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'express' is imported at app.js:2",
+        "evidence": [
+          "app.js:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 36,
+      "priority": "P3",
+      "explanation": [
+        "Severity: CVSS base 3.7 (Low) computed from CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L, 15 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.53% chance of exploitation activity in the next 30 days (higher than 47% of all scored CVEs), 0.9 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'express' is imported at app.js:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 36/100, P3: schedule."
+      ],
+      "fixed_in": [
+        "6.14.2"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2026-12590",
+      "ids": [
+        "CVE-2026-12590",
+        "GHSA-v422-hmwv-36x6"
+      ],
+      "cves": [
+        "CVE-2026-12590"
+      ],
+      "summary": "body-parser vulnerable to denial of service when invalid limit value silently disables size enforcement",
+      "ecosystem": "npm",
+      "package": "body-parser",
+      "version": "1.19.0",
+      "source": "package-lock.json",
+      "purl": "pkg:npm/body-parser@1.19.0",
+      "direct": false,
+      "kind": "package",
+      "severity": {
+        "score": 3.7,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00376,
+        "percentile": 0.33697,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'express' is imported at app.js:2",
+        "evidence": [
+          "app.js:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 35,
+      "priority": "P3",
+      "explanation": [
+        "Severity: CVSS base 3.7 (Low) computed from CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L, 15 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.38% chance of exploitation activity in the next 30 days (higher than 34% of all scored CVEs), 0.7 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'express' is imported at app.js:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 35/100, P3: schedule."
+      ],
+      "fixed_in": [
+        "1.20.6",
+        "2.3.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2024-47764",
+      "ids": [
+        "CVE-2024-47764",
+        "GHSA-pxg6-pf52-xh8x"
+      ],
+      "cves": [
+        "CVE-2024-47764"
+      ],
+      "summary": "cookie accepts cookie name, path, and domain with out of bounds characters",
+      "ecosystem": "npm",
+      "package": "cookie",
+      "version": "0.4.0",
+      "source": "package-lock.json",
+      "purl": "pkg:npm/cookie@0.4.0",
+      "direct": false,
+      "kind": "package",
+      "severity": {
+        "score": 2.5,
+        "source": "advisory label LOW",
+        "vector": null,
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00744,
+        "percentile": 0.56231,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'express' is imported at app.js:2",
+        "evidence": [
+          "app.js:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 31,
+      "priority": "P3",
+      "explanation": [
+        "Severity: advisory label LOW, treated as 2.5 (Low), 10 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.74% chance of exploitation activity in the next 30 days (higher than 56% of all scored CVEs), 1.3 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'express' is imported at app.js:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 31/100, P3: schedule."
+      ],
+      "fixed_in": [
+        "0.7.0"
+      ],
+      "image": ""
+    }
+  ],
+  "plan": {
+    "groups": [
+      {
+        "id": "G1",
+        "title": "patch/minor bumps in package.json",
+        "risk": "low",
+        "kind": "deps",
+        "changes": [
+          {
+            "ecosystem": "npm",
+            "package": "lodash",
+            "source": "package-lock.json",
+            "line": 0,
+            "current": "4.17.15",
+            "target": "4.18.1",
+            "bump": "minor",
+            "clears": [
+              "GHSA-29mw-wpgm-hmr9",
+              "GHSA-35jh-r3h4-6jhm",
+              "GHSA-p6mc-m468-83gw",
+              "GHSA-r5fr-rjxr-66jc",
+              "GHSA-xxjr-mmjv-4gpg"
+            ],
+            "remaining": [],
+            "reason": "lowest version clean of every known advisory for this package",
+            "spec": "4.17.15",
+            "mode": "pin"
+          },
+          {
+            "ecosystem": "npm",
+            "package": "express",
+            "source": "package-lock.json",
+            "line": 0,
+            "current": "4.17.1",
+            "target": "4.20.0",
+            "bump": "minor",
+            "clears": [
+              "GHSA-qw6h-vgh9-j6wx",
+              "GHSA-rv95-896h-c2vc"
+            ],
+            "remaining": [],
+            "reason": "lowest version clean of every known advisory for this package",
+            "spec": "4.17.1",
+            "mode": "pin"
+          }
+        ],
+        "fallback": null,
+        "diff": "--- a/package.json\n+++ b/package.json\n@@ -9,8 +9,8 @@\n     \"test\": \"node --test\"\n   },\n   \"dependencies\": {\n-    \"express\": \"4.17.1\",\n+    \"express\": \"4.20.0\",\n     \"jsonwebtoken\": \"8.5.1\",\n-    \"lodash\": \"4.17.15\"\n+    \"lodash\": \"4.18.1\"\n   }\n }\n",
+        "score": 89
+      },
+      {
+        "id": "G2",
+        "title": "major upgrade jsonwebtoken 8.5.1 -> 9.0.0",
+        "risk": "risky",
+        "kind": "deps",
+        "changes": [
+          {
+            "ecosystem": "npm",
+            "package": "jsonwebtoken",
+            "source": "package-lock.json",
+            "line": 0,
+            "current": "8.5.1",
+            "target": "9.0.0",
+            "bump": "major",
+            "clears": [
+              "GHSA-8cf7-32gw-wr33",
+              "GHSA-hjrf-2m68-5959",
+              "GHSA-qwph-4952-7xr6"
+            ],
+            "remaining": [],
+            "reason": "lowest version clean of every known advisory for this package",
+            "spec": "8.5.1",
+            "mode": "pin"
+          }
+        ],
+        "fallback": null,
+        "diff": "--- a/package.json\n+++ b/package.json\n@@ -10,7 +10,7 @@\n   },\n   \"dependencies\": {\n     \"express\": \"4.17.1\",\n-    \"jsonwebtoken\": \"8.5.1\",\n+    \"jsonwebtoken\": \"9.0.0\",\n     \"lodash\": \"4.17.15\"\n   }\n }\n",
+        "score": 58
+      },
+      {
+        "id": "G3",
+        "title": "npm overrides for transitive packages: body-parser@1.20.9, path-to-regexp@0.1.13, qs@6.16.1",
+        "risk": "risky",
+        "kind": "deps",
+        "changes": [
+          {
+            "ecosystem": "npm",
+            "package": "body-parser",
+            "source": "package-lock.json",
+            "line": 0,
+            "current": "1.20.3",
+            "target": "1.20.9",
+            "bump": "patch",
+            "clears": [
+              "GHSA-27r3-jxmh-p828",
+              "GHSA-v422-hmwv-36x6"
+            ],
+            "remaining": [],
+            "reason": "transitive package still vulnerable after direct upgrades; npm override to the lowest clean version in the same major line",
+            "spec": "",
+            "mode": "override"
+          },
+          {
+            "ecosystem": "npm",
+            "package": "path-to-regexp",
+            "source": "package-lock.json",
+            "line": 0,
+            "current": "0.1.10",
+            "target": "0.1.13",
+            "bump": "patch",
+            "clears": [
+              "GHSA-37ch-88jc-xwx2",
+              "GHSA-rhx6-c78j-4q9w"
+            ],
+            "remaining": [],
+            "reason": "transitive package still vulnerable after direct upgrades; npm override to the lowest clean version in the same major line",
+            "spec": "",
+            "mode": "override"
+          },
+          {
+            "ecosystem": "npm",
+            "package": "qs",
+            "source": "package-lock.json",
+            "line": 0,
+            "current": "6.11.0,6.13.0",
+            "target": "6.16.1",
+            "bump": "minor",
+            "clears": [
+              "GHSA-4mjr-xmp4-gh2g",
+              "GHSA-6pq8-jhm2-2vcw",
+              "GHSA-6rw7-vpxm-498p",
+              "GHSA-q8mj-m7cp-5q26",
+              "GHSA-w7fw-mjwx-w883"
+            ],
+            "remaining": [],
+            "reason": "transitive package still vulnerable after direct upgrades; npm override to the lowest clean version in the same major line",
+            "spec": "",
+            "mode": "override"
+          }
+        ],
+        "fallback": null,
+        "diff": "",
+        "score": 52
+      }
+    ],
+    "deferred": [
+      {
+        "package": "qs",
+        "version": "6.7.0",
+        "findings": [
+          "CVE-2022-24999",
+          "CVE-2026-110816",
+          "CVE-2026-82417",
+          "CVE-2025-15284",
+          "CVE-2026-2391"
+        ],
+        "source": "package-lock.json",
+        "reason": "transitive dependency (pulled in by body-parser, express); re-checked after direct bumps, pin with npm overrides if it survives them"
+      },
+      {
+        "package": "body-parser",
+        "version": "1.19.0",
+        "findings": [
+          "CVE-2024-45590",
+          "CVE-2026-111181",
+          "CVE-2026-12590"
+        ],
+        "source": "package-lock.json",
+        "reason": "transitive dependency (pulled in by express); re-checked after direct bumps, pin with npm overrides if it survives them"
+      },
+      {
+        "package": "path-to-regexp",
+        "version": "0.1.7",
+        "findings": [
+          "CVE-2024-45296",
+          "CVE-2024-52798"
+        ],
+        "source": "package-lock.json",
+        "reason": "transitive dependency (pulled in by express); re-checked after direct bumps, pin with npm overrides if it survives them"
+      },
+      {
+        "package": "send",
+        "version": "0.17.1",
+        "findings": [
+          "CVE-2024-43799"
+        ],
+        "source": "package-lock.json",
+        "reason": "transitive dependency (pulled in by express, serve-static); re-checked after direct bumps, pin with npm overrides if it survives them"
+      },
+      {
+        "package": "serve-static",
+        "version": "1.14.1",
+        "findings": [
+          "CVE-2024-43800"
+        ],
+        "source": "package-lock.json",
+        "reason": "transitive dependency (pulled in by express); re-checked after direct bumps, pin with npm overrides if it survives them"
+      },
+      {
+        "package": "cookie",
+        "version": "0.4.0",
+        "findings": [
+          "CVE-2024-47764"
+        ],
+        "source": "package-lock.json",
+        "reason": "transitive dependency (pulled in by express); re-checked after direct bumps, pin with npm overrides if it survives them"
+      }
+    ],
+    "notes": []
+  },
+  "apply": {
+    "workspace_mode": "git",
+    "branch": "suture/remediate-20261207-114523",
+    "baseline": {
+      "ok": true,
+      "steps": [
+        {
+          "name": "install",
+          "ok": true,
+          "seconds": 6.52,
+          "detail": "exit 0: npm install --no-audit --no-fund --loglevel=error",
+          "output": "\nadded 65 packages in 5s\n"
+        },
+        {
+          "name": "tests",
+          "ok": true,
+          "seconds": 2.29,
+          "detail": "exit 0: npm test --silent",
+          "output": "\u2714 health (158.5925ms)\n\u2714 token round trip (57.7126ms)\n\u2714 bad token rejected (5.7695ms)\n\u2714 token needs sub (6.1269ms)\n\u2139 tests 4\n\u2139 suites 0\n\u2139 pass 4\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 927.2323\n"
+        }
+      ],
+      "behaviour_diff": ""
+    },
+    "groups": [
+      {
+        "group": "G1",
+        "title": "patch/minor bumps in package.json",
+        "risk": "low",
+        "outcome": "kept",
+        "changes": [
+          {
+            "ecosystem": "npm",
+            "package": "lodash",
+            "source": "package-lock.json",
+            "line": 0,
+            "current": "4.17.15",
+            "target": "4.18.1",
+            "bump": "minor",
+            "clears": [
+              "GHSA-29mw-wpgm-hmr9",
+              "GHSA-35jh-r3h4-6jhm",
+              "GHSA-p6mc-m468-83gw",
+              "GHSA-r5fr-rjxr-66jc",
+              "GHSA-xxjr-mmjv-4gpg"
+            ],
+            "remaining": [],
+            "reason": "lowest version clean of every known advisory for this package",
+            "spec": "4.17.15",
+            "mode": "pin"
+          },
+          {
+            "ecosystem": "npm",
+            "package": "express",
+            "source": "package-lock.json",
+            "line": 0,
+            "current": "4.17.1",
+            "target": "4.20.0",
+            "bump": "minor",
+            "clears": [
+              "GHSA-qw6h-vgh9-j6wx",
+              "GHSA-rv95-896h-c2vc"
+            ],
+            "remaining": [],
+            "reason": "lowest version clean of every known advisory for this package",
+            "spec": "4.17.1",
+            "mode": "pin"
+          }
+        ],
+        "verification": {
+          "ok": true,
+          "steps": [
+            {
+              "name": "install",
+              "ok": true,
+              "seconds": 8.94,
+              "detail": "exit 0: npm install --no-audit --no-fund --loglevel=error",
+              "output": "\nadded 24 packages, and changed 24 packages in 8s\n"
+            },
+            {
+              "name": "tests",
+              "ok": true,
+              "seconds": 2.53,
+              "detail": "exit 0: npm test --silent",
+              "output": "\u2714 health (76.4052ms)\n\u2714 token round trip (41.071ms)\n\u2714 bad token rejected (4.1604ms)\n\u2714 token needs sub (5.519ms)\n\u2139 tests 4\n\u2139 suites 0\n\u2139 pass 4\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 991.6614\n"
+            }
+          ],
+          "behaviour_diff": ""
+        },
+        "reason": "",
+        "commit": "5c95af1",
+        "seconds": 12.05,
+        "files": [
+          "package-lock.json",
+          "package.json"
+        ],
+        "diff": "--- a/package.json\n+++ b/package.json\n@@ -9,8 +9,8 @@\n     \"test\": \"node --test\"\n   },\n   \"dependencies\": {\n-    \"express\": \"4.17.1\",\n+    \"express\": \"4.20.0\",\n     \"jsonwebtoken\": \"8.5.1\",\n-    \"lodash\": \"4.17.15\"\n+    \"lodash\": \"4.18.1\"\n   }\n }\n"
+      },
+      {
+        "group": "G2",
+        "title": "major upgrade jsonwebtoken 8.5.1 -> 9.0.0",
+        "risk": "risky",
+        "outcome": "kept",
+        "changes": [
+          {
+            "ecosystem": "npm",
+            "package": "jsonwebtoken",
+            "source": "package-lock.json",
+            "line": 0,
+            "current": "8.5.1",
+            "target": "9.0.0",
+            "bump": "major",
+            "clears": [
+              "GHSA-8cf7-32gw-wr33",
+              "GHSA-hjrf-2m68-5959",
+              "GHSA-qwph-4952-7xr6"
+            ],
+            "remaining": [],
+            "reason": "lowest version clean of every known advisory for this package",
+            "spec": "8.5.1",
+            "mode": "pin"
+          }
+        ],
+        "verification": {
+          "ok": true,
+          "steps": [
+            {
+              "name": "install",
+              "ok": true,
+              "seconds": 3.48,
+              "detail": "exit 0: npm install --no-audit --no-fund --loglevel=error",
+              "output": "\nremoved 7 packages, and changed 2 packages in 3s\n"
+            },
+            {
+              "name": "tests",
+              "ok": true,
+              "seconds": 1.58,
+              "detail": "exit 0: npm test --silent",
+              "output": "\u2714 health (47.6973ms)\n\u2714 token round trip (100.9483ms)\n\u2714 bad token rejected (2.5316ms)\n\u2714 token needs sub (6.0392ms)\n\u2139 tests 4\n\u2139 suites 0\n\u2139 pass 4\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 626.9081\n"
+            }
+          ],
+          "behaviour_diff": ""
+        },
+        "reason": "",
+        "commit": "a8bb001",
+        "seconds": 5.37,
+        "files": [
+          "package-lock.json",
+          "package.json"
+        ],
+        "diff": "--- a/package.json\n+++ b/package.json\n@@ -10,7 +10,7 @@\n   },\n   \"dependencies\": {\n     \"express\": \"4.20.0\",\n-    \"jsonwebtoken\": \"8.5.1\",\n+    \"jsonwebtoken\": \"9.0.0\",\n     \"lodash\": \"4.18.1\"\n   }\n }\n"
+      },
+      {
+        "group": "G3",
+        "title": "npm overrides for transitive packages: body-parser@1.20.9, path-to-regexp@0.1.13, qs@6.16.1",
+        "risk": "risky",
+        "outcome": "kept",
+        "changes": [
+          {
+            "ecosystem": "npm",
+            "package": "body-parser",
+            "source": "package-lock.json",
+            "line": 0,
+            "current": "1.20.3",
+            "target": "1.20.9",
+            "bump": "patch",
+            "clears": [
+              "GHSA-27r3-jxmh-p828",
+              "GHSA-v422-hmwv-36x6"
+            ],
+            "remaining": [],
+            "reason": "transitive package still vulnerable after direct upgrades; npm override to the lowest clean version in the same major line",
+            "spec": "",
+            "mode": "override"
+          },
+          {
+            "ecosystem": "npm",
+            "package": "path-to-regexp",
+            "source": "package-lock.json",
+            "line": 0,
+            "current": "0.1.10",
+            "target": "0.1.13",
+            "bump": "patch",
+            "clears": [
+              "GHSA-37ch-88jc-xwx2",
+              "GHSA-rhx6-c78j-4q9w"
+            ],
+            "remaining": [],
+            "reason": "transitive package still vulnerable after direct upgrades; npm override to the lowest clean version in the same major line",
+            "spec": "",
+            "mode": "override"
+          },
+          {
+            "ecosystem": "npm",
+            "package": "qs",
+            "source": "package-lock.json",
+            "line": 0,
+            "current": "6.11.0,6.13.0",
+            "target": "6.16.1",
+            "bump": "minor",
+            "clears": [
+              "GHSA-4mjr-xmp4-gh2g",
+              "GHSA-6pq8-jhm2-2vcw",
+              "GHSA-6rw7-vpxm-498p",
+              "GHSA-q8mj-m7cp-5q26",
+              "GHSA-w7fw-mjwx-w883"
+            ],
+            "remaining": [],
+            "reason": "transitive package still vulnerable after direct upgrades; npm override to the lowest clean version in the same major line",
+            "spec": "",
+            "mode": "override"
+          }
+        ],
+        "verification": {
+          "ok": true,
+          "steps": [
+            {
+              "name": "install",
+              "ok": true,
+              "seconds": 3.1,
+              "detail": "exit 0: npm install --no-audit --no-fund --loglevel=error",
+              "output": "\nadded 4 packages, removed 1 package, and changed 4 packages in 2s\n"
+            },
+            {
+              "name": "tests",
+              "ok": true,
+              "seconds": 1.82,
+              "detail": "exit 0: npm test --silent",
+              "output": "\u2714 health (89.287ms)\n\u2714 token round trip (53.8009ms)\n\u2714 bad token rejected (5.7238ms)\n\u2714 token needs sub (7.763ms)\n\u2139 tests 4\n\u2139 suites 0\n\u2139 pass 4\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 946.4319\n"
+            }
+          ],
+          "behaviour_diff": ""
+        },
+        "reason": "",
+        "commit": "ab34814",
+        "seconds": 5.45,
+        "files": [
+          "package-lock.json",
+          "package.json"
+        ],
+        "diff": "--- a/package.json\n+++ b/package.json\n@@ -12,5 +12,10 @@\n     \"express\": \"4.20.0\",\n     \"jsonwebtoken\": \"9.0.0\",\n     \"lodash\": \"4.18.1\"\n+  },\n+  \"overrides\": {\n+    \"body-parser\": \"1.20.9\",\n+    \"path-to-regexp\": \"0.1.13\",\n+    \"qs\": \"6.16.1\"\n   }\n }\n"
+      }
+    ],
+    "written": [],
+    "seconds": 36.22,
+    "note": "",
+    "aborted": ""
+  },
+  "residual_findings": [
+    {
+      "id": "CVE-2024-43799",
+      "ids": [
+        "CVE-2024-43799",
+        "GHSA-m6fv-jmcg-4jfg"
+      ],
+      "cves": [
+        "CVE-2024-43799"
+      ],
+      "summary": "send vulnerable to template injection that can lead to XSS",
+      "ecosystem": "npm",
+      "package": "send",
+      "version": "0.18.0",
+      "source": "package-lock.json",
+      "purl": "pkg:npm/send@0.18.0",
+      "direct": false,
+      "kind": "package",
+      "severity": {
+        "score": 5.0,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:L",
+        "cvss4_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:L"
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00541,
+        "percentile": 0.47068,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'express' is imported at app.js:2",
+        "evidence": [
+          "app.js:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 41,
+      "priority": "P3",
+      "explanation": [
+        "Severity: CVSS base 5.0 (Medium) computed from CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:L, 20 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.54% chance of exploitation activity in the next 30 days (higher than 47% of all scored CVEs), 0.9 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'express' is imported at app.js:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 41/100, P3: schedule."
+      ],
+      "fixed_in": [
+        "0.19.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2024-47764",
+      "ids": [
+        "CVE-2024-47764",
+        "GHSA-pxg6-pf52-xh8x"
+      ],
+      "cves": [
+        "CVE-2024-47764"
+      ],
+      "summary": "cookie accepts cookie name, path, and domain with out of bounds characters",
+      "ecosystem": "npm",
+      "package": "cookie",
+      "version": "0.6.0",
+      "source": "package-lock.json",
+      "purl": "pkg:npm/cookie@0.6.0",
+      "direct": false,
+      "kind": "package",
+      "severity": {
+        "score": 2.5,
+        "source": "advisory label LOW",
+        "vector": null,
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00744,
+        "percentile": 0.56231,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'express' is imported at app.js:2",
+        "evidence": [
+          "app.js:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 31,
+      "priority": "P3",
+      "explanation": [
+        "Severity: advisory label LOW, treated as 2.5 (Low), 10 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.74% chance of exploitation activity in the next 30 days (higher than 56% of all scored CVEs), 1.3 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'express' is imported at app.js:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 31/100, P3: schedule."
+      ],
+      "fixed_in": [
+        "0.7.0"
+      ],
+      "image": ""
+    }
+  ]
+}

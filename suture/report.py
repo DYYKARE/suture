@@ -137,7 +137,7 @@ def markdown(ev: dict) -> str:
             L += ["", "```diff", g["diff"].strip(), "```", ""]
 
     if ev.get("plan") and ev["plan"]["deferred"]:
-        L += ["## Deferred", "", "| package | version | findings | why |", "|---|---|---|---|"]
+        L += ["## Deferred at plan time", "", "Final state is in 'Still open after remediation' below.", "", "| package | version | findings | why |", "|---|---|---|---|"]
         for d in ev["plan"]["deferred"]:
             L.append(f"| {d['package']} | {d['version']} | {len(d['findings'])} | {_md_escape(d['reason'])} |")
         L.append("")

@@ -1,0 +1,170 @@
+# SUTURE
+
+Safe vulnerability remediation. SUTURE finds the vulnerable dependencies in a
+project, works out which ones matter, upgrades them with the smallest change
+that clears the advisories, runs the project's own checks, and rolls a change
+back on its own when it breaks something. Every decision ends up in a report
+you can paste into a pull request or hand to an auditor.
+
+> **Defensive only.** SUTURE contains no exploit code and never attempts
+> exploitation. "Reachable" in its output means a static import path exists.
+
+## Why I built it
+
+Finding vulnerable dependencies is a solved problem. Dependabot, Renovate,
+osv-scanner, Trivy and Grype all do it well. The part that still eats my
+time is what comes after: is this upgrade safe, does anything import that
+package at all, which of forty alerts should I touch first, and what do I do
+when the fix breaks the build. The bots open a pull request and let CI fail
+it; `osv-scanner fix` rewrites the lockfile and its docs say plainly that
+running the tests is up to you. Nobody backs the change out and tries a
+smaller one.
+
+So SUTURE closes that loop:
+
+```
+scan -> prioritize -> plan -> apply one group -> verify -> keep or roll back -> report
+```
+
+The survey behind that claim, with sources, is in [docs/RESEARCH.md](docs/RESEARCH.md).
+
+## What it does (phase 1)
+
+| step | how |
+|---|---|
+| **scan** | SBOM from `requirements*.txt`, `poetry.lock`, `package-lock.json` (v1 to v3), `package.json`, `go.mod`, Dockerfile `FROM` lines; `syft` output merged in when installed. Base images are run once with `docker run --network none` to read the apk or dpkg database. Matched against OSV, online (`api.osv.dev`, cached) or fully offline from OSV's `<ECOSYSTEM>/all.zip` exports. Exports a CycloneDX 1.5 SBOM. |
+| **prioritize** | 0 to 100 score: CVSS 3.x base score computed from the vector (up to 40), CISA KEV membership or FIRST EPSS probability (up to 35), import-level reachability for Python and JavaScript (up to 15), internet exposure from `suture.json` (10). No import path halves the total. Every score comes with a sentence per component. |
+| **VEX** | OpenVEX v0.2.0: `not_affected` with `vulnerable_code_not_in_execute_path` when nothing imports the package, `fixed` when a rescan confirms the fix, `affected` with an action statement otherwise. |
+| **plan** | For each package, the lowest version that no OSV record marks as affected, filtered by declared constraints and by the `requires_dist` of the other pinned packages. Patch and minor bumps in one manifest form one low-risk group. Each major upgrade is its own risky group with a same-major fallback. Majors that only work together (Flask 3.1 needs Werkzeug 3.1) are coupled into one group. Base images move to the newest tag in the same version line and variant. Everything is shown as a unified diff first. |
+| **apply** | A `git worktree` on a new `suture/remediate-<time>` branch (or a temp copy if the tree is dirty or not a repo). One group at a time: install, run the project's tests, build and smoke test the container on an HTTP health path when there is a Dockerfile, diff a behaviour probe before and after. Fail anywhere and the group is rolled back and its fallback tried. npm projects get a second pass that pins still-vulnerable transitive packages with `overrides`. Your working tree is untouched unless you pass `--write`. |
+| **report** | `report.md`, `evidence.json`, `vex.openvex.json`, `sbom.cdx.json`: findings, scores and reasons, every group with its diff, test timings and the failing output for rollbacks, what was deferred and why, and a rescan of the result. |
+
+Stdlib only. Python 3.10+. No API keys.
+
+## Demo results
+
+I ran `python -m suture apply examples/<name> --out-dir docs/demo/<name>` on
+the three demo targets on 2026-12-07, online with an empty SUTURE cache, on a
+Windows 11 laptop with 8 GB RAM (pip and npm package caches and the two Alpine images were already local). The
+full reports are committed under [docs/demo/](docs/demo/).
+
+| target | found | groups kept | rolled back | findings fixed (rescan) | still open | scan | apply + verify | wall |
+|---|---|---|---|---|---|---|---|---|
+| [flask-app](examples/flask-app) | 33 in 5 of 5 packages | 2 | 1 | 13 | 20 | 31.5 s | 53.7 s | 88 s |
+| [express-app](examples/express-app) | 23 in 9 of 65 packages | 3 | 0 | 21 | 2 | 13.6 s | 36.2 s | 53 s |
+| [docker-base](examples/docker-base) | 26 in 5 of 11 OS packages | 1 | 0 | 26 | 0 | 13.1 s | 15.4 s | 31 s |
+
+What happened in each:
+
+**flask-app.** G1 moved jinja2 3.1.2 to 3.1.6 and requests 2.25.1 to 2.33.0
+(patch and minor): tests and the behaviour probe passed, kept. G2 was the
+coupled major, flask 3.1.3 plus werkzeug 3.1.9, which would have cleared
+every Flask and Werkzeug advisory. Install passed, tests failed:
+
+```
+ImportError: cannot import name 'Markup' from 'flask'
+```
+
+Flask 3.0 removed `flask.Markup` and the demo app still imports it, which is
+exactly the kind of break a version bot ships as a red PR. SUTURE rolled G2
+back, reinstalled, and tried the fallback G2b: flask 2.2.5 plus werkzeug
+2.3.8, the best fixes inside the current major lines. Tests passed, kept. The
+leftover pyjwt 1.7.1 has 12 advisories, but nothing in the app imports it and
+the only fix is a major upgrade, so it was deferred and written to VEX as
+`not_affected`. The 20 still open are those 12 plus 7 Werkzeug and 1 Flask
+advisories that need the major upgrade, which now needs a one-line code
+change (`from markupsafe import Markup`) by a human.
+
+**express-app.** G1 took express 4.17.1 to 4.20.0 and lodash 4.17.15 to
+4.18.1. G2 took jsonwebtoken 8.5.1 to 9.0.0, a major that the tests accepted.
+The rescan showed qs, body-parser and path-to-regexp still vulnerable under
+the new express, so the second pass added npm `overrides` (G3) and that passed
+too. The 2 left are `send` 0.18.0 and `cookie` 0.6.0, whose fixes are 0.x
+minor bumps, which SemVer treats as breaking, so SUTURE leaves them for a
+person. The top finding, lodash CVE-2021-23337, scored 89/100 (P1) on an EPSS
+of 20.6% plus a direct import in `app.js`.
+
+**docker-base.** `alpine:3.14.0` to `alpine:3.14.10`; the image was built and
+`GET /health` answered 200 before and after; the rescan of the new image
+found 0 of the 26 OSV advisories. The report also says why that number is
+not the whole truth: Alpine 3.14 has been end of life since 2023-05-01
+(endoflife.date), the advisory feed stops tracking a branch at EOL, and the
+real fix is moving release line, which SUTURE deferred to a human.
+
+## Quick start
+
+```bash
+python -m suture scan examples/flask-app --explain           # findings with the reasoning
+python -m suture plan examples/flask-app                     # grouped plan and diffs, changes nothing
+python -m suture report examples/express-app --out-dir out   # report files without applying
+python -m suture apply examples/flask-app --out-dir out      # worktree, verify, roll back, report
+python -m suture apply path/to/project --write               # copy verified changes back into the tree
+```
+
+Offline:
+
+```bash
+python -m suture db PyPI npm --osv-db ~/.osv                 # downloads <ECOSYSTEM>/all.zip
+python -m suture scan . --offline --osv-db ~/.osv            # no network at all
+python -m suture plan examples/flask-app --offline --cache tests/fixtures/cache   # replay recorded data
+```
+
+Useful flags: `--fail-on P1` (exit 1 for CI gates), `--no-git` (copy mode),
+`--keep` (keep the workspace), `--no-docker`, `--no-images`, `--no-syft`,
+`--json`, `--sbom`.
+
+### suture.json
+
+```json
+{
+  "name": "flask-demo",
+  "internet_facing": true,
+  "test_command": null,
+  "behaviour_command": ["{python}", "behaviour.py"],
+  "behaviour_must_match": false,
+  "smoke": {"enabled": "auto", "port": 8080, "path": "/health", "expect_status": 200},
+  "constraints": {"requests": "<3"},
+  "policy": {"defer_unreachable_major": true, "allow_major": true},
+  "ignore": []
+}
+```
+
+`{python}` is the workspace virtualenv's interpreter. Without a
+`test_command`, SUTURE runs `python -m unittest discover` for Python and
+`npm test` for Node.
+
+## Tests
+
+```bash
+python -m unittest -v
+```
+
+56 tests, no network: version ordering for PEP 440, SemVer, dpkg and apk;
+OSV range evaluation; CVSS 3.1 against known vectors; scoring; reachability;
+every parser; offline end-to-end scans and plans of all three demos from
+recorded OSV, EPSS, KEV, PyPI, npm and Docker Hub responses
+(`tests/fixtures/cache`, refreshed with `scripts/record_fixtures.py`);
+an offline-zip scan; and apply on a synthetic project covering rollback,
+fallback, `--write`, behaviour diff, red baseline and git worktree branches.
+CI runs them on Python 3.10 and 3.12 with actions pinned by SHA.
+
+## Limits I know about
+
+- Reachability is import-level. It will call a package reachable when only
+  an unused import touches it, and it can miss dynamic imports. VEX
+  `not_affected` statements say this in their impact statement.
+- CVSS 4.0 vectors are recognized but not scored; the advisory's severity
+  label is used and the explanation says so.
+- Python transitive dependencies come from PyPI metadata, not a lockfile,
+  unless you use `poetry.lock`. Python edits only rewrite `requirements*.txt` pins.
+- The image inventory covers the base image, not packages your Dockerfile
+  installs on top.
+- `apply` runs the project's installer and tests. Point it only at code you
+  would run anyway. See [SECURITY.md](SECURITY.md).
+
+More in [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md) and what comes next in
+[docs/ROADMAP.md](docs/ROADMAP.md).
+
+## License
+
+Apache-2.0

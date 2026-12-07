@@ -1,0 +1,531 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "urn:uuid:aa42254b-5cf4-544a-cbf9-f0d39c7d3537",
+  "author": "SUTURE automated remediation",
+  "role": "Document Creator",
+  "timestamp": "2026-12-07T17:47:48Z",
+  "version": 1,
+  "tooling": "suture 0.1.0",
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-2021-3711",
+        "aliases": [
+          "ALPINE-CVE-2021-3711"
+        ]
+      },
+      "timestamp": "2026-12-07T17:47:48Z",
+      "products": [
+        {
+          "@id": "pkg:generic/docker-base-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:apk/alpine/openssl@1.1.1t-r2"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2022-37434",
+        "aliases": [
+          "ALPINE-CVE-2022-37434"
+        ]
+      },
+      "timestamp": "2026-12-07T17:47:48Z",
+      "products": [
+        {
+          "@id": "pkg:generic/docker-base-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:apk/alpine/zlib@1.2.12-r3"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2022-0778",
+        "aliases": [
+          "ALPINE-CVE-2022-0778"
+        ]
+      },
+      "timestamp": "2026-12-07T17:47:48Z",
+      "products": [
+        {
+          "@id": "pkg:generic/docker-base-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:apk/alpine/libretls@3.3.3p1-r3"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2021-3712",
+        "aliases": [
+          "ALPINE-CVE-2021-3712"
+        ]
+      },
+      "timestamp": "2026-12-07T17:47:48Z",
+      "products": [
+        {
+          "@id": "pkg:generic/docker-base-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:apk/alpine/openssl@1.1.1t-r2"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2022-0778",
+        "aliases": [
+          "ALPINE-CVE-2022-0778"
+        ]
+      },
+      "timestamp": "2026-12-07T17:47:48Z",
+      "products": [
+        {
+          "@id": "pkg:generic/docker-base-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:apk/alpine/openssl@1.1.1t-r2"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2022-4450",
+        "aliases": [
+          "ALPINE-CVE-2022-4450"
+        ]
+      },
+      "timestamp": "2026-12-07T17:47:48Z",
+      "products": [
+        {
+          "@id": "pkg:generic/docker-base-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:apk/alpine/openssl@1.1.1t-r2"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2023-0286",
+        "aliases": [
+          "ALPINE-CVE-2023-0286"
+        ]
+      },
+      "timestamp": "2026-12-07T17:47:48Z",
+      "products": [
+        {
+          "@id": "pkg:generic/docker-base-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:apk/alpine/openssl@1.1.1t-r2"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2018-25032",
+        "aliases": [
+          "ALPINE-CVE-2018-25032"
+        ]
+      },
+      "timestamp": "2026-12-07T17:47:48Z",
+      "products": [
+        {
+          "@id": "pkg:generic/docker-base-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:apk/alpine/zlib@1.2.12-r3"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2022-4304",
+        "aliases": [
+          "ALPINE-CVE-2022-4304"
+        ]
+      },
+      "timestamp": "2026-12-07T17:47:48Z",
+      "products": [
+        {
+          "@id": "pkg:generic/docker-base-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:apk/alpine/openssl@1.1.1t-r2"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2021-36159",
+        "aliases": [
+          "ALPINE-CVE-2021-36159"
+        ]
+      },
+      "timestamp": "2026-12-07T17:47:48Z",
+      "products": [
+        {
+          "@id": "pkg:generic/docker-base-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:apk/alpine/apk-tools@2.12.7-r0"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2022-28391",
+        "aliases": [
+          "ALPINE-CVE-2022-28391"
+        ]
+      },
+      "timestamp": "2026-12-07T17:47:48Z",
+      "products": [
+        {
+          "@id": "pkg:generic/docker-base-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:apk/alpine/busybox@1.33.1-r8"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2023-0215",
+        "aliases": [
+          "ALPINE-CVE-2023-0215"
+        ]
+      },
+      "timestamp": "2026-12-07T17:47:48Z",
+      "products": [
+        {
+          "@id": "pkg:generic/docker-base-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:apk/alpine/openssl@1.1.1t-r2"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2023-0464",
+        "aliases": [
+          "ALPINE-CVE-2023-0464"
+        ]
+      },
+      "timestamp": "2026-12-07T17:47:48Z",
+      "products": [
+        {
+          "@id": "pkg:generic/docker-base-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:apk/alpine/openssl@1.1.1t-r2"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2021-42378",
+        "aliases": [
+          "ALPINE-CVE-2021-42378"
+        ]
+      },
+      "timestamp": "2026-12-07T17:47:48Z",
+      "products": [
+        {
+          "@id": "pkg:generic/docker-base-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:apk/alpine/busybox@1.33.1-r8"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2021-42379",
+        "aliases": [
+          "ALPINE-CVE-2021-42379"
+        ]
+      },
+      "timestamp": "2026-12-07T17:47:48Z",
+      "products": [
+        {
+          "@id": "pkg:generic/docker-base-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:apk/alpine/busybox@1.33.1-r8"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2021-42380",
+        "aliases": [
+          "ALPINE-CVE-2021-42380"
+        ]
+      },
+      "timestamp": "2026-12-07T17:47:48Z",
+      "products": [
+        {
+          "@id": "pkg:generic/docker-base-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:apk/alpine/busybox@1.33.1-r8"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2021-42381",
+        "aliases": [
+          "ALPINE-CVE-2021-42381"
+        ]
+      },
+      "timestamp": "2026-12-07T17:47:48Z",
+      "products": [
+        {
+          "@id": "pkg:generic/docker-base-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:apk/alpine/busybox@1.33.1-r8"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2021-42382",
+        "aliases": [
+          "ALPINE-CVE-2021-42382"
+        ]
+      },
+      "timestamp": "2026-12-07T17:47:48Z",
+      "products": [
+        {
+          "@id": "pkg:generic/docker-base-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:apk/alpine/busybox@1.33.1-r8"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2021-42384",
+        "aliases": [
+          "ALPINE-CVE-2021-42384"
+        ]
+      },
+      "timestamp": "2026-12-07T17:47:48Z",
+      "products": [
+        {
+          "@id": "pkg:generic/docker-base-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:apk/alpine/busybox@1.33.1-r8"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2021-42385",
+        "aliases": [
+          "ALPINE-CVE-2021-42385"
+        ]
+      },
+      "timestamp": "2026-12-07T17:47:48Z",
+      "products": [
+        {
+          "@id": "pkg:generic/docker-base-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:apk/alpine/busybox@1.33.1-r8"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2021-42386",
+        "aliases": [
+          "ALPINE-CVE-2021-42386"
+        ]
+      },
+      "timestamp": "2026-12-07T17:47:48Z",
+      "products": [
+        {
+          "@id": "pkg:generic/docker-base-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:apk/alpine/busybox@1.33.1-r8"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2021-42383",
+        "aliases": [
+          "ALPINE-CVE-2021-42383"
+        ]
+      },
+      "timestamp": "2026-12-07T17:47:48Z",
+      "products": [
+        {
+          "@id": "pkg:generic/docker-base-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:apk/alpine/busybox@1.33.1-r8"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2022-2097",
+        "aliases": [
+          "ALPINE-CVE-2022-2097"
+        ]
+      },
+      "timestamp": "2026-12-07T17:47:48Z",
+      "products": [
+        {
+          "@id": "pkg:generic/docker-base-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:apk/alpine/openssl@1.1.1t-r2"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2023-0465",
+        "aliases": [
+          "ALPINE-CVE-2023-0465"
+        ]
+      },
+      "timestamp": "2026-12-07T17:47:48Z",
+      "products": [
+        {
+          "@id": "pkg:generic/docker-base-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:apk/alpine/openssl@1.1.1t-r2"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2021-42375",
+        "aliases": [
+          "ALPINE-CVE-2021-42375"
+        ]
+      },
+      "timestamp": "2026-12-07T17:47:48Z",
+      "products": [
+        {
+          "@id": "pkg:generic/docker-base-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:apk/alpine/busybox@1.33.1-r8"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2021-42374",
+        "aliases": [
+          "ALPINE-CVE-2021-42374"
+        ]
+      },
+      "timestamp": "2026-12-07T17:47:48Z",
+      "products": [
+        {
+          "@id": "pkg:generic/docker-base-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:apk/alpine/busybox@1.33.1-r8"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    }
+  ]
+}

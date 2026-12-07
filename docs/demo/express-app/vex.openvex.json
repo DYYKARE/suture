@@ -1,0 +1,475 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "urn:uuid:bbe42426-6142-3905-1695-54fee6d3890a",
+  "author": "SUTURE automated remediation",
+  "role": "Document Creator",
+  "timestamp": "2026-12-07T17:46:01Z",
+  "version": 1,
+  "tooling": "suture 0.1.0",
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-2021-23337",
+        "aliases": [
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      },
+      "timestamp": "2026-12-07T17:46:01Z",
+      "products": [
+        {
+          "@id": "pkg:generic/express-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/lodash@4.18.1"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2022-24999",
+        "aliases": [
+          "GHSA-hrpp-h998-j3pp"
+        ]
+      },
+      "timestamp": "2026-12-07T17:46:01Z",
+      "products": [
+        {
+          "@id": "pkg:generic/express-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/qs@6.16.1"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2020-8203",
+        "aliases": [
+          "GHSA-p6mc-m468-83gw"
+        ]
+      },
+      "timestamp": "2026-12-07T17:46:01Z",
+      "products": [
+        {
+          "@id": "pkg:generic/express-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/lodash@4.18.1"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-4800",
+        "aliases": [
+          "GHSA-r5fr-rjxr-66jc"
+        ]
+      },
+      "timestamp": "2026-12-07T17:46:01Z",
+      "products": [
+        {
+          "@id": "pkg:generic/express-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/lodash@4.18.1"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2020-28500",
+        "aliases": [
+          "GHSA-29mw-wpgm-hmr9"
+        ]
+      },
+      "timestamp": "2026-12-07T17:46:01Z",
+      "products": [
+        {
+          "@id": "pkg:generic/express-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/lodash@4.18.1"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2022-23539",
+        "aliases": [
+          "GHSA-8cf7-32gw-wr33"
+        ]
+      },
+      "timestamp": "2026-12-07T17:46:01Z",
+      "products": [
+        {
+          "@id": "pkg:generic/express-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/jsonwebtoken@9.0.0"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2025-13465",
+        "aliases": [
+          "GHSA-xxjr-mmjv-4gpg"
+        ]
+      },
+      "timestamp": "2026-12-07T17:46:01Z",
+      "products": [
+        {
+          "@id": "pkg:generic/express-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/lodash@4.18.1"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2024-45590",
+        "aliases": [
+          "GHSA-qwcr-r2fm-qrc7"
+        ]
+      },
+      "timestamp": "2026-12-07T17:46:01Z",
+      "products": [
+        {
+          "@id": "pkg:generic/express-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/body-parser@1.20.9"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2022-23540",
+        "aliases": [
+          "GHSA-qwph-4952-7xr6"
+        ]
+      },
+      "timestamp": "2026-12-07T17:46:01Z",
+      "products": [
+        {
+          "@id": "pkg:generic/express-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/jsonwebtoken@9.0.0"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2024-45296",
+        "aliases": [
+          "CVE-2026-4867",
+          "GHSA-37ch-88jc-xwx2",
+          "GHSA-9wv6-86v2-598j"
+        ]
+      },
+      "timestamp": "2026-12-07T17:46:01Z",
+      "products": [
+        {
+          "@id": "pkg:generic/express-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/path-to-regexp@0.1.13"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-111181",
+        "aliases": [
+          "GHSA-27r3-jxmh-p828"
+        ]
+      },
+      "timestamp": "2026-12-07T17:46:01Z",
+      "products": [
+        {
+          "@id": "pkg:generic/express-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/body-parser@1.20.9"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2024-29041",
+        "aliases": [
+          "GHSA-rv95-896h-c2vc"
+        ]
+      },
+      "timestamp": "2026-12-07T17:46:01Z",
+      "products": [
+        {
+          "@id": "pkg:generic/express-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/express@4.20.0"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2024-52798",
+        "aliases": [
+          "GHSA-rhx6-c78j-4q9w"
+        ]
+      },
+      "timestamp": "2026-12-07T17:46:01Z",
+      "products": [
+        {
+          "@id": "pkg:generic/express-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/path-to-regexp@0.1.13"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2024-43796",
+        "aliases": [
+          "GHSA-qw6h-vgh9-j6wx"
+        ]
+      },
+      "timestamp": "2026-12-07T17:46:01Z",
+      "products": [
+        {
+          "@id": "pkg:generic/express-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/express@4.20.0"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2022-23541",
+        "aliases": [
+          "GHSA-hjrf-2m68-5959"
+        ]
+      },
+      "timestamp": "2026-12-07T17:46:01Z",
+      "products": [
+        {
+          "@id": "pkg:generic/express-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/jsonwebtoken@9.0.0"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-110816",
+        "aliases": [
+          "GHSA-6pq8-jhm2-2vcw"
+        ]
+      },
+      "timestamp": "2026-12-07T17:46:01Z",
+      "products": [
+        {
+          "@id": "pkg:generic/express-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/qs@6.16.1"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-82417",
+        "aliases": [
+          "GHSA-4mjr-xmp4-gh2g"
+        ]
+      },
+      "timestamp": "2026-12-07T17:46:01Z",
+      "products": [
+        {
+          "@id": "pkg:generic/express-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/qs@6.16.1"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2024-43799",
+        "aliases": [
+          "GHSA-m6fv-jmcg-4jfg"
+        ]
+      },
+      "timestamp": "2026-12-07T17:46:01Z",
+      "products": [
+        {
+          "@id": "pkg:generic/express-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/send@0.17.1"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Upgrade send to a fixed version (0.19.0)."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2024-43800",
+        "aliases": [
+          "GHSA-cm22-4g7w-348p"
+        ]
+      },
+      "timestamp": "2026-12-07T17:46:01Z",
+      "products": [
+        {
+          "@id": "pkg:generic/express-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/serve-static@1.16.0"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2025-15284",
+        "aliases": [
+          "GHSA-6rw7-vpxm-498p"
+        ]
+      },
+      "timestamp": "2026-12-07T17:46:01Z",
+      "products": [
+        {
+          "@id": "pkg:generic/express-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/qs@6.16.1"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-2391",
+        "aliases": [
+          "GHSA-w7fw-mjwx-w883"
+        ]
+      },
+      "timestamp": "2026-12-07T17:46:01Z",
+      "products": [
+        {
+          "@id": "pkg:generic/express-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/qs@6.16.1"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-12590",
+        "aliases": [
+          "GHSA-v422-hmwv-36x6"
+        ]
+      },
+      "timestamp": "2026-12-07T17:46:01Z",
+      "products": [
+        {
+          "@id": "pkg:generic/express-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/body-parser@1.20.9"
+            }
+          ]
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2024-47764",
+        "aliases": [
+          "GHSA-pxg6-pf52-xh8x"
+        ]
+      },
+      "timestamp": "2026-12-07T17:46:01Z",
+      "products": [
+        {
+          "@id": "pkg:generic/express-demo",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/cookie@0.4.0"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Upgrade cookie to a fixed version (0.7.0)."
+    }
+  ]
+}

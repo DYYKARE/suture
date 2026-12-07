@@ -1,0 +1,3253 @@
+{
+  "tool": {
+    "name": "suture",
+    "version": "0.1.0"
+  },
+  "generated": "2026-12-07T17:45:08Z",
+  "project": "flask-demo",
+  "mode": "online",
+  "statement": "SUTURE is defensive remediation tooling. It contains no exploit code and does not attempt exploitation; 'reachable' means an import path exists, not that an attack was performed.",
+  "summary": {
+    "components": 5,
+    "findings": 33,
+    "by_priority": {
+      "P1": 0,
+      "P2": 10,
+      "P3": 11,
+      "P4": 12
+    },
+    "in_kev": 0,
+    "reach": {
+      "imported": 6,
+      "indirect": 15,
+      "unknown": 0,
+      "not-imported": 12
+    },
+    "scan_seconds": 31.5,
+    "groups_planned": 2,
+    "deferred": 1,
+    "groups_kept": 2,
+    "groups_rolled_back": 1,
+    "apply_seconds": 53.68,
+    "aborted": "",
+    "findings_fixed": 13,
+    "findings_remaining": 20,
+    "new_findings_introduced": 0
+  },
+  "notes": [
+    "CISA KEV catalog 2026.12.04 (1814 entries)"
+  ],
+  "images": {},
+  "findings": [
+    {
+      "id": "CVE-2023-30861",
+      "ids": [
+        "CVE-2023-30861",
+        "GHSA-m2qf-hxjv-5gpq",
+        "PYSEC-2023-62"
+      ],
+      "cves": [
+        "CVE-2023-30861"
+      ],
+      "summary": "Flask vulnerable to possible disclosure of permanent session cookie due to missing Vary: Cookie header",
+      "ecosystem": "PyPI",
+      "package": "flask",
+      "version": "2.2.2",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/flask@2.2.2",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 7.5,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "cvss4_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.0125,
+        "percentile": 0.70482,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "imported",
+        "detail": "imported by first-party code at app.py:2",
+        "evidence": [
+          "app.py:2",
+          "app.py:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 57,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 7.5 (High) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N, 30 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 1.25% chance of exploitation activity in the next 30 days (higher than 70% of all scored CVEs), 2.2 of 35 points.",
+        "Reachability (imported): imported by first-party code at app.py:2, 15 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 57/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "2.2.5",
+        "2.3.2"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2024-56201",
+      "ids": [
+        "CVE-2024-56201",
+        "GHSA-gmj6-6f8f-6699",
+        "PYSEC-2026-1472"
+      ],
+      "cves": [
+        "CVE-2024-56201"
+      ],
+      "summary": "Jinja has a sandbox breakout through malicious filenames",
+      "ecosystem": "PyPI",
+      "package": "jinja2",
+      "version": "3.1.2",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/jinja2@3.1.2",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 8.8,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "cvss4_vector": "CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00307,
+        "percentile": 0.25278,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'flask' is imported at app.py:2",
+        "evidence": [
+          "app.py:2",
+          "app.py:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 56,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 8.8 (High) computed from CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H, 35 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.31% chance of exploitation activity in the next 30 days (higher than 25% of all scored CVEs), 0.5 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'flask' is imported at app.py:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 56/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "3.1.5"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2024-34069",
+      "ids": [
+        "CVE-2024-34069",
+        "GHSA-2g68-c3qc-8985",
+        "PYSEC-2026-2043"
+      ],
+      "cves": [
+        "CVE-2024-34069"
+      ],
+      "summary": "Werkzeug debugger vulnerable to remote execution when interacting with attacker controlled domain",
+      "ecosystem": "PyPI",
+      "package": "werkzeug",
+      "version": "2.2.2",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/werkzeug@2.2.2",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 7.5,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.03397,
+        "percentile": 0.89246,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'flask' is imported at app.py:2",
+        "evidence": [
+          "app.py:2",
+          "app.py:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 56,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 7.5 (High) computed from CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H, 30 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 3.40% chance of exploitation activity in the next 30 days (higher than 89% of all scored CVEs), 5.9 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'flask' is imported at app.py:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 56/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "3.0.3"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2023-32681",
+      "ids": [
+        "CVE-2023-32681",
+        "GHSA-j8r2-6x86-q33q",
+        "PYSEC-2023-74"
+      ],
+      "cves": [
+        "CVE-2023-32681"
+      ],
+      "summary": "Unintended leak of Proxy-Authorization header in requests",
+      "ecosystem": "PyPI",
+      "package": "requests",
+      "version": "2.25.1",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/requests@2.25.1",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 6.1,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:N/A:N",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.02974,
+        "percentile": 0.87727,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "imported",
+        "detail": "imported by first-party code at app.py:3",
+        "evidence": [
+          "app.py:3",
+          "app.py:3"
+        ]
+      },
+      "internet_facing": true,
+      "score": 55,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 6.1 (Medium) computed from CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:N/A:N, 24 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 2.97% chance of exploitation activity in the next 30 days (higher than 88% of all scored CVEs), 5.2 of 35 points.",
+        "Reachability (imported): imported by first-party code at app.py:3, 15 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 55/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "2.31.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2023-25577",
+      "ids": [
+        "CVE-2023-25577",
+        "GHSA-xg9f-g7g7-2323",
+        "PYSEC-2023-58"
+      ],
+      "cves": [
+        "CVE-2023-25577"
+      ],
+      "summary": "High resource usage when parsing multipart form data with many fields",
+      "ecosystem": "PyPI",
+      "package": "werkzeug",
+      "version": "2.2.2",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/werkzeug@2.2.2",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 7.5,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.01434,
+        "percentile": 0.74081,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'flask' is imported at app.py:2",
+        "evidence": [
+          "app.py:2",
+          "app.py:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 53,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 7.5 (High) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H, 30 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 1.43% chance of exploitation activity in the next 30 days (higher than 74% of all scored CVEs), 2.5 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'flask' is imported at app.py:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 53/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "2.2.3"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2024-56326",
+      "ids": [
+        "CVE-2024-56326",
+        "GHSA-q2x7-8rv6-6q7h",
+        "PYSEC-2026-1475"
+      ],
+      "cves": [
+        "CVE-2024-56326"
+      ],
+      "summary": "Jinja has a sandbox breakout through indirect reference to format method",
+      "ecosystem": "PyPI",
+      "package": "jinja2",
+      "version": "3.1.2",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/jinja2@3.1.2",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 7.8,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "cvss4_vector": "CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00522,
+        "percentile": 0.45852,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'flask' is imported at app.py:2",
+        "evidence": [
+          "app.py:2",
+          "app.py:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 52,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 7.8 (High) computed from CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H, 31 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.52% chance of exploitation activity in the next 30 days (higher than 46% of all scored CVEs), 0.9 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'flask' is imported at app.py:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 52/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "3.1.5"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2024-49767",
+      "ids": [
+        "CVE-2024-49767",
+        "GHSA-q34m-jh98-gwm2",
+        "PYSEC-2026-1860",
+        "PYSEC-2026-3417"
+      ],
+      "cves": [
+        "CVE-2024-49767"
+      ],
+      "summary": "Werkzeug possible resource exhaustion when parsing file data in forms",
+      "ecosystem": "PyPI",
+      "package": "werkzeug",
+      "version": "2.2.2",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/werkzeug@2.2.2",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 7.5,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "cvss4_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.01095,
+        "percentile": 0.66739,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'flask' is imported at app.py:2",
+        "evidence": [
+          "app.py:2",
+          "app.py:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 52,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 7.5 (High) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H, 30 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 1.09% chance of exploitation activity in the next 30 days (higher than 67% of all scored CVEs), 1.9 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'flask' is imported at app.py:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 52/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "3.0.6"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2024-35195",
+      "ids": [
+        "CVE-2024-35195",
+        "GHSA-9wx4-h78v-vm56",
+        "PYSEC-2026-1873"
+      ],
+      "cves": [
+        "CVE-2024-35195"
+      ],
+      "summary": "Requests `Session` object does not verify requests after making first request with verify=False",
+      "ecosystem": "PyPI",
+      "package": "requests",
+      "version": "2.25.1",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/requests@2.25.1",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 5.6,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:L/AC:H/PR:H/UI:R/S:U/C:H/I:H/A:N",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.0034,
+        "percentile": 0.29423,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "imported",
+        "detail": "imported by first-party code at app.py:3",
+        "evidence": [
+          "app.py:3",
+          "app.py:3"
+        ]
+      },
+      "internet_facing": true,
+      "score": 48,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 5.6 (Medium) computed from CVSS:3.1/AV:L/AC:H/PR:H/UI:R/S:U/C:H/I:H/A:N, 22 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.34% chance of exploitation activity in the next 30 days (higher than 29% of all scored CVEs), 0.6 of 35 points.",
+        "Reachability (imported): imported by first-party code at app.py:3, 15 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 48/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "2.32.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2024-47081",
+      "ids": [
+        "CVE-2024-47081",
+        "GHSA-9hjg-9r4m-mvj7",
+        "PYSEC-2026-1872"
+      ],
+      "cves": [
+        "CVE-2024-47081"
+      ],
+      "summary": "Requests vulnerable to .netrc credentials leak via malicious URLs",
+      "ecosystem": "PyPI",
+      "package": "requests",
+      "version": "2.25.1",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/requests@2.25.1",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 5.3,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.01022,
+        "percentile": 0.64718,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "imported",
+        "detail": "imported by first-party code at app.py:3",
+        "evidence": [
+          "app.py:3",
+          "app.py:3"
+        ]
+      },
+      "internet_facing": true,
+      "score": 48,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 5.3 (Medium) computed from CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N, 21 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 1.02% chance of exploitation activity in the next 30 days (higher than 65% of all scored CVEs), 1.8 of 35 points.",
+        "Reachability (imported): imported by first-party code at app.py:3, 15 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 48/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "2.32.4"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2023-46136",
+      "ids": [
+        "CVE-2023-46136",
+        "GHSA-hrfv-mqp8-q5rw",
+        "PYSEC-2023-221"
+      ],
+      "cves": [
+        "CVE-2023-46136"
+      ],
+      "summary": "Werkzeug DoS: High resource usage when parsing multipart/form-data containing a large part with CR/LF character at the beginning",
+      "ecosystem": "PyPI",
+      "package": "werkzeug",
+      "version": "2.2.2",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/werkzeug@2.2.2",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 5.7,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:A/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.01288,
+        "percentile": 0.71284,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'flask' is imported at app.py:2",
+        "evidence": [
+          "app.py:2",
+          "app.py:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 45,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 5.7 (Medium) computed from CVSS:3.1/AV:A/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H, 23 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 1.29% chance of exploitation activity in the next 30 days (higher than 71% of all scored CVEs), 2.3 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'flask' is imported at app.py:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 45/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "2.3.8",
+        "3.0.1"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2026-27205",
+      "ids": [
+        "CVE-2026-27205",
+        "GHSA-68rp-wp8r-4726",
+        "PYSEC-2026-2151"
+      ],
+      "cves": [
+        "CVE-2026-27205"
+      ],
+      "summary": "Flask session does not add `Vary: Cookie` header when accessed in some ways",
+      "ecosystem": "PyPI",
+      "package": "flask",
+      "version": "2.2.2",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/flask@2.2.2",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 4.3,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N",
+        "cvss4_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00405,
+        "percentile": 0.36904,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "imported",
+        "detail": "imported by first-party code at app.py:2",
+        "evidence": [
+          "app.py:2",
+          "app.py:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 43,
+      "priority": "P3",
+      "explanation": [
+        "Severity: CVSS base 4.3 (Medium) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N, 17 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.40% chance of exploitation activity in the next 30 days (higher than 37% of all scored CVEs), 0.7 of 35 points.",
+        "Reachability (imported): imported by first-party code at app.py:2, 15 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 43/100, P3: schedule."
+      ],
+      "fixed_in": [
+        "3.1.3"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2024-22195",
+      "ids": [
+        "CVE-2024-22195",
+        "GHSA-h5c8-rqwp-cp95",
+        "PYSEC-2026-1473"
+      ],
+      "cves": [
+        "CVE-2024-22195"
+      ],
+      "summary": "Jinja vulnerable to HTML attribute injection when passing user input as keys to xmlattr filter",
+      "ecosystem": "PyPI",
+      "package": "jinja2",
+      "version": "3.1.2",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/jinja2@3.1.2",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 5.4,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00892,
+        "percentile": 0.60769,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'flask' is imported at app.py:2",
+        "evidence": [
+          "app.py:2",
+          "app.py:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 43,
+      "priority": "P3",
+      "explanation": [
+        "Severity: CVSS base 5.4 (Medium) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N, 22 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.89% chance of exploitation activity in the next 30 days (higher than 61% of all scored CVEs), 1.6 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'flask' is imported at app.py:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 43/100, P3: schedule."
+      ],
+      "fixed_in": [
+        "3.1.3"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2024-34064",
+      "ids": [
+        "CVE-2024-34064",
+        "GHSA-h75v-3vvj-5mfj",
+        "PYSEC-2026-1474"
+      ],
+      "cves": [
+        "CVE-2024-34064"
+      ],
+      "summary": "Jinja vulnerable to HTML attribute injection when passing user input as keys to xmlattr filter",
+      "ecosystem": "PyPI",
+      "package": "jinja2",
+      "version": "3.1.2",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/jinja2@3.1.2",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 5.4,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00979,
+        "percentile": 0.63451,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'flask' is imported at app.py:2",
+        "evidence": [
+          "app.py:2",
+          "app.py:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 43,
+      "priority": "P3",
+      "explanation": [
+        "Severity: CVSS base 5.4 (Medium) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N, 22 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.98% chance of exploitation activity in the next 30 days (higher than 63% of all scored CVEs), 1.7 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'flask' is imported at app.py:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 43/100, P3: schedule."
+      ],
+      "fixed_in": [
+        "3.1.4"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2025-27516",
+      "ids": [
+        "CVE-2025-27516",
+        "GHSA-cpwx-vrp4-4pq7",
+        "PYSEC-2026-1471"
+      ],
+      "cves": [
+        "CVE-2025-27516"
+      ],
+      "summary": "Jinja2 vulnerable to sandbox breakout through attr filter selecting format method",
+      "ecosystem": "PyPI",
+      "package": "jinja2",
+      "version": "3.1.2",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/jinja2@3.1.2",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 5.5,
+        "source": "advisory label MODERATE (CVSS 4.0 vector present, not scored in phase 1)",
+        "vector": null,
+        "cvss4_vector": "CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00507,
+        "percentile": 0.44897,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'flask' is imported at app.py:2",
+        "evidence": [
+          "app.py:2",
+          "app.py:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 43,
+      "priority": "P3",
+      "explanation": [
+        "Severity: advisory label MODERATE (CVSS 4.0 vector present, not scored in phase 1), treated as 5.5 (Medium), 22 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.51% chance of exploitation activity in the next 30 days (higher than 45% of all scored CVEs), 0.9 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'flask' is imported at app.py:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 43/100, P3: schedule."
+      ],
+      "fixed_in": [
+        "3.1.6"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2026-25645",
+      "ids": [
+        "CVE-2026-25645",
+        "GHSA-gc5v-m9x4-r6x2",
+        "PYSEC-2026-2275"
+      ],
+      "cves": [
+        "CVE-2026-25645"
+      ],
+      "summary": "Requests has Insecure Temp File Reuse in its extract_zipped_paths() utility function",
+      "ecosystem": "PyPI",
+      "package": "requests",
+      "version": "2.25.1",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/requests@2.25.1",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 4.4,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:N/I:H/A:N",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00306,
+        "percentile": 0.2515,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "imported",
+        "detail": "imported by first-party code at app.py:3",
+        "evidence": [
+          "app.py:3",
+          "app.py:3"
+        ]
+      },
+      "internet_facing": true,
+      "score": 43,
+      "priority": "P3",
+      "explanation": [
+        "Severity: CVSS base 4.4 (Medium) computed from CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:N/I:H/A:N, 18 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.31% chance of exploitation activity in the next 30 days (higher than 25% of all scored CVEs), 0.5 of 35 points.",
+        "Reachability (imported): imported by first-party code at app.py:3, 15 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 43/100, P3: schedule."
+      ],
+      "fixed_in": [
+        "2.33.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2024-49766",
+      "ids": [
+        "CVE-2024-49766",
+        "GHSA-f9vj-2wh5-fj8j",
+        "PYSEC-2026-2045"
+      ],
+      "cves": [
+        "CVE-2024-49766"
+      ],
+      "summary": "Werkzeug safe_join not safe on Windows",
+      "ecosystem": "PyPI",
+      "package": "werkzeug",
+      "version": "2.2.2",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/werkzeug@2.2.2",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 5.5,
+        "source": "advisory label MODERATE (CVSS 4.0 vector present, not scored in phase 1)",
+        "vector": null,
+        "cvss4_vector": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00776,
+        "percentile": 0.57274,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'flask' is imported at app.py:2",
+        "evidence": [
+          "app.py:2",
+          "app.py:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 43,
+      "priority": "P3",
+      "explanation": [
+        "Severity: advisory label MODERATE (CVSS 4.0 vector present, not scored in phase 1), treated as 5.5 (Medium), 22 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.78% chance of exploitation activity in the next 30 days (higher than 57% of all scored CVEs), 1.4 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'flask' is imported at app.py:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 43/100, P3: schedule."
+      ],
+      "fixed_in": [
+        "3.0.6"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2025-66221",
+      "ids": [
+        "CVE-2025-66221",
+        "GHSA-hgf8-39gv-g3f2",
+        "PYSEC-2026-2046"
+      ],
+      "cves": [
+        "CVE-2025-66221"
+      ],
+      "summary": "Werkzeug safe_join() allows Windows special device names",
+      "ecosystem": "PyPI",
+      "package": "werkzeug",
+      "version": "2.2.2",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/werkzeug@2.2.2",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 5.5,
+        "source": "advisory label MODERATE (CVSS 4.0 vector present, not scored in phase 1)",
+        "vector": null,
+        "cvss4_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00547,
+        "percentile": 0.474,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'flask' is imported at app.py:2",
+        "evidence": [
+          "app.py:2",
+          "app.py:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 43,
+      "priority": "P3",
+      "explanation": [
+        "Severity: advisory label MODERATE (CVSS 4.0 vector present, not scored in phase 1), treated as 5.5 (Medium), 22 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.55% chance of exploitation activity in the next 30 days (higher than 47% of all scored CVEs), 1.0 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'flask' is imported at app.py:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 43/100, P3: schedule."
+      ],
+      "fixed_in": [
+        "3.1.4"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2026-102598",
+      "ids": [
+        "CVE-2026-102598",
+        "GHSA-g6x2-hccm-hh4m",
+        "PYSEC-2026-4312"
+      ],
+      "cves": [
+        "CVE-2026-102598"
+      ],
+      "summary": "Werkzeug safe_join() allows Windows special device names",
+      "ecosystem": "PyPI",
+      "package": "werkzeug",
+      "version": "2.2.2",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/werkzeug@2.2.2",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 5.5,
+        "source": "advisory label MODERATE (CVSS 4.0 vector present, not scored in phase 1)",
+        "vector": null,
+        "cvss4_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.0037,
+        "percentile": 0.32926,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'flask' is imported at app.py:2",
+        "evidence": [
+          "app.py:2",
+          "app.py:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 43,
+      "priority": "P3",
+      "explanation": [
+        "Severity: advisory label MODERATE (CVSS 4.0 vector present, not scored in phase 1), treated as 5.5 (Medium), 22 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.37% chance of exploitation activity in the next 30 days (higher than 33% of all scored CVEs), 0.6 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'flask' is imported at app.py:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 43/100, P3: schedule."
+      ],
+      "fixed_in": [
+        "3.1.9"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2026-21860",
+      "ids": [
+        "CVE-2026-21860",
+        "GHSA-87hc-h4r5-73f7",
+        "PYSEC-2026-2044"
+      ],
+      "cves": [
+        "CVE-2026-21860"
+      ],
+      "summary": "Werkzeug safe_join() allows Windows special device names with compound extensions",
+      "ecosystem": "PyPI",
+      "package": "werkzeug",
+      "version": "2.2.2",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/werkzeug@2.2.2",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 5.3,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+        "cvss4_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00475,
+        "percentile": 0.42709,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'flask' is imported at app.py:2",
+        "evidence": [
+          "app.py:2",
+          "app.py:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 42,
+      "priority": "P3",
+      "explanation": [
+        "Severity: CVSS base 5.3 (Medium) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L, 21 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.47% chance of exploitation activity in the next 30 days (higher than 43% of all scored CVEs), 0.8 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'flask' is imported at app.py:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 42/100, P3: schedule."
+      ],
+      "fixed_in": [
+        "3.1.5"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2026-27199",
+      "ids": [
+        "CVE-2026-27199",
+        "GHSA-29vq-49wr-vm6x",
+        "PYSEC-2026-2320"
+      ],
+      "cves": [
+        "CVE-2026-27199"
+      ],
+      "summary": "Werkzeug safe_join() allows Windows special device names",
+      "ecosystem": "PyPI",
+      "package": "werkzeug",
+      "version": "2.2.2",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/werkzeug@2.2.2",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 5.3,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+        "cvss4_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00622,
+        "percentile": 0.51366,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'flask' is imported at app.py:2",
+        "evidence": [
+          "app.py:2",
+          "app.py:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 42,
+      "priority": "P3",
+      "explanation": [
+        "Severity: CVSS base 5.3 (Medium) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L, 21 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.62% chance of exploitation activity in the next 30 days (higher than 51% of all scored CVEs), 1.1 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'flask' is imported at app.py:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 42/100, P3: schedule."
+      ],
+      "fixed_in": [
+        "3.1.6"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2023-23934",
+      "ids": [
+        "CVE-2023-23934",
+        "GHSA-px8h-6qxv-m22q",
+        "PYSEC-2023-57"
+      ],
+      "cves": [
+        "CVE-2023-23934"
+      ],
+      "summary": "Incorrect parsing of nameless cookies leads to __Host- cookies bypass",
+      "ecosystem": "PyPI",
+      "package": "werkzeug",
+      "version": "2.2.2",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/werkzeug@2.2.2",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 2.6,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:A/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00521,
+        "percentile": 0.45796,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'flask' is imported at app.py:2",
+        "evidence": [
+          "app.py:2",
+          "app.py:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 31,
+      "priority": "P3",
+      "explanation": [
+        "Severity: CVSS base 2.6 (Low) computed from CVSS:3.1/AV:A/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N, 10 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.52% chance of exploitation activity in the next 30 days (higher than 46% of all scored CVEs), 0.9 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'flask' is imported at app.py:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 31/100, P3: schedule."
+      ],
+      "fixed_in": [
+        "2.2.3"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2026-102268",
+      "ids": [
+        "CVE-2026-102268",
+        "GHSA-ffc3-869f-jxw9",
+        "PYSEC-2026-4145"
+      ],
+      "cves": [
+        "CVE-2026-102268"
+      ],
+      "summary": "PyJWT: Asymmetric-PEM detection bypass: whitespace/line-ending-mutated public keys skip the HS/asymmetric confusion guard",
+      "ecosystem": "PyPI",
+      "package": "pyjwt",
+      "version": "1.7.1",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/pyjwt@1.7.1",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 9.1,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00266,
+        "percentile": 0.19921,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "not-imported",
+        "detail": "no import in 2 first-party source files and no imported package depends on it",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 23,
+      "priority": "P4",
+      "explanation": [
+        "Severity: CVSS base 9.1 (Critical) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N, 36 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.27% chance of exploitation activity in the next 30 days (higher than 20% of all scored CVEs), 0.5 of 35 points.",
+        "Reachability (not-imported): no import in 2 first-party source files and no imported package depends on it, 0 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Halved because no import path was found.",
+        "Total 23/100, P4: track."
+      ],
+      "fixed_in": [
+        "2.14.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "GHSA-pxh4-856f-4h89",
+      "ids": [
+        "GHSA-pxh4-856f-4h89"
+      ],
+      "cves": [],
+      "summary": "PyJWT: HS256/384/512 verify accepts empty HMAC key via oct JWK (PyJWK/PyJWKClient) enabling token forgery",
+      "ecosystem": "PyPI",
+      "package": "pyjwt",
+      "version": "1.7.1",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/pyjwt@1.7.1",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 7.4,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": null,
+      "reach": {
+        "status": "not-imported",
+        "detail": "no import in 2 first-party source files and no imported package depends on it",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 22,
+      "priority": "P4",
+      "explanation": [
+        "Severity: CVSS base 7.4 (High) computed from CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N, 30 of 40 points.",
+        "Exploitation: not in CISA KEV and no EPSS score (no CVE id, or EPSS unavailable), given a neutral 5 of 35 points.",
+        "Reachability (not-imported): no import in 2 first-party source files and no imported package depends on it, 0 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Halved because no import path was found.",
+        "Total 22/100, P4: track."
+      ],
+      "fixed_in": [
+        "2.14.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2022-29217",
+      "ids": [
+        "CVE-2022-29217",
+        "GHSA-ffqj-6fqr-9h24",
+        "PYSEC-2022-202"
+      ],
+      "cves": [
+        "CVE-2022-29217"
+      ],
+      "summary": "Key confusion through non-blocklisted public key formats",
+      "ecosystem": "PyPI",
+      "package": "pyjwt",
+      "version": "1.7.1",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/pyjwt@1.7.1",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 7.4,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.01355,
+        "percentile": 0.72649,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "not-imported",
+        "detail": "no import in 2 first-party source files and no imported package depends on it",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 21,
+      "priority": "P4",
+      "explanation": [
+        "Severity: CVSS base 7.4 (High) computed from CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N, 30 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 1.35% chance of exploitation activity in the next 30 days (higher than 73% of all scored CVEs), 2.4 of 35 points.",
+        "Reachability (not-imported): no import in 2 first-party source files and no imported package depends on it, 0 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Halved because no import path was found.",
+        "Total 21/100, P4: track."
+      ],
+      "fixed_in": [
+        "2.4.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2026-102267",
+      "ids": [
+        "CVE-2026-102267",
+        "GHSA-9v7f-9g4p-ffgj",
+        "PYSEC-2026-4144"
+      ],
+      "cves": [
+        "CVE-2026-102267"
+      ],
+      "summary": "PyJWT: PyJWKClient follows redirects when fetching JWKS",
+      "ecosystem": "PyPI",
+      "package": "pyjwt",
+      "version": "1.7.1",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/pyjwt@1.7.1",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 7.4,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00159,
+        "percentile": 0.05206,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "not-imported",
+        "detail": "no import in 2 first-party source files and no imported package depends on it",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 20,
+      "priority": "P4",
+      "explanation": [
+        "Severity: CVSS base 7.4 (High) computed from CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N, 30 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.16% chance of exploitation activity in the next 30 days (higher than 5% of all scored CVEs), 0.3 of 35 points.",
+        "Reachability (not-imported): no import in 2 first-party source files and no imported package depends on it, 0 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Halved because no import path was found.",
+        "Total 20/100, P4: track."
+      ],
+      "fixed_in": [
+        "2.14.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2026-32597",
+      "ids": [
+        "CVE-2026-32597",
+        "GHSA-752w-5fwx-jx9f",
+        "PYSEC-2026-120"
+      ],
+      "cves": [
+        "CVE-2026-32597"
+      ],
+      "summary": "PyJWT accepts unknown `crit` header extensions",
+      "ecosystem": "PyPI",
+      "package": "pyjwt",
+      "version": "1.7.1",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/pyjwt@1.7.1",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 7.5,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00294,
+        "percentile": 0.23649,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "not-imported",
+        "detail": "no import in 2 first-party source files and no imported package depends on it",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 20,
+      "priority": "P4",
+      "explanation": [
+        "Severity: CVSS base 7.5 (High) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N, 30 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.29% chance of exploitation activity in the next 30 days (higher than 24% of all scored CVEs), 0.5 of 35 points.",
+        "Reachability (not-imported): no import in 2 first-party source files and no imported package depends on it, 0 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Halved because no import path was found.",
+        "Total 20/100, P4: track."
+      ],
+      "fixed_in": [
+        "2.12.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2026-48526",
+      "ids": [
+        "CVE-2026-48526",
+        "GHSA-xgmm-8j9v-c9wx",
+        "PYSEC-2026-179"
+      ],
+      "cves": [
+        "CVE-2026-48526"
+      ],
+      "summary": "PyJWT: Public-key JWK accepted as HMAC secret enables forged HS256 tokens when mixed families are allowed",
+      "ecosystem": "PyPI",
+      "package": "pyjwt",
+      "version": "1.7.1",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/pyjwt@1.7.1",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 7.4,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00427,
+        "percentile": 0.38904,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "not-imported",
+        "detail": "no import in 2 first-party source files and no imported package depends on it",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 20,
+      "priority": "P4",
+      "explanation": [
+        "Severity: CVSS base 7.4 (High) computed from CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N, 30 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.43% chance of exploitation activity in the next 30 days (higher than 39% of all scored CVEs), 0.7 of 35 points.",
+        "Reachability (not-imported): no import in 2 first-party source files and no imported package depends on it, 0 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Halved because no import path was found.",
+        "Total 20/100, P4: track."
+      ],
+      "fixed_in": [
+        "2.13.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2025-45768",
+      "ids": [
+        "CVE-2025-45768",
+        "PYSEC-2025-183"
+      ],
+      "cves": [
+        "CVE-2025-45768"
+      ],
+      "summary": "pyjwt v2.10.1 was discovered to contain weak encryption. NOTE: this is disputed by the Supplier because the key length is chosen by the appl",
+      "ecosystem": "PyPI",
+      "package": "pyjwt",
+      "version": "1.7.1",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/pyjwt@1.7.1",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 7.0,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00195,
+        "percentile": 0.09549,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "not-imported",
+        "detail": "no import in 2 first-party source files and no imported package depends on it",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 19,
+      "priority": "P4",
+      "explanation": [
+        "Severity: CVSS base 7.0 (High) computed from CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:H, 28 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.19% chance of exploitation activity in the next 30 days (higher than 10% of all scored CVEs), 0.3 of 35 points.",
+        "Reachability (not-imported): no import in 2 first-party source files and no imported package depends on it, 0 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Halved because no import path was found.",
+        "Total 19/100, P4: track."
+      ],
+      "fixed_in": [],
+      "image": ""
+    },
+    {
+      "id": "CVE-2026-101917",
+      "ids": [
+        "CVE-2026-101917",
+        "GHSA-2gx3-rcp4-g85q",
+        "PYSEC-2026-4140"
+      ],
+      "cves": [
+        "CVE-2026-101917"
+      ],
+      "summary": "PyJWT: PyJWKClient still amplifies unauthenticated JWKS fetches on unknown kid values (incomplete fix of CVE-2026-48524)",
+      "ecosystem": "PyPI",
+      "package": "pyjwt",
+      "version": "1.7.1",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/pyjwt@1.7.1",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 5.3,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00428,
+        "percentile": 0.38967,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "not-imported",
+        "detail": "no import in 2 first-party source files and no imported package depends on it",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 16,
+      "priority": "P4",
+      "explanation": [
+        "Severity: CVSS base 5.3 (Medium) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L, 21 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.43% chance of exploitation activity in the next 30 days (higher than 39% of all scored CVEs), 0.7 of 35 points.",
+        "Reachability (not-imported): no import in 2 first-party source files and no imported package depends on it, 0 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Halved because no import path was found.",
+        "Total 16/100, P4: track."
+      ],
+      "fixed_in": [
+        "2.14.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2026-102269",
+      "ids": [
+        "CVE-2026-102269",
+        "GHSA-hxm8-2xgr-2p9m",
+        "PYSEC-2026-4147"
+      ],
+      "cves": [
+        "CVE-2026-102269"
+      ],
+      "summary": "PyJWT: Non-canonical signature segments enable raw-token revocation bypass",
+      "ecosystem": "PyPI",
+      "package": "pyjwt",
+      "version": "1.7.1",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/pyjwt@1.7.1",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 4.8,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00224,
+        "percentile": 0.13778,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "not-imported",
+        "detail": "no import in 2 first-party source files and no imported package depends on it",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 15,
+      "priority": "P4",
+      "explanation": [
+        "Severity: CVSS base 4.8 (Medium) computed from CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N, 19 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.22% chance of exploitation activity in the next 30 days (higher than 14% of all scored CVEs), 0.4 of 35 points.",
+        "Reachability (not-imported): no import in 2 first-party source files and no imported package depends on it, 0 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Halved because no import path was found.",
+        "Total 15/100, P4: track."
+      ],
+      "fixed_in": [
+        "2.14.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2026-102270",
+      "ids": [
+        "CVE-2026-102270",
+        "GHSA-jwrc-g2q2-pq5p",
+        "PYSEC-2026-4148"
+      ],
+      "cves": [
+        "CVE-2026-102270"
+      ],
+      "summary": "PyJWT: ReDoS vulnerability when calling the `is_pem_format` function.",
+      "ecosystem": "PyPI",
+      "package": "pyjwt",
+      "version": "1.7.1",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/pyjwt@1.7.1",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 4.4,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:N/I:N/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00212,
+        "percentile": 0.1209,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "not-imported",
+        "detail": "no import in 2 first-party source files and no imported package depends on it",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 14,
+      "priority": "P4",
+      "explanation": [
+        "Severity: CVSS base 4.4 (Medium) computed from CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:N/I:N/A:H, 18 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.21% chance of exploitation activity in the next 30 days (higher than 12% of all scored CVEs), 0.4 of 35 points.",
+        "Reachability (not-imported): no import in 2 first-party source files and no imported package depends on it, 0 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Halved because no import path was found.",
+        "Total 14/100, P4: track."
+      ],
+      "fixed_in": [
+        "2.14.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2026-48522",
+      "ids": [
+        "CVE-2026-48522",
+        "GHSA-993g-76c3-p5m4",
+        "PYSEC-2026-175"
+      ],
+      "cves": [
+        "CVE-2026-48522"
+      ],
+      "summary": "PyJWT is a JSON Web Token implementation in Python. Prior to 2.13.0, PyJWKClient passes its uri argument directly to urllib.request.urlopen(",
+      "ecosystem": "PyPI",
+      "package": "pyjwt",
+      "version": "1.7.1",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/pyjwt@1.7.1",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 4.2,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:N",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00214,
+        "percentile": 0.12318,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "not-imported",
+        "detail": "no import in 2 first-party source files and no imported package depends on it",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 14,
+      "priority": "P4",
+      "explanation": [
+        "Severity: CVSS base 4.2 (Medium) computed from CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:N, 17 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.21% chance of exploitation activity in the next 30 days (higher than 12% of all scored CVEs), 0.4 of 35 points.",
+        "Reachability (not-imported): no import in 2 first-party source files and no imported package depends on it, 0 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Halved because no import path was found.",
+        "Total 14/100, P4: track."
+      ],
+      "fixed_in": [
+        "2.13.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2026-48524",
+      "ids": [
+        "CVE-2026-48524",
+        "GHSA-fhv5-28vv-h8m8",
+        "PYSEC-2026-177"
+      ],
+      "cves": [
+        "CVE-2026-48524"
+      ],
+      "summary": "PyJWT is a JSON Web Token implementation in Python. Prior to 2.13.0, PyJWKClient.get_signing_key() forces a fresh HTTP request to the JWKS e",
+      "ecosystem": "PyPI",
+      "package": "pyjwt",
+      "version": "1.7.1",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/pyjwt@1.7.1",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 3.7,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.004,
+        "percentile": 0.36365,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "not-imported",
+        "detail": "no import in 2 first-party source files and no imported package depends on it",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 13,
+      "priority": "P4",
+      "explanation": [
+        "Severity: CVSS base 3.7 (Low) computed from CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L, 15 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.40% chance of exploitation activity in the next 30 days (higher than 36% of all scored CVEs), 0.7 of 35 points.",
+        "Reachability (not-imported): no import in 2 first-party source files and no imported package depends on it, 0 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Halved because no import path was found.",
+        "Total 13/100, P4: track."
+      ],
+      "fixed_in": [
+        "2.13.0"
+      ],
+      "image": ""
+    }
+  ],
+  "plan": {
+    "groups": [
+      {
+        "id": "G1",
+        "title": "patch/minor bumps in requirements.txt",
+        "risk": "low",
+        "kind": "deps",
+        "changes": [
+          {
+            "ecosystem": "PyPI",
+            "package": "jinja2",
+            "source": "requirements.txt",
+            "line": 4,
+            "current": "3.1.2",
+            "target": "3.1.6",
+            "bump": "patch",
+            "clears": [
+              "GHSA-cpwx-vrp4-4pq7",
+              "GHSA-gmj6-6f8f-6699",
+              "GHSA-h5c8-rqwp-cp95",
+              "GHSA-h75v-3vvj-5mfj",
+              "GHSA-q2x7-8rv6-6q7h"
+            ],
+            "remaining": [],
+            "reason": "lowest version clean of every known advisory for this package",
+            "spec": "==3.1.2",
+            "mode": "pin"
+          },
+          {
+            "ecosystem": "PyPI",
+            "package": "requests",
+            "source": "requirements.txt",
+            "line": 5,
+            "current": "2.25.1",
+            "target": "2.33.0",
+            "bump": "minor",
+            "clears": [
+              "GHSA-9hjg-9r4m-mvj7",
+              "GHSA-9wx4-h78v-vm56",
+              "GHSA-gc5v-m9x4-r6x2",
+              "GHSA-j8r2-6x86-q33q"
+            ],
+            "remaining": [],
+            "reason": "lowest version clean of every known advisory for this package",
+            "spec": "==2.25.1",
+            "mode": "pin"
+          }
+        ],
+        "fallback": null,
+        "diff": "--- a/requirements.txt\n+++ b/requirements.txt\n@@ -1,7 +1,7 @@\n # Pinned on purpose: these are old releases with published advisories.\n flask==2.2.2\n werkzeug==2.2.2\n-jinja2==3.1.2\n-requests==2.25.1\n+jinja2==3.1.6\n+requests==2.33.0\n # left over from an auth experiment, nothing imports it any more\n pyjwt==1.7.1\n",
+        "score": 56
+      },
+      {
+        "id": "G2",
+        "title": "major upgrade flask 2.2.2 -> 3.1.3 + werkzeug 2.2.2 -> 3.1.9 (coupled: flask 3.1.3 requires werkzeug>=3.1.0)",
+        "risk": "risky",
+        "kind": "deps",
+        "changes": [
+          {
+            "ecosystem": "PyPI",
+            "package": "flask",
+            "source": "requirements.txt",
+            "line": 2,
+            "current": "2.2.2",
+            "target": "3.1.3",
+            "bump": "major",
+            "clears": [
+              "GHSA-68rp-wp8r-4726",
+              "GHSA-m2qf-hxjv-5gpq"
+            ],
+            "remaining": [],
+            "reason": "lowest version clean of every known advisory for this package",
+            "spec": "==2.2.2",
+            "mode": "pin"
+          },
+          {
+            "ecosystem": "PyPI",
+            "package": "werkzeug",
+            "source": "requirements.txt",
+            "line": 3,
+            "current": "2.2.2",
+            "target": "3.1.9",
+            "bump": "major",
+            "clears": [
+              "GHSA-29vq-49wr-vm6x",
+              "GHSA-2g68-c3qc-8985",
+              "GHSA-87hc-h4r5-73f7",
+              "GHSA-f9vj-2wh5-fj8j",
+              "GHSA-g6x2-hccm-hh4m",
+              "GHSA-hgf8-39gv-g3f2",
+              "GHSA-hrfv-mqp8-q5rw",
+              "GHSA-px8h-6qxv-m22q",
+              "GHSA-q34m-jh98-gwm2",
+              "GHSA-xg9f-g7g7-2323"
+            ],
+            "remaining": [],
+            "reason": "lowest version clean of every known advisory for this package",
+            "spec": "==2.2.2",
+            "mode": "pin"
+          }
+        ],
+        "fallback": {
+          "id": "G2b",
+          "title": "fallback flask 2.2.2 -> 2.2.5 + werkzeug 2.2.2 -> 2.3.8",
+          "risk": "low",
+          "kind": "deps",
+          "changes": [
+            {
+              "ecosystem": "PyPI",
+              "package": "flask",
+              "source": "requirements.txt",
+              "line": 2,
+              "current": "2.2.2",
+              "target": "2.2.5",
+              "bump": "patch",
+              "clears": [
+                "GHSA-m2qf-hxjv-5gpq"
+              ],
+              "remaining": [
+                "GHSA-68rp-wp8r-4726"
+              ],
+              "reason": "best fix inside the 2.x line, used if the major upgrade fails",
+              "spec": "==2.2.2",
+              "mode": "pin"
+            },
+            {
+              "ecosystem": "PyPI",
+              "package": "werkzeug",
+              "source": "requirements.txt",
+              "line": 3,
+              "current": "2.2.2",
+              "target": "2.3.8",
+              "bump": "minor",
+              "clears": [
+                "GHSA-hrfv-mqp8-q5rw",
+                "GHSA-px8h-6qxv-m22q",
+                "GHSA-xg9f-g7g7-2323"
+              ],
+              "remaining": [
+                "GHSA-29vq-49wr-vm6x",
+                "GHSA-2g68-c3qc-8985",
+                "GHSA-87hc-h4r5-73f7",
+                "GHSA-f9vj-2wh5-fj8j",
+                "GHSA-g6x2-hccm-hh4m",
+                "GHSA-hgf8-39gv-g3f2",
+                "GHSA-q34m-jh98-gwm2"
+              ],
+              "reason": "best fix inside the 2.x line, used if the major upgrade fails",
+              "spec": "==2.2.2",
+              "mode": "pin"
+            }
+          ],
+          "fallback": null,
+          "diff": "--- a/requirements.txt\n+++ b/requirements.txt\n@@ -1,6 +1,6 @@\n # Pinned on purpose: these are old releases with published advisories.\n-flask==2.2.2\n-werkzeug==2.2.2\n+flask==2.2.5\n+werkzeug==2.3.8\n jinja2==3.1.2\n requests==2.25.1\n # left over from an auth experiment, nothing imports it any more\n",
+          "score": 57
+        },
+        "diff": "--- a/requirements.txt\n+++ b/requirements.txt\n@@ -1,6 +1,6 @@\n # Pinned on purpose: these are old releases with published advisories.\n-flask==2.2.2\n-werkzeug==2.2.2\n+flask==3.1.3\n+werkzeug==3.1.9\n jinja2==3.1.2\n requests==2.25.1\n # left over from an auth experiment, nothing imports it any more\n",
+        "score": 57
+      }
+    ],
+    "deferred": [
+      {
+        "package": "pyjwt",
+        "version": "1.7.1",
+        "findings": [
+          "CVE-2026-102268",
+          "GHSA-pxh4-856f-4h89",
+          "CVE-2022-29217",
+          "CVE-2026-102267",
+          "CVE-2026-32597",
+          "CVE-2026-48526",
+          "CVE-2025-45768",
+          "CVE-2026-101917",
+          "CVE-2026-102269",
+          "CVE-2026-102270",
+          "CVE-2026-48522",
+          "CVE-2026-48524"
+        ],
+        "source": "requirements.txt",
+        "reason": "fix needs a major upgrade to 2.15.0 and the import scan found no path to the package; deferred by policy (see VEX not_affected)"
+      }
+    ],
+    "notes": []
+  },
+  "apply": {
+    "workspace_mode": "git",
+    "branch": "suture/remediate-20261207-114413",
+    "baseline": {
+      "ok": true,
+      "steps": [
+        {
+          "name": "install",
+          "ok": true,
+          "seconds": 8.34,
+          "detail": "exit 0: python -m pip install -q --disable-pip-version-check",
+          "output": ""
+        },
+        {
+          "name": "tests",
+          "ok": true,
+          "seconds": 1.0,
+          "detail": "exit 0: python -m unittest discover -s tests",
+          "output": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.043s\n\nOK\n"
+        },
+        {
+          "name": "behaviour",
+          "ok": true,
+          "seconds": 1.57,
+          "detail": "exit 0",
+          "output": "[\n {\n  \"body\": \"{\\\"status\\\":\\\"ok\\\"}\\n\",\n  \"content_type\": \"application/json\",\n  \"req\": \"GET /health\",\n  \"status\": 200\n },\n {\n  \"body\": \"<h1>Hello &lt;i&gt;x&lt;/i&gt;</h1><p>a, b, c</p><footer>demo</footer>\",\n  \"content_type\": \"text/html; charset=utf-8\",\n  \"req\": \"GET /greet?name=<i>x</i>\",\n  \"status\": 200\n },\n {\n  \"body\": \"{\\\"keys\\\":[\\\"a\\\",\\\"z\\\"],\\\"received\\\":{\\\"a\\\":[1,2],\\\"z\\\":1}}\\n\",\n  \"content_type\": \"application/json\",\n  \"req\": \"POST /echo\",\n  \"status\": 200\n },\n {\n  \"body\": \"<!doctype html>\\n<html lang=en>\\n<title>404 Not Found</title>\\n<h1>Not Found</h1>\\n<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try agai\",\n  \"content_type\": \"text/html; charset=utf-8\",\n  \"req\": \"GET /missing\",\n  \"status\": 404\n },\n {\n  \"body\": \"{\\\"method\\\":\\\"GET\\\",\\\"url\\\":\\\"https://api.example.com/a%20b?v=1\\\"}\\n\",\n  \"content_type\": \"application/json\",\n  \"req\": \"GET /upstream-preview?path=a b\",\n  \"status\": 200\n }\n]\n"
+        }
+      ],
+      "behaviour_diff": ""
+    },
+    "groups": [
+      {
+        "group": "G1",
+        "title": "patch/minor bumps in requirements.txt",
+        "risk": "low",
+        "outcome": "kept",
+        "changes": [
+          {
+            "ecosystem": "PyPI",
+            "package": "jinja2",
+            "source": "requirements.txt",
+            "line": 4,
+            "current": "3.1.2",
+            "target": "3.1.6",
+            "bump": "patch",
+            "clears": [
+              "GHSA-cpwx-vrp4-4pq7",
+              "GHSA-gmj6-6f8f-6699",
+              "GHSA-h5c8-rqwp-cp95",
+              "GHSA-h75v-3vvj-5mfj",
+              "GHSA-q2x7-8rv6-6q7h"
+            ],
+            "remaining": [],
+            "reason": "lowest version clean of every known advisory for this package",
+            "spec": "==3.1.2",
+            "mode": "pin"
+          },
+          {
+            "ecosystem": "PyPI",
+            "package": "requests",
+            "source": "requirements.txt",
+            "line": 5,
+            "current": "2.25.1",
+            "target": "2.33.0",
+            "bump": "minor",
+            "clears": [
+              "GHSA-9hjg-9r4m-mvj7",
+              "GHSA-9wx4-h78v-vm56",
+              "GHSA-gc5v-m9x4-r6x2",
+              "GHSA-j8r2-6x86-q33q"
+            ],
+            "remaining": [],
+            "reason": "lowest version clean of every known advisory for this package",
+            "spec": "==2.25.1",
+            "mode": "pin"
+          }
+        ],
+        "verification": {
+          "ok": true,
+          "steps": [
+            {
+              "name": "install",
+              "ok": true,
+              "seconds": 4.55,
+              "detail": "exit 0: python -m pip install -q --disable-pip-version-check",
+              "output": ""
+            },
+            {
+              "name": "tests",
+              "ok": true,
+              "seconds": 1.52,
+              "detail": "exit 0: python -m unittest discover -s tests",
+              "output": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.043s\n\nOK\n"
+            },
+            {
+              "name": "behaviour",
+              "ok": true,
+              "seconds": 1.12,
+              "detail": "exit 0",
+              "output": "[\n {\n  \"body\": \"{\\\"status\\\":\\\"ok\\\"}\\n\",\n  \"content_type\": \"application/json\",\n  \"req\": \"GET /health\",\n  \"status\": 200\n },\n {\n  \"body\": \"<h1>Hello &lt;i&gt;x&lt;/i&gt;</h1><p>a, b, c</p><footer>demo</footer>\",\n  \"content_type\": \"text/html; charset=utf-8\",\n  \"req\": \"GET /greet?name=<i>x</i>\",\n  \"status\": 200\n },\n {\n  \"body\": \"{\\\"keys\\\":[\\\"a\\\",\\\"z\\\"],\\\"received\\\":{\\\"a\\\":[1,2],\\\"z\\\":1}}\\n\",\n  \"content_type\": \"application/json\",\n  \"req\": \"POST /echo\",\n  \"status\": 200\n },\n {\n  \"body\": \"<!doctype html>\\n<html lang=en>\\n<title>404 Not Found</title>\\n<h1>Not Found</h1>\\n<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try agai\",\n  \"content_type\": \"text/html; charset=utf-8\",\n  \"req\": \"GET /missing\",\n  \"status\": 404\n },\n {\n  \"body\": \"{\\\"method\\\":\\\"GET\\\",\\\"url\\\":\\\"https://api.example.com/a%20b?v=1\\\"}\\n\",\n  \"content_type\": \"application/json\",\n  \"req\": \"GET /upstream-preview?path=a b\",\n  \"status\": 200\n }\n]\n"
+            }
+          ],
+          "behaviour_diff": ""
+        },
+        "reason": "",
+        "commit": "b5af8c9",
+        "seconds": 7.56,
+        "files": [
+          "requirements.txt"
+        ],
+        "diff": "--- a/requirements.txt\n+++ b/requirements.txt\n@@ -1,7 +1,7 @@\n # Pinned on purpose: these are old releases with published advisories.\n flask==2.2.2\n werkzeug==2.2.2\n-jinja2==3.1.2\n-requests==2.25.1\n+jinja2==3.1.6\n+requests==2.33.0\n # left over from an auth experiment, nothing imports it any more\n pyjwt==1.7.1\n"
+      },
+      {
+        "group": "G2",
+        "title": "major upgrade flask 2.2.2 -> 3.1.3 + werkzeug 2.2.2 -> 3.1.9 (coupled: flask 3.1.3 requires werkzeug>=3.1.0)",
+        "risk": "risky",
+        "outcome": "rolled-back",
+        "changes": [
+          {
+            "ecosystem": "PyPI",
+            "package": "flask",
+            "source": "requirements.txt",
+            "line": 2,
+            "current": "2.2.2",
+            "target": "3.1.3",
+            "bump": "major",
+            "clears": [
+              "GHSA-68rp-wp8r-4726",
+              "GHSA-m2qf-hxjv-5gpq"
+            ],
+            "remaining": [],
+            "reason": "lowest version clean of every known advisory for this package",
+            "spec": "==2.2.2",
+            "mode": "pin"
+          },
+          {
+            "ecosystem": "PyPI",
+            "package": "werkzeug",
+            "source": "requirements.txt",
+            "line": 3,
+            "current": "2.2.2",
+            "target": "3.1.9",
+            "bump": "major",
+            "clears": [
+              "GHSA-29vq-49wr-vm6x",
+              "GHSA-2g68-c3qc-8985",
+              "GHSA-87hc-h4r5-73f7",
+              "GHSA-f9vj-2wh5-fj8j",
+              "GHSA-g6x2-hccm-hh4m",
+              "GHSA-hgf8-39gv-g3f2",
+              "GHSA-hrfv-mqp8-q5rw",
+              "GHSA-px8h-6qxv-m22q",
+              "GHSA-q34m-jh98-gwm2",
+              "GHSA-xg9f-g7g7-2323"
+            ],
+            "remaining": [],
+            "reason": "lowest version clean of every known advisory for this package",
+            "spec": "==2.2.2",
+            "mode": "pin"
+          }
+        ],
+        "verification": {
+          "ok": false,
+          "steps": [
+            {
+              "name": "install",
+              "ok": true,
+              "seconds": 4.45,
+              "detail": "exit 0: python -m pip install -q --disable-pip-version-check",
+              "output": ""
+            },
+            {
+              "name": "tests",
+              "ok": false,
+              "seconds": 0.81,
+              "detail": "exit 1: python -m unittest discover -s tests",
+              "output": "E\n======================================================================\nERROR: tests.test_app (unittest.loader._FailedTest.tests.test_app)\n----------------------------------------------------------------------\nImportError: Failed to import test module: tests.test_app\nTraceback (most recent call last):\n  File \"~\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\unittest\\loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n  File \"~\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\unittest\\loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n    ~~~~~~~~~~^^^^^^\n  File \"<workspace>\\tests\\test_app.py\", line 3, in <module>\n    from app import app, upstream_request\n  File \"<workspace>\\app.py\", line 2, in <module>\n    from flask import Flask, Markup, jsonify, render_template_string, request\nImportError: cannot import name 'Markup' from 'flask' (<workspace>\\.suture-venv\\Lib\\site-packages\\flask\\__init__.py)\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
+            }
+          ],
+          "behaviour_diff": ""
+        },
+        "reason": "tests failed: exit 1: python -m unittest discover -s tests",
+        "commit": "",
+        "seconds": 10.01,
+        "files": [
+          "requirements.txt"
+        ],
+        "diff": "--- a/requirements.txt\n+++ b/requirements.txt\n@@ -1,6 +1,6 @@\n # Pinned on purpose: these are old releases with published advisories.\n-flask==2.2.2\n-werkzeug==2.2.2\n+flask==3.1.3\n+werkzeug==3.1.9\n jinja2==3.1.6\n requests==2.33.0\n # left over from an auth experiment, nothing imports it any more\n"
+      },
+      {
+        "group": "G2b",
+        "title": "fallback flask 2.2.2 -> 2.2.5 + werkzeug 2.2.2 -> 2.3.8",
+        "risk": "low",
+        "outcome": "kept",
+        "changes": [
+          {
+            "ecosystem": "PyPI",
+            "package": "flask",
+            "source": "requirements.txt",
+            "line": 2,
+            "current": "2.2.2",
+            "target": "2.2.5",
+            "bump": "patch",
+            "clears": [
+              "GHSA-m2qf-hxjv-5gpq"
+            ],
+            "remaining": [
+              "GHSA-68rp-wp8r-4726"
+            ],
+            "reason": "best fix inside the 2.x line, used if the major upgrade fails",
+            "spec": "==2.2.2",
+            "mode": "pin"
+          },
+          {
+            "ecosystem": "PyPI",
+            "package": "werkzeug",
+            "source": "requirements.txt",
+            "line": 3,
+            "current": "2.2.2",
+            "target": "2.3.8",
+            "bump": "minor",
+            "clears": [
+              "GHSA-hrfv-mqp8-q5rw",
+              "GHSA-px8h-6qxv-m22q",
+              "GHSA-xg9f-g7g7-2323"
+            ],
+            "remaining": [
+              "GHSA-29vq-49wr-vm6x",
+              "GHSA-2g68-c3qc-8985",
+              "GHSA-87hc-h4r5-73f7",
+              "GHSA-f9vj-2wh5-fj8j",
+              "GHSA-g6x2-hccm-hh4m",
+              "GHSA-hgf8-39gv-g3f2",
+              "GHSA-q34m-jh98-gwm2"
+            ],
+            "reason": "best fix inside the 2.x line, used if the major upgrade fails",
+            "spec": "==2.2.2",
+            "mode": "pin"
+          }
+        ],
+        "verification": {
+          "ok": true,
+          "steps": [
+            {
+              "name": "install",
+              "ok": true,
+              "seconds": 6.52,
+              "detail": "exit 0: python -m pip install -q --disable-pip-version-check",
+              "output": ""
+            },
+            {
+              "name": "tests",
+              "ok": true,
+              "seconds": 1.05,
+              "detail": "exit 0: python -m unittest discover -s tests",
+              "output": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.031s\n\nOK\n"
+            },
+            {
+              "name": "behaviour",
+              "ok": true,
+              "seconds": 1.09,
+              "detail": "exit 0",
+              "output": "[\n {\n  \"body\": \"{\\\"status\\\":\\\"ok\\\"}\\n\",\n  \"content_type\": \"application/json\",\n  \"req\": \"GET /health\",\n  \"status\": 200\n },\n {\n  \"body\": \"<h1>Hello &lt;i&gt;x&lt;/i&gt;</h1><p>a, b, c</p><footer>demo</footer>\",\n  \"content_type\": \"text/html; charset=utf-8\",\n  \"req\": \"GET /greet?name=<i>x</i>\",\n  \"status\": 200\n },\n {\n  \"body\": \"{\\\"keys\\\":[\\\"a\\\",\\\"z\\\"],\\\"received\\\":{\\\"a\\\":[1,2],\\\"z\\\":1}}\\n\",\n  \"content_type\": \"application/json\",\n  \"req\": \"POST /echo\",\n  \"status\": 200\n },\n {\n  \"body\": \"<!doctype html>\\n<html lang=en>\\n<title>404 Not Found</title>\\n<h1>Not Found</h1>\\n<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try agai\",\n  \"content_type\": \"text/html; charset=utf-8\",\n  \"req\": \"GET /missing\",\n  \"status\": 404\n },\n {\n  \"body\": \"{\\\"method\\\":\\\"GET\\\",\\\"url\\\":\\\"https://api.example.com/a%20b?v=1\\\"}\\n\",\n  \"content_type\": \"application/json\",\n  \"req\": \"GET /upstream-preview?path=a b\",\n  \"status\": 200\n }\n]\n"
+            }
+          ],
+          "behaviour_diff": ""
+        },
+        "reason": "",
+        "commit": "daaf317",
+        "seconds": 9.21,
+        "files": [
+          "requirements.txt"
+        ],
+        "diff": "--- a/requirements.txt\n+++ b/requirements.txt\n@@ -1,6 +1,6 @@\n # Pinned on purpose: these are old releases with published advisories.\n-flask==2.2.2\n-werkzeug==2.2.2\n+flask==2.2.5\n+werkzeug==2.3.8\n jinja2==3.1.6\n requests==2.33.0\n # left over from an auth experiment, nothing imports it any more\n"
+      }
+    ],
+    "written": [],
+    "seconds": 53.68,
+    "note": "",
+    "aborted": ""
+  },
+  "residual_findings": [
+    {
+      "id": "CVE-2024-34069",
+      "ids": [
+        "CVE-2024-34069",
+        "GHSA-2g68-c3qc-8985",
+        "PYSEC-2026-2043"
+      ],
+      "cves": [
+        "CVE-2024-34069"
+      ],
+      "summary": "Werkzeug debugger vulnerable to remote execution when interacting with attacker controlled domain",
+      "ecosystem": "PyPI",
+      "package": "werkzeug",
+      "version": "2.3.8",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/werkzeug@2.3.8",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 7.5,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.03397,
+        "percentile": 0.89246,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'flask' is imported at app.py:2",
+        "evidence": [
+          "app.py:2",
+          "app.py:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 56,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 7.5 (High) computed from CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H, 30 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 3.40% chance of exploitation activity in the next 30 days (higher than 89% of all scored CVEs), 5.9 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'flask' is imported at app.py:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 56/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "3.0.3"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2024-49767",
+      "ids": [
+        "CVE-2024-49767",
+        "GHSA-q34m-jh98-gwm2",
+        "PYSEC-2026-1860",
+        "PYSEC-2026-3417"
+      ],
+      "cves": [
+        "CVE-2024-49767"
+      ],
+      "summary": "Werkzeug possible resource exhaustion when parsing file data in forms",
+      "ecosystem": "PyPI",
+      "package": "werkzeug",
+      "version": "2.3.8",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/werkzeug@2.3.8",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 7.5,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "cvss4_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.01095,
+        "percentile": 0.66739,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'flask' is imported at app.py:2",
+        "evidence": [
+          "app.py:2",
+          "app.py:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 52,
+      "priority": "P2",
+      "explanation": [
+        "Severity: CVSS base 7.5 (High) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H, 30 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 1.09% chance of exploitation activity in the next 30 days (higher than 67% of all scored CVEs), 1.9 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'flask' is imported at app.py:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 52/100, P2: fix in this cycle."
+      ],
+      "fixed_in": [
+        "3.0.6"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2026-27205",
+      "ids": [
+        "CVE-2026-27205",
+        "GHSA-68rp-wp8r-4726",
+        "PYSEC-2026-2151"
+      ],
+      "cves": [
+        "CVE-2026-27205"
+      ],
+      "summary": "Flask session does not add `Vary: Cookie` header when accessed in some ways",
+      "ecosystem": "PyPI",
+      "package": "flask",
+      "version": "2.2.5",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/flask@2.2.5",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 4.3,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N",
+        "cvss4_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00405,
+        "percentile": 0.36904,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "imported",
+        "detail": "imported by first-party code at app.py:2",
+        "evidence": [
+          "app.py:2",
+          "app.py:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 43,
+      "priority": "P3",
+      "explanation": [
+        "Severity: CVSS base 4.3 (Medium) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N, 17 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.40% chance of exploitation activity in the next 30 days (higher than 37% of all scored CVEs), 0.7 of 35 points.",
+        "Reachability (imported): imported by first-party code at app.py:2, 15 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 43/100, P3: schedule."
+      ],
+      "fixed_in": [
+        "3.1.3"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2024-49766",
+      "ids": [
+        "CVE-2024-49766",
+        "GHSA-f9vj-2wh5-fj8j",
+        "PYSEC-2026-2045"
+      ],
+      "cves": [
+        "CVE-2024-49766"
+      ],
+      "summary": "Werkzeug safe_join not safe on Windows",
+      "ecosystem": "PyPI",
+      "package": "werkzeug",
+      "version": "2.3.8",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/werkzeug@2.3.8",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 5.5,
+        "source": "advisory label MODERATE (CVSS 4.0 vector present, not scored in phase 1)",
+        "vector": null,
+        "cvss4_vector": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00776,
+        "percentile": 0.57274,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'flask' is imported at app.py:2",
+        "evidence": [
+          "app.py:2",
+          "app.py:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 43,
+      "priority": "P3",
+      "explanation": [
+        "Severity: advisory label MODERATE (CVSS 4.0 vector present, not scored in phase 1), treated as 5.5 (Medium), 22 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.78% chance of exploitation activity in the next 30 days (higher than 57% of all scored CVEs), 1.4 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'flask' is imported at app.py:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 43/100, P3: schedule."
+      ],
+      "fixed_in": [
+        "3.0.6"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2025-66221",
+      "ids": [
+        "CVE-2025-66221",
+        "GHSA-hgf8-39gv-g3f2",
+        "PYSEC-2026-2046"
+      ],
+      "cves": [
+        "CVE-2025-66221"
+      ],
+      "summary": "Werkzeug safe_join() allows Windows special device names",
+      "ecosystem": "PyPI",
+      "package": "werkzeug",
+      "version": "2.3.8",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/werkzeug@2.3.8",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 5.5,
+        "source": "advisory label MODERATE (CVSS 4.0 vector present, not scored in phase 1)",
+        "vector": null,
+        "cvss4_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00547,
+        "percentile": 0.474,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'flask' is imported at app.py:2",
+        "evidence": [
+          "app.py:2",
+          "app.py:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 43,
+      "priority": "P3",
+      "explanation": [
+        "Severity: advisory label MODERATE (CVSS 4.0 vector present, not scored in phase 1), treated as 5.5 (Medium), 22 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.55% chance of exploitation activity in the next 30 days (higher than 47% of all scored CVEs), 1.0 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'flask' is imported at app.py:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 43/100, P3: schedule."
+      ],
+      "fixed_in": [
+        "3.1.4"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2026-102598",
+      "ids": [
+        "CVE-2026-102598",
+        "GHSA-g6x2-hccm-hh4m",
+        "PYSEC-2026-4312"
+      ],
+      "cves": [
+        "CVE-2026-102598"
+      ],
+      "summary": "Werkzeug safe_join() allows Windows special device names",
+      "ecosystem": "PyPI",
+      "package": "werkzeug",
+      "version": "2.3.8",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/werkzeug@2.3.8",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 5.5,
+        "source": "advisory label MODERATE (CVSS 4.0 vector present, not scored in phase 1)",
+        "vector": null,
+        "cvss4_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.0037,
+        "percentile": 0.32926,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'flask' is imported at app.py:2",
+        "evidence": [
+          "app.py:2",
+          "app.py:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 43,
+      "priority": "P3",
+      "explanation": [
+        "Severity: advisory label MODERATE (CVSS 4.0 vector present, not scored in phase 1), treated as 5.5 (Medium), 22 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.37% chance of exploitation activity in the next 30 days (higher than 33% of all scored CVEs), 0.6 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'flask' is imported at app.py:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 43/100, P3: schedule."
+      ],
+      "fixed_in": [
+        "3.1.9"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2026-21860",
+      "ids": [
+        "CVE-2026-21860",
+        "GHSA-87hc-h4r5-73f7",
+        "PYSEC-2026-2044"
+      ],
+      "cves": [
+        "CVE-2026-21860"
+      ],
+      "summary": "Werkzeug safe_join() allows Windows special device names with compound extensions",
+      "ecosystem": "PyPI",
+      "package": "werkzeug",
+      "version": "2.3.8",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/werkzeug@2.3.8",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 5.3,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+        "cvss4_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00475,
+        "percentile": 0.42709,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'flask' is imported at app.py:2",
+        "evidence": [
+          "app.py:2",
+          "app.py:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 42,
+      "priority": "P3",
+      "explanation": [
+        "Severity: CVSS base 5.3 (Medium) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L, 21 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.47% chance of exploitation activity in the next 30 days (higher than 43% of all scored CVEs), 0.8 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'flask' is imported at app.py:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 42/100, P3: schedule."
+      ],
+      "fixed_in": [
+        "3.1.5"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2026-27199",
+      "ids": [
+        "CVE-2026-27199",
+        "GHSA-29vq-49wr-vm6x",
+        "PYSEC-2026-2320"
+      ],
+      "cves": [
+        "CVE-2026-27199"
+      ],
+      "summary": "Werkzeug safe_join() allows Windows special device names",
+      "ecosystem": "PyPI",
+      "package": "werkzeug",
+      "version": "2.3.8",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/werkzeug@2.3.8",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 5.3,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+        "cvss4_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00622,
+        "percentile": 0.51366,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "indirect",
+        "detail": "not imported directly, but its dependent 'flask' is imported at app.py:2",
+        "evidence": [
+          "app.py:2",
+          "app.py:2"
+        ]
+      },
+      "internet_facing": true,
+      "score": 42,
+      "priority": "P3",
+      "explanation": [
+        "Severity: CVSS base 5.3 (Medium) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L, 21 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.62% chance of exploitation activity in the next 30 days (higher than 51% of all scored CVEs), 1.1 of 35 points.",
+        "Reachability (indirect): not imported directly, but its dependent 'flask' is imported at app.py:2, 10 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Total 42/100, P3: schedule."
+      ],
+      "fixed_in": [
+        "3.1.6"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2026-102268",
+      "ids": [
+        "CVE-2026-102268",
+        "GHSA-ffc3-869f-jxw9",
+        "PYSEC-2026-4145"
+      ],
+      "cves": [
+        "CVE-2026-102268"
+      ],
+      "summary": "PyJWT: Asymmetric-PEM detection bypass: whitespace/line-ending-mutated public keys skip the HS/asymmetric confusion guard",
+      "ecosystem": "PyPI",
+      "package": "pyjwt",
+      "version": "1.7.1",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/pyjwt@1.7.1",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 9.1,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00266,
+        "percentile": 0.19921,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "not-imported",
+        "detail": "no import in 2 first-party source files and no imported package depends on it",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 23,
+      "priority": "P4",
+      "explanation": [
+        "Severity: CVSS base 9.1 (Critical) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N, 36 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.27% chance of exploitation activity in the next 30 days (higher than 20% of all scored CVEs), 0.5 of 35 points.",
+        "Reachability (not-imported): no import in 2 first-party source files and no imported package depends on it, 0 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Halved because no import path was found.",
+        "Total 23/100, P4: track."
+      ],
+      "fixed_in": [
+        "2.14.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "GHSA-pxh4-856f-4h89",
+      "ids": [
+        "GHSA-pxh4-856f-4h89"
+      ],
+      "cves": [],
+      "summary": "PyJWT: HS256/384/512 verify accepts empty HMAC key via oct JWK (PyJWK/PyJWKClient) enabling token forgery",
+      "ecosystem": "PyPI",
+      "package": "pyjwt",
+      "version": "1.7.1",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/pyjwt@1.7.1",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 7.4,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": null,
+      "reach": {
+        "status": "not-imported",
+        "detail": "no import in 2 first-party source files and no imported package depends on it",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 22,
+      "priority": "P4",
+      "explanation": [
+        "Severity: CVSS base 7.4 (High) computed from CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N, 30 of 40 points.",
+        "Exploitation: not in CISA KEV and no EPSS score (no CVE id, or EPSS unavailable), given a neutral 5 of 35 points.",
+        "Reachability (not-imported): no import in 2 first-party source files and no imported package depends on it, 0 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Halved because no import path was found.",
+        "Total 22/100, P4: track."
+      ],
+      "fixed_in": [
+        "2.14.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2022-29217",
+      "ids": [
+        "CVE-2022-29217",
+        "GHSA-ffqj-6fqr-9h24",
+        "PYSEC-2022-202"
+      ],
+      "cves": [
+        "CVE-2022-29217"
+      ],
+      "summary": "Key confusion through non-blocklisted public key formats",
+      "ecosystem": "PyPI",
+      "package": "pyjwt",
+      "version": "1.7.1",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/pyjwt@1.7.1",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 7.4,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.01355,
+        "percentile": 0.72649,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "not-imported",
+        "detail": "no import in 2 first-party source files and no imported package depends on it",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 21,
+      "priority": "P4",
+      "explanation": [
+        "Severity: CVSS base 7.4 (High) computed from CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N, 30 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 1.35% chance of exploitation activity in the next 30 days (higher than 73% of all scored CVEs), 2.4 of 35 points.",
+        "Reachability (not-imported): no import in 2 first-party source files and no imported package depends on it, 0 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Halved because no import path was found.",
+        "Total 21/100, P4: track."
+      ],
+      "fixed_in": [
+        "2.4.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2026-102267",
+      "ids": [
+        "CVE-2026-102267",
+        "GHSA-9v7f-9g4p-ffgj",
+        "PYSEC-2026-4144"
+      ],
+      "cves": [
+        "CVE-2026-102267"
+      ],
+      "summary": "PyJWT: PyJWKClient follows redirects when fetching JWKS",
+      "ecosystem": "PyPI",
+      "package": "pyjwt",
+      "version": "1.7.1",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/pyjwt@1.7.1",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 7.4,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00159,
+        "percentile": 0.05206,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "not-imported",
+        "detail": "no import in 2 first-party source files and no imported package depends on it",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 20,
+      "priority": "P4",
+      "explanation": [
+        "Severity: CVSS base 7.4 (High) computed from CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N, 30 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.16% chance of exploitation activity in the next 30 days (higher than 5% of all scored CVEs), 0.3 of 35 points.",
+        "Reachability (not-imported): no import in 2 first-party source files and no imported package depends on it, 0 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Halved because no import path was found.",
+        "Total 20/100, P4: track."
+      ],
+      "fixed_in": [
+        "2.14.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2026-32597",
+      "ids": [
+        "CVE-2026-32597",
+        "GHSA-752w-5fwx-jx9f",
+        "PYSEC-2026-120"
+      ],
+      "cves": [
+        "CVE-2026-32597"
+      ],
+      "summary": "PyJWT accepts unknown `crit` header extensions",
+      "ecosystem": "PyPI",
+      "package": "pyjwt",
+      "version": "1.7.1",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/pyjwt@1.7.1",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 7.5,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00294,
+        "percentile": 0.23649,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "not-imported",
+        "detail": "no import in 2 first-party source files and no imported package depends on it",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 20,
+      "priority": "P4",
+      "explanation": [
+        "Severity: CVSS base 7.5 (High) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N, 30 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.29% chance of exploitation activity in the next 30 days (higher than 24% of all scored CVEs), 0.5 of 35 points.",
+        "Reachability (not-imported): no import in 2 first-party source files and no imported package depends on it, 0 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Halved because no import path was found.",
+        "Total 20/100, P4: track."
+      ],
+      "fixed_in": [
+        "2.12.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2026-48526",
+      "ids": [
+        "CVE-2026-48526",
+        "GHSA-xgmm-8j9v-c9wx",
+        "PYSEC-2026-179"
+      ],
+      "cves": [
+        "CVE-2026-48526"
+      ],
+      "summary": "PyJWT: Public-key JWK accepted as HMAC secret enables forged HS256 tokens when mixed families are allowed",
+      "ecosystem": "PyPI",
+      "package": "pyjwt",
+      "version": "1.7.1",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/pyjwt@1.7.1",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 7.4,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00427,
+        "percentile": 0.38904,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "not-imported",
+        "detail": "no import in 2 first-party source files and no imported package depends on it",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 20,
+      "priority": "P4",
+      "explanation": [
+        "Severity: CVSS base 7.4 (High) computed from CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N, 30 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.43% chance of exploitation activity in the next 30 days (higher than 39% of all scored CVEs), 0.7 of 35 points.",
+        "Reachability (not-imported): no import in 2 first-party source files and no imported package depends on it, 0 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Halved because no import path was found.",
+        "Total 20/100, P4: track."
+      ],
+      "fixed_in": [
+        "2.13.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2025-45768",
+      "ids": [
+        "CVE-2025-45768",
+        "PYSEC-2025-183"
+      ],
+      "cves": [
+        "CVE-2025-45768"
+      ],
+      "summary": "pyjwt v2.10.1 was discovered to contain weak encryption. NOTE: this is disputed by the Supplier because the key length is chosen by the appl",
+      "ecosystem": "PyPI",
+      "package": "pyjwt",
+      "version": "1.7.1",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/pyjwt@1.7.1",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 7.0,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00195,
+        "percentile": 0.09549,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "not-imported",
+        "detail": "no import in 2 first-party source files and no imported package depends on it",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 19,
+      "priority": "P4",
+      "explanation": [
+        "Severity: CVSS base 7.0 (High) computed from CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:H, 28 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.19% chance of exploitation activity in the next 30 days (higher than 10% of all scored CVEs), 0.3 of 35 points.",
+        "Reachability (not-imported): no import in 2 first-party source files and no imported package depends on it, 0 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Halved because no import path was found.",
+        "Total 19/100, P4: track."
+      ],
+      "fixed_in": [],
+      "image": ""
+    },
+    {
+      "id": "CVE-2026-101917",
+      "ids": [
+        "CVE-2026-101917",
+        "GHSA-2gx3-rcp4-g85q",
+        "PYSEC-2026-4140"
+      ],
+      "cves": [
+        "CVE-2026-101917"
+      ],
+      "summary": "PyJWT: PyJWKClient still amplifies unauthenticated JWKS fetches on unknown kid values (incomplete fix of CVE-2026-48524)",
+      "ecosystem": "PyPI",
+      "package": "pyjwt",
+      "version": "1.7.1",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/pyjwt@1.7.1",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 5.3,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00428,
+        "percentile": 0.38967,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "not-imported",
+        "detail": "no import in 2 first-party source files and no imported package depends on it",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 16,
+      "priority": "P4",
+      "explanation": [
+        "Severity: CVSS base 5.3 (Medium) computed from CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L, 21 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.43% chance of exploitation activity in the next 30 days (higher than 39% of all scored CVEs), 0.7 of 35 points.",
+        "Reachability (not-imported): no import in 2 first-party source files and no imported package depends on it, 0 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Halved because no import path was found.",
+        "Total 16/100, P4: track."
+      ],
+      "fixed_in": [
+        "2.14.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2026-102269",
+      "ids": [
+        "CVE-2026-102269",
+        "GHSA-hxm8-2xgr-2p9m",
+        "PYSEC-2026-4147"
+      ],
+      "cves": [
+        "CVE-2026-102269"
+      ],
+      "summary": "PyJWT: Non-canonical signature segments enable raw-token revocation bypass",
+      "ecosystem": "PyPI",
+      "package": "pyjwt",
+      "version": "1.7.1",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/pyjwt@1.7.1",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 4.8,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00224,
+        "percentile": 0.13778,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "not-imported",
+        "detail": "no import in 2 first-party source files and no imported package depends on it",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 15,
+      "priority": "P4",
+      "explanation": [
+        "Severity: CVSS base 4.8 (Medium) computed from CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N, 19 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.22% chance of exploitation activity in the next 30 days (higher than 14% of all scored CVEs), 0.4 of 35 points.",
+        "Reachability (not-imported): no import in 2 first-party source files and no imported package depends on it, 0 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Halved because no import path was found.",
+        "Total 15/100, P4: track."
+      ],
+      "fixed_in": [
+        "2.14.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2026-102270",
+      "ids": [
+        "CVE-2026-102270",
+        "GHSA-jwrc-g2q2-pq5p",
+        "PYSEC-2026-4148"
+      ],
+      "cves": [
+        "CVE-2026-102270"
+      ],
+      "summary": "PyJWT: ReDoS vulnerability when calling the `is_pem_format` function.",
+      "ecosystem": "PyPI",
+      "package": "pyjwt",
+      "version": "1.7.1",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/pyjwt@1.7.1",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 4.4,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:N/I:N/A:H",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00212,
+        "percentile": 0.1209,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "not-imported",
+        "detail": "no import in 2 first-party source files and no imported package depends on it",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 14,
+      "priority": "P4",
+      "explanation": [
+        "Severity: CVSS base 4.4 (Medium) computed from CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:N/I:N/A:H, 18 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.21% chance of exploitation activity in the next 30 days (higher than 12% of all scored CVEs), 0.4 of 35 points.",
+        "Reachability (not-imported): no import in 2 first-party source files and no imported package depends on it, 0 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Halved because no import path was found.",
+        "Total 14/100, P4: track."
+      ],
+      "fixed_in": [
+        "2.14.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2026-48522",
+      "ids": [
+        "CVE-2026-48522",
+        "GHSA-993g-76c3-p5m4",
+        "PYSEC-2026-175"
+      ],
+      "cves": [
+        "CVE-2026-48522"
+      ],
+      "summary": "PyJWT is a JSON Web Token implementation in Python. Prior to 2.13.0, PyJWKClient passes its uri argument directly to urllib.request.urlopen(",
+      "ecosystem": "PyPI",
+      "package": "pyjwt",
+      "version": "1.7.1",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/pyjwt@1.7.1",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 4.2,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:N",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.00214,
+        "percentile": 0.12318,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "not-imported",
+        "detail": "no import in 2 first-party source files and no imported package depends on it",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 14,
+      "priority": "P4",
+      "explanation": [
+        "Severity: CVSS base 4.2 (Medium) computed from CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:N, 17 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.21% chance of exploitation activity in the next 30 days (higher than 12% of all scored CVEs), 0.4 of 35 points.",
+        "Reachability (not-imported): no import in 2 first-party source files and no imported package depends on it, 0 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Halved because no import path was found.",
+        "Total 14/100, P4: track."
+      ],
+      "fixed_in": [
+        "2.13.0"
+      ],
+      "image": ""
+    },
+    {
+      "id": "CVE-2026-48524",
+      "ids": [
+        "CVE-2026-48524",
+        "GHSA-fhv5-28vv-h8m8",
+        "PYSEC-2026-177"
+      ],
+      "cves": [
+        "CVE-2026-48524"
+      ],
+      "summary": "PyJWT is a JSON Web Token implementation in Python. Prior to 2.13.0, PyJWKClient.get_signing_key() forces a fresh HTTP request to the JWKS e",
+      "ecosystem": "PyPI",
+      "package": "pyjwt",
+      "version": "1.7.1",
+      "source": "requirements.txt",
+      "purl": "pkg:pypi/pyjwt@1.7.1",
+      "direct": true,
+      "kind": "package",
+      "severity": {
+        "score": 3.7,
+        "source": "CVSS 3.x vector",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+        "cvss4_vector": null
+      },
+      "kev": null,
+      "epss": {
+        "epss": 0.004,
+        "percentile": 0.36365,
+        "date": "2026-12-07"
+      },
+      "reach": {
+        "status": "not-imported",
+        "detail": "no import in 2 first-party source files and no imported package depends on it",
+        "evidence": []
+      },
+      "internet_facing": true,
+      "score": 13,
+      "priority": "P4",
+      "explanation": [
+        "Severity: CVSS base 3.7 (Low) computed from CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L, 15 of 40 points.",
+        "Exploitation: not in CISA KEV. EPSS gives a 0.40% chance of exploitation activity in the next 30 days (higher than 36% of all scored CVEs), 0.7 of 35 points.",
+        "Reachability (not-imported): no import in 2 first-party source files and no imported package depends on it, 0 of 15 points.",
+        "Exposure: suture.json marks this service internet-facing, 10 of 10 points.",
+        "Halved because no import path was found.",
+        "Total 13/100, P4: track."
+      ],
+      "fixed_in": [
+        "2.13.0"
+      ],
+      "image": ""
+    }
+  ]
+}
