@@ -1,0 +1,483 @@
+{
+ "body": {
+  "affected": [
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-14697.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.10",
+     "name": "musl",
+     "purl": "pkg:apk/alpine/musl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0.9.12"
+       },
+       {
+        "fixed": "1.1.22-r3"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-14697.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.11",
+     "name": "musl",
+     "purl": "pkg:apk/alpine/musl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0.9.12"
+       },
+       {
+        "fixed": "1.1.23-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-14697.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.12",
+     "name": "musl",
+     "purl": "pkg:apk/alpine/musl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0.9.12"
+       },
+       {
+        "fixed": "1.1.23-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-14697.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.13",
+     "name": "musl",
+     "purl": "pkg:apk/alpine/musl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0.9.12"
+       },
+       {
+        "fixed": "1.1.23-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-14697.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.14",
+     "name": "musl",
+     "purl": "pkg:apk/alpine/musl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0.9.12"
+       },
+       {
+        "fixed": "1.1.23-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-14697.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.15",
+     "name": "musl",
+     "purl": "pkg:apk/alpine/musl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0.9.12"
+       },
+       {
+        "fixed": "1.1.23-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-14697.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.16",
+     "name": "musl",
+     "purl": "pkg:apk/alpine/musl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0.9.12"
+       },
+       {
+        "fixed": "1.1.23-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-14697.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.17",
+     "name": "musl",
+     "purl": "pkg:apk/alpine/musl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0.9.12"
+       },
+       {
+        "fixed": "1.1.23-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-14697.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "musl",
+     "purl": "pkg:apk/alpine/musl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0.9.12"
+       },
+       {
+        "fixed": "1.1.23-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-14697.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.19",
+     "name": "musl",
+     "purl": "pkg:apk/alpine/musl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0.9.12"
+       },
+       {
+        "fixed": "1.1.23-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-14697.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.20",
+     "name": "musl",
+     "purl": "pkg:apk/alpine/musl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0.9.12"
+       },
+       {
+        "fixed": "1.1.23-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-14697.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.21",
+     "name": "musl",
+     "purl": "pkg:apk/alpine/musl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0.9.12"
+       },
+       {
+        "fixed": "1.1.23-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-14697.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.22",
+     "name": "musl",
+     "purl": "pkg:apk/alpine/musl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0.9.12"
+       },
+       {
+        "fixed": "1.1.23-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-14697.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.23",
+     "name": "musl",
+     "purl": "pkg:apk/alpine/musl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0.9.12"
+       },
+       {
+        "fixed": "1.1.23-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-14697.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.24",
+     "name": "musl",
+     "purl": "pkg:apk/alpine/musl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0.9.12"
+       },
+       {
+        "fixed": "1.1.23-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-14697.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.25",
+     "name": "musl",
+     "purl": "pkg:apk/alpine/musl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0.9.12"
+       },
+       {
+        "fixed": "1.1.23-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-14697.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.7",
+     "name": "musl",
+     "purl": "pkg:apk/alpine/musl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0.9.12"
+       },
+       {
+        "fixed": "1.1.18-r4"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-14697.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.8",
+     "name": "musl",
+     "purl": "pkg:apk/alpine/musl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0.9.12"
+       },
+       {
+        "fixed": "1.1.19-r11"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-14697.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.9",
+     "name": "musl",
+     "purl": "pkg:apk/alpine/musl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0.9.12"
+       },
+       {
+        "fixed": "1.1.20-r5"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   }
+  ],
+  "details": "musl libc through 1.1.23 has an x87 floating-point stack adjustment imbalance, related to the math/i386/ directory. In some cases, use of this library could introduce out-of-bounds writes that are not present in an application's source code.",
+  "id": "ALPINE-CVE-2019-14697",
+  "modified": "2026-12-03T23:32:28.086315416Z",
+  "published": "2019-08-06T16:15:11.720Z",
+  "references": [
+   {
+    "type": "ADVISORY",
+    "url": "https://security.alpinelinux.org/vuln/CVE-2019-14697"
+   }
+  ],
+  "schema_version": "1.9.2",
+  "severity": [
+   {
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "type": "CVSS_V3"
+   }
+  ],
+  "upstream": [
+   "CVE-2019-14697"
+  ]
+ },
+ "request": "GET https://api.osv.dev/v1/vulns/ALPINE-CVE-2019-14697"
+}

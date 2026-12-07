@@ -1,0 +1,5 @@
+{
+  "name": "docker-base-demo",
+  "internet_facing": true,
+  "smoke": {"enabled": true, "port": 8080, "path": "/health", "expect_status": 200, "timeout": 30}
+}

@@ -1,0 +1,411 @@
+{
+ "body": {
+  "affected": [
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2021-30139.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.10",
+     "name": "apk-tools",
+     "purl": "pkg:apk/alpine/apk-tools?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "2.10.6-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2021-30139.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.11",
+     "name": "apk-tools",
+     "purl": "pkg:apk/alpine/apk-tools?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "2.10.6-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2021-30139.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.12",
+     "name": "apk-tools",
+     "purl": "pkg:apk/alpine/apk-tools?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "2.10.6-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2021-30139.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.13",
+     "name": "apk-tools",
+     "purl": "pkg:apk/alpine/apk-tools?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "2.12.0"
+       },
+       {
+        "fixed": "2.12.5-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2021-30139.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.14",
+     "name": "apk-tools",
+     "purl": "pkg:apk/alpine/apk-tools?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "2.12.0"
+       },
+       {
+        "fixed": "2.12.5-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2021-30139.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.15",
+     "name": "apk-tools",
+     "purl": "pkg:apk/alpine/apk-tools?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "2.12.0"
+       },
+       {
+        "fixed": "2.12.5-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2021-30139.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.16",
+     "name": "apk-tools",
+     "purl": "pkg:apk/alpine/apk-tools?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "2.12.0"
+       },
+       {
+        "fixed": "2.12.5-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2021-30139.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.17",
+     "name": "apk-tools",
+     "purl": "pkg:apk/alpine/apk-tools?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "2.12.0"
+       },
+       {
+        "fixed": "2.12.5-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2021-30139.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "apk-tools",
+     "purl": "pkg:apk/alpine/apk-tools?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "2.12.0"
+       },
+       {
+        "fixed": "2.12.5-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2021-30139.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.19",
+     "name": "apk-tools",
+     "purl": "pkg:apk/alpine/apk-tools?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "2.12.0"
+       },
+       {
+        "fixed": "2.12.5-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2021-30139.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.20",
+     "name": "apk-tools",
+     "purl": "pkg:apk/alpine/apk-tools?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "2.12.0"
+       },
+       {
+        "fixed": "2.12.5-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2021-30139.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.21",
+     "name": "apk-tools",
+     "purl": "pkg:apk/alpine/apk-tools?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "2.12.0"
+       },
+       {
+        "fixed": "2.12.5-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2021-30139.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.22",
+     "name": "apk-tools",
+     "purl": "pkg:apk/alpine/apk-tools?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "2.12.0"
+       },
+       {
+        "fixed": "2.12.5-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2021-30139.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.23",
+     "name": "apk-tools",
+     "purl": "pkg:apk/alpine/apk-tools?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "2.12.0"
+       },
+       {
+        "fixed": "2.12.5-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2021-30139.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.24",
+     "name": "apk-tools",
+     "purl": "pkg:apk/alpine/apk-tools?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "2.12.0"
+       },
+       {
+        "fixed": "2.12.5-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2021-30139.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.25",
+     "name": "apk-tools",
+     "purl": "pkg:apk/alpine/apk-tools?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "2.12.0"
+       },
+       {
+        "fixed": "2.12.5-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   }
+  ],
+  "details": "In Alpine Linux apk-tools before 2.12.5, the tarball parser allows a buffer overflow and crash.",
+  "id": "ALPINE-CVE-2021-30139",
+  "modified": "2026-12-03T23:32:35.880994687Z",
+  "published": "2021-04-21T16:15:08.830Z",
+  "references": [
+   {
+    "type": "ADVISORY",
+    "url": "https://security.alpinelinux.org/vuln/CVE-2021-30139"
+   }
+  ],
+  "schema_version": "1.9.2",
+  "severity": [
+   {
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+    "type": "CVSS_V3"
+   }
+  ],
+  "upstream": [
+   "CVE-2021-30139"
+  ]
+ },
+ "request": "GET https://api.osv.dev/v1/vulns/ALPINE-CVE-2021-30139"
+}

@@ -1,0 +1,18 @@
+{
+ "body": {
+  "info": {
+   "requires_dist": [
+    "Werkzeug (>=2.2.2)",
+    "Jinja2 (>=3.0)",
+    "itsdangerous (>=2.0)",
+    "click (>=8.0)",
+    "importlib-metadata (>=3.6.0) ; python_version < \"3.10\"",
+    "asgiref (>=3.2) ; extra == 'async'",
+    "python-dotenv ; extra == 'dotenv'"
+   ],
+   "version": "2.2.2"
+  },
+  "releases": {}
+ },
+ "request": "GET https://pypi.org/pypi/flask/2.2.2/json"
+}

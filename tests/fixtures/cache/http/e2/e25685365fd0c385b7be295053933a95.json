@@ -1,0 +1,700 @@
+{
+ "body": {
+  "info": {
+   "requires_dist": [
+    "zipp>=3.20",
+    "lazy-importer>=0.1; python_version < \"3.15\"",
+    "pytest!=8.1.*,>=6; extra == \"test\"",
+    "packaging; extra == \"test\"",
+    "pyfakefs; extra == \"test\"",
+    "pytest-perf>=0.17; extra == \"test\"",
+    "sphinx>=3.5; extra == \"doc\"",
+    "jaraco.packaging>=9.3; extra == \"doc\"",
+    "rst.linker>=1.9; extra == \"doc\"",
+    "furo; extra == \"doc\"",
+    "sphinx-lint; extra == \"doc\"",
+    "jaraco.tidelift>=1.4; extra == \"doc\"",
+    "ipython; extra == \"perf\"",
+    "pytest-checkdocs>=2.14; extra == \"check\"",
+    "pytest-ruff>=0.2.1; sys_platform != \"cygwin\" and extra == \"check\"",
+    "pytest-cov; extra == \"cover\"",
+    "pytest-enabler>=3.4; extra == \"enabler\"",
+    "pytest-mypy>=1.0.1; platform_python_implementation != \"PyPy\" and extra == \"type\""
+   ],
+   "version": "10.2.0"
+  },
+  "releases": {
+   "0.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.10": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.11": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.12": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.13": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.14": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.15": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.16": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.17": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.18": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.19": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.2": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.20": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.21": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.22": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.23": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.3": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.4": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.5": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.6": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.7": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.8": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.9": [
+    {
+     "yanked": false
+    }
+   ],
+   "1.0.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "1.1.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "1.1.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "1.1.2": [
+    {
+     "yanked": false
+    }
+   ],
+   "1.1.3": [
+    {
+     "yanked": false
+    }
+   ],
+   "1.2.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "1.3.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "1.4.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "1.5.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "1.5.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "1.5.2": [
+    {
+     "yanked": false
+    }
+   ],
+   "1.6.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "1.6.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "1.7.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "10.0.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "10.1.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "10.2.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "2.0.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "2.1.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "2.1.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "2.1.2": [
+    {
+     "yanked": false
+    }
+   ],
+   "2.1.3": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.0.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.1.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.1.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.10.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.10.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.2.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.3.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.4.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.5.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.6.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.7.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.7.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.7.2": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.7.3": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.8.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.8.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.8.2": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.9.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.9.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "4.0.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "4.0.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "4.1.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "4.10.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "4.10.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "4.11.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "4.11.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "4.11.2": [
+    {
+     "yanked": false
+    }
+   ],
+   "4.11.3": [
+    {
+     "yanked": false
+    }
+   ],
+   "4.11.4": [
+    {
+     "yanked": false
+    }
+   ],
+   "4.12.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "4.13.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "4.2.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "4.3.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "4.3.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "4.4.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "4.5.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "4.6.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "4.6.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "4.6.2": [
+    {
+     "yanked": false
+    }
+   ],
+   "4.6.3": [
+    {
+     "yanked": false
+    }
+   ],
+   "4.6.4": [
+    {
+     "yanked": false
+    }
+   ],
+   "4.7.0": [
+    {
+     "yanked": true
+    }
+   ],
+   "4.7.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "4.8.0": [
+    {
+     "yanked": true
+    }
+   ],
+   "4.8.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "4.8.2": [
+    {
+     "yanked": false
+    }
+   ],
+   "4.8.3": [
+    {
+     "yanked": false
+    }
+   ],
+   "4.9.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "5.0.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "5.1.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "5.2.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "6.0.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "6.0.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "6.1.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "6.10.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "6.11.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "6.2.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "6.2.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "6.3.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "6.4.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "6.4.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "6.5.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "6.5.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "6.6.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "6.7.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "6.8.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "6.9.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "7.0.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "7.0.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "7.0.2": [
+    {
+     "yanked": false
+    }
+   ],
+   "7.1.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "7.2.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "7.2.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "8.0.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "8.1.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "8.2.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "8.3.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "8.4.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "8.5.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "8.6.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "8.6.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "8.7.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "8.7.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "8.8.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "8.9.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "9.0.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "9.0.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "9.1.0": [
+    {
+     "yanked": false
+    }
+   ]
+  }
+ },
+ "request": "GET https://pypi.org/pypi/importlib-metadata/json"
+}

@@ -1,0 +1,459 @@
+{
+ "body": {
+  "affected": [
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-1000500.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.10",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.28.3-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-1000500.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.11",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.28.3-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-1000500.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.12",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.28.3-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-1000500.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.13",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.28.3-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-1000500.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.14",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.28.3-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-1000500.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.15",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.28.3-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-1000500.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.16",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.28.3-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-1000500.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.17",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.28.3-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-1000500.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.28.3-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-1000500.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.19",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.28.3-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-1000500.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.20",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.28.3-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-1000500.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.21",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.28.3-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-1000500.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.22",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.28.3-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-1000500.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.23",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.28.3-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-1000500.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.24",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.28.3-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-1000500.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.25",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.28.3-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-1000500.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.8",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.28.3-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-1000500.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.9",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.28.3-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   }
+  ],
+  "details": "Busybox contains a Missing SSL certificate validation vulnerability in The \"busybox wget\" applet that can result in arbitrary code execution. This attack appear to be exploitable via Simply download any file over HTTPS using \"busybox wget https://compromised-domain.com/important-file\".",
+  "id": "ALPINE-CVE-2018-1000500",
+  "modified": "2026-12-03T23:30:09.640332660Z",
+  "published": "2018-06-26T16:29:00.353Z",
+  "references": [
+   {
+    "type": "ADVISORY",
+    "url": "https://security.alpinelinux.org/vuln/CVE-2018-1000500"
+   }
+  ],
+  "schema_version": "1.9.2",
+  "severity": [
+   {
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "type": "CVSS_V3"
+   }
+  ],
+  "upstream": [
+   "CVE-2018-1000500"
+  ]
+ },
+ "request": "GET https://api.osv.dev/v1/vulns/ALPINE-CVE-2018-1000500"
+}

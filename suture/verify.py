@@ -1,0 +1,210 @@
+"""Verification: install, run the project's tests, smoke test the container,
+and diff observable behaviour. Each step returns a StepResult with timing and
+the tail of its output, which goes straight into the evidence report.
+"""
+from __future__ import annotations
+
+import difflib
+import os
+import shutil
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+import uuid
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+
+from .dockerimg import docker_available
+
+TAIL = 1500
+
+
+@dataclass
+class StepResult:
+    name: str
+    ok: bool
+    seconds: float
+    detail: str = ""
+    output: str = ""
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+
+@dataclass
+class Verification:
+    ok: bool
+    steps: list[StepResult] = field(default_factory=list)
+    behaviour: str | None = None   # captured stdout of behaviour_command
+    behaviour_diff: str = ""
+
+    def to_dict(self) -> dict:
+        return {"ok": self.ok, "steps": [s.to_dict() for s in self.steps], "behaviour_diff": self.behaviour_diff}
+
+    @property
+    def failed_step(self) -> StepResult | None:
+        return next((s for s in self.steps if not s.ok), None)
+
+
+def _run(name: str, argv: list[str], cwd: Path, timeout: int = 900, env: dict | None = None) -> StepResult:
+    t0 = time.perf_counter()
+    try:
+        r = subprocess.run(argv, cwd=cwd, capture_output=True, text=True, timeout=timeout, encoding="utf-8",
+                           errors="replace", env=env)
+        out = (r.stdout + r.stderr)
+        return StepResult(name, r.returncode == 0, round(time.perf_counter() - t0, 2),
+                          f"exit {r.returncode}: {' '.join([Path(argv[0]).stem] + argv[1:6])}", out[-TAIL:])
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return StepResult(name, False, round(time.perf_counter() - t0, 2), f"{type(e).__name__}: {e}")
+
+
+class Verifier:
+    def __init__(self, project: Path, cfg: dict, use_docker: bool | None = None):
+        self.project = Path(project)
+        self.cfg = cfg
+        self.kind = "python" if any(self.project.glob("requirements*.txt")) else \
+            "node" if (self.project / "package.json").exists() else "other"
+        self.venv = self.project / ".suture-venv"
+        smoke = cfg["smoke"]
+        dockerfile = self.project / smoke.get("dockerfile", "Dockerfile")
+        want = smoke.get("enabled", "auto")
+        self.smoke_on = dockerfile.exists() and (want is True or (want == "auto" and (
+            use_docker if use_docker is not None else docker_available())))
+        self.npm = shutil.which("npm") or "npm"
+
+    # ------------------------------------------------------------- helpers
+    @property
+    def python(self) -> str:
+        sub = "Scripts/python.exe" if os.name == "nt" else "bin/python"
+        return str(self.venv / sub)
+
+    def _expand(self, argv: list[str]) -> list[str]:
+        py = self.python if Path(self.python).exists() else sys.executable
+        return [py if a == "{python}" else self.npm if a == "{npm}" else a for a in argv]
+
+    # ------------------------------------------------------------- steps
+    def install(self) -> StepResult | None:
+        if not self.cfg.get("install", True):
+            return None
+        if self.kind == "python":
+            if not Path(self.python).exists():
+                r = _run("venv", [sys.executable, "-m", "venv", str(self.venv)], self.project, 300)
+                if not r.ok:
+                    return r
+            req = sorted(self.project.glob("requirements*.txt"))[0].name
+            return _run("install", [self.python, "-m", "pip", "install", "-q", "--disable-pip-version-check",
+                                    "--no-input", "-r", req], self.project, 900)
+        if self.kind == "node":
+            return _run("install", [self.npm, "install", "--no-audit", "--no-fund", "--loglevel=error"],
+                        self.project, 900)
+        return None
+
+    def tests(self) -> StepResult | None:
+        argv = self.cfg.get("test_command")
+        if argv:
+            return _run("tests", self._expand(argv), self.project, 1800)
+        if self.kind == "python":
+            start = "tests" if (self.project / "tests").is_dir() else "."
+            py = self.python if Path(self.python).exists() else sys.executable
+            return _run("tests", [py, "-m", "unittest", "discover", "-s", start, "-t", "."], self.project, 1800)
+        if self.kind == "node":
+            import json
+            pkg = json.loads((self.project / "package.json").read_text(encoding="utf-8"))
+            if "test" in pkg.get("scripts", {}):
+                return _run("tests", [self.npm, "test", "--silent"], self.project, 1800)
+        return None
+
+    def behaviour(self) -> tuple[StepResult | None, str | None]:
+        argv = self.cfg.get("behaviour_command")
+        if not argv:
+            return None, None
+        t0 = time.perf_counter()
+        try:
+            p = subprocess.run(self._expand(argv), cwd=self.project, capture_output=True, text=True,
+                               encoding="utf-8", errors="replace", timeout=600)
+        except (OSError, subprocess.TimeoutExpired) as e:
+            return StepResult("behaviour", False, round(time.perf_counter() - t0, 2), str(e)), None
+        step = StepResult("behaviour", p.returncode == 0, round(time.perf_counter() - t0, 2),
+                          f"exit {p.returncode}", (p.stdout + p.stderr)[-TAIL:])
+        return step, (p.stdout if step.ok else None)
+
+    def smoke(self) -> StepResult | None:
+        if not self.smoke_on:
+            return None
+        s = self.cfg["smoke"]
+        t0 = time.perf_counter()
+        tag = f"suture-smoke:{uuid.uuid4().hex[:10]}"
+        build = _run("smoke-build", ["docker", "build", "-q", "-t", tag, "-f", s.get("dockerfile", "Dockerfile"), "."],
+                     self.project, 1200)
+        if not build.ok:
+            build.name = "smoke"
+            return build
+        cid = ""
+        try:
+            run = subprocess.run(["docker", "run", "-d", "--rm", "--memory", "256m", "-p",
+                                  f"127.0.0.1::{s['port']}", tag], capture_output=True, text=True, timeout=120)
+            if run.returncode != 0:
+                return StepResult("smoke", False, round(time.perf_counter() - t0, 2), "docker run failed", run.stderr[-TAIL:])
+            cid = run.stdout.strip()
+            mapped = subprocess.run(["docker", "port", cid, str(s["port"])], capture_output=True, text=True,
+                                    timeout=30).stdout.strip().splitlines()
+            if not mapped:
+                logs = subprocess.run(["docker", "logs", cid], capture_output=True, text=True, timeout=30)
+                return StepResult("smoke", False, round(time.perf_counter() - t0, 2),
+                                  "container exited before its port was mapped", (logs.stdout + logs.stderr)[-TAIL:])
+            port = mapped[0].rsplit(":", 1)[1]
+            url = f"http://127.0.0.1:{port}{s['path']}"
+            deadline = time.time() + s.get("timeout", 60)
+            last = "no response"
+            while time.time() < deadline:
+                try:
+                    with urllib.request.urlopen(url, timeout=3) as r:  # noqa: S310 (loopback only)
+                        body = r.read(200).decode("utf-8", "replace")
+                        if r.status == s.get("expect_status", 200):
+                            return StepResult("smoke", True, round(time.perf_counter() - t0, 2),
+                                              f"GET {s['path']} -> {r.status}", body)
+                        last = f"status {r.status}"
+                except (urllib.error.URLError, OSError) as e:
+                    last = str(e)
+                time.sleep(1)
+            logs = subprocess.run(["docker", "logs", cid], capture_output=True, text=True, timeout=30)
+            return StepResult("smoke", False, round(time.perf_counter() - t0, 2), f"GET {s['path']} failed: {last}",
+                              (logs.stdout + logs.stderr)[-TAIL:])
+        finally:
+            if cid:
+                subprocess.run(["docker", "stop", "-t", "2", cid], capture_output=True, timeout=60)
+            subprocess.run(["docker", "rmi", "-f", tag], capture_output=True, timeout=120)
+
+    # ------------------------------------------------------------- all together
+    def run(self, baseline_behaviour: str | None = None, with_smoke: bool = True) -> Verification:
+        v = Verification(ok=True)
+        for step in (self.install, self.tests):
+            r = step()
+            if r is None:
+                continue
+            v.steps.append(r)
+            if not r.ok:
+                v.ok = False
+                return v
+        if with_smoke:
+            r = self.smoke()
+            if r is not None:
+                v.steps.append(r)
+                if not r.ok:
+                    v.ok = False
+                    return v
+        r, out = self.behaviour()
+        if r is not None:
+            v.behaviour = out
+            if baseline_behaviour is not None and out is not None and out != baseline_behaviour:
+                v.behaviour_diff = "".join(difflib.unified_diff(
+                    baseline_behaviour.splitlines(keepends=True), out.splitlines(keepends=True),
+                    fromfile="before", tofile="after"))
+                if self.cfg.get("behaviour_must_match"):
+                    r = StepResult("behaviour", False, r.seconds, "behaviour output changed", v.behaviour_diff[-TAIL:])
+            v.steps.append(r)
+            if not r.ok:
+                v.ok = False
+        return v

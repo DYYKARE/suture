@@ -1,0 +1,336 @@
+"""Inventory: turn a project directory into a list of components.
+
+Built-in parsers cover requirements*.txt, poetry.lock, package-lock.json
+(v1, v2, v3), package.json (when there is no lockfile), go.mod and
+Dockerfile FROM lines. If `syft` is on PATH its CycloneDX output is merged
+in, but the built-in parsers stay the source of truth for *where* a version
+is declared, because the planner needs the file and line to edit.
+"""
+from __future__ import annotations
+
+import json
+import re
+import shutil
+import subprocess
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+from urllib.parse import quote
+
+SKIP_DIRS = {".git", "node_modules", ".venv", "venv", ".suture-venv", "__pycache__", ".tox", ".suture-cache", "dist", "build"}
+
+
+@dataclass
+class Component:
+    name: str
+    version: str | None
+    ecosystem: str              # OSV ecosystem name, or "docker" for base images
+    source: str                 # file it was found in, relative to the project root
+    direct: bool = True
+    spec: str = ""              # the declared constraint, e.g. "==2.2.2" or "^4.17.1"
+    line: int = 0               # 1-based line of the declaration, 0 if not line based
+    parents: list[str] = field(default_factory=list)
+    kind: str = "package"       # package | base-image | os-package
+    dev: bool = False
+    image: str = ""             # for os-package: the image it lives in
+
+    @property
+    def purl(self) -> str:
+        eco = self.ecosystem.split(":")[0].lower()
+        ver = f"@{quote(self.version, safe='')}" if self.version else ""
+        if self.kind == "base-image":
+            return f"pkg:docker/{self.name}{ver}"
+        if eco == "pypi":
+            return f"pkg:pypi/{normalize_pypi(self.name)}{ver}"
+        if eco == "npm":
+            n = self.name
+            if n.startswith("@"):
+                scope, _, rest = n.partition("/")
+                return f"pkg:npm/{quote(scope, safe='')}/{rest}{ver}"
+            return f"pkg:npm/{n}{ver}"
+        if eco == "go":
+            return f"pkg:golang/{self.name}{ver}"
+        if eco == "alpine":
+            return f"pkg:apk/alpine/{self.name}{ver}"
+        if eco == "debian":
+            return f"pkg:deb/debian/{self.name}{ver}"
+        return f"pkg:generic/{self.name}{ver}"
+
+    @property
+    def key(self) -> str:
+        return f"{self.ecosystem}|{self.name.lower()}|{self.version}|{self.source}"
+
+    def to_dict(self) -> dict:
+        d = asdict(self)
+        d["purl"] = self.purl
+        return d
+
+
+def normalize_pypi(name: str) -> str:
+    return re.sub(r"[-_.]+", "-", name).lower()
+
+
+# ------------------------------------------------------------------ Python
+_REQ = re.compile(r"^\s*([A-Za-z0-9][A-Za-z0-9._-]*)\s*(\[[^\]]*\])?\s*([^;#]*)")
+
+
+def parse_requirements(path: Path, root: Path, seen: set | None = None) -> list[Component]:
+    seen = seen if seen is not None else set()
+    if path.resolve() in seen or not path.exists():
+        return []
+    seen.add(path.resolve())
+    out: list[Component] = []
+    rel = path.relative_to(root).as_posix()
+    for i, raw in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+        line = raw.split(" #", 1)[0].strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith(("-r ", "--requirement ")):
+            out += parse_requirements(path.parent / line.split(None, 1)[1].strip(), root, seen)
+            continue
+        if line.startswith("-") or "://" in line or line.startswith("."):
+            continue
+        m = _REQ.match(line)
+        if not m:
+            continue
+        name, spec = m.group(1), m.group(3).strip()
+        pin = re.fullmatch(r"===?\s*([^\s,*]+)", spec)
+        out.append(Component(name=name, version=pin.group(1) if pin else None, ecosystem="PyPI",
+                             source=rel, spec=spec, line=i))
+    return out
+
+
+def parse_poetry_lock(path: Path, root: Path) -> list[Component]:
+    out, cur = [], None
+    rel = path.relative_to(root).as_posix()
+    for i, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        s = raw.strip()
+        if s == "[[package]]":
+            cur = {"line": i}
+            out.append(cur)
+        elif s.startswith("[") and cur is not None:
+            cur = None if s != "[[package]]" else cur
+        elif cur is not None:
+            m = re.match(r'^(name|version|category)\s*=\s*"([^"]*)"', s)
+            if m:
+                cur[m.group(1)] = m.group(2)
+    return [Component(name=p["name"], version=p.get("version"), ecosystem="PyPI", source=rel, line=p["line"],
+                      spec=f"=={p.get('version')}", direct=False, dev=p.get("category") == "dev")
+            for p in out if "name" in p]
+
+
+# ------------------------------------------------------------------ npm
+def parse_package_lock(path: Path, root: Path) -> list[Component]:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    rel = path.relative_to(root).as_posix()
+    out: list[Component] = []
+    pkgs = data.get("packages")
+    if pkgs:
+        root_entry = pkgs.get("", {})
+        direct = {**root_entry.get("dependencies", {}), **root_entry.get("optionalDependencies", {})}
+        dev_direct = root_entry.get("devDependencies", {})
+        # parents: which installed package depends on which name
+        dependents: dict[str, list[str]] = {}
+        for p, meta in pkgs.items():
+            if not p:
+                continue
+            pname = meta.get("name") or p.rsplit("node_modules/", 1)[-1]
+            for dep in {**meta.get("dependencies", {}), **meta.get("optionalDependencies", {})}:
+                dependents.setdefault(dep, []).append(pname)
+        for p, meta in pkgs.items():
+            if not p.startswith("node_modules/") and "/node_modules/" not in p:
+                continue
+            if meta.get("link"):
+                continue
+            name = meta.get("name") or p.rsplit("node_modules/", 1)[-1]
+            top = p.count("node_modules/") == 1
+            is_direct = top and (name in direct or name in dev_direct)
+            out.append(Component(
+                name=name, version=meta.get("version"), ecosystem="npm", source=rel,
+                direct=is_direct, dev=bool(meta.get("dev")),
+                spec=direct.get(name) or dev_direct.get(name) or "",
+                parents=sorted(set(dependents.get(name, []))),
+            ))
+        return out
+
+    def walk(deps: dict, parent: str | None):
+        for name, meta in (deps or {}).items():
+            out.append(Component(name=name, version=meta.get("version"), ecosystem="npm", source=rel,
+                                 direct=parent is None, dev=bool(meta.get("dev")),
+                                 parents=[parent] if parent else []))
+            walk(meta.get("dependencies"), name)
+    walk(data.get("dependencies"), None)
+    return out
+
+
+def parse_package_json(path: Path, root: Path) -> list[Component]:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    rel = path.relative_to(root).as_posix()
+    out = []
+    for section, dev in (("dependencies", False), ("devDependencies", True)):
+        for name, spec in (data.get(section) or {}).items():
+            exact = re.fullmatch(r"=?v?(\d+\.\d+\.\d+(?:-[\w.]+)?)", spec.strip())
+            out.append(Component(name=name, version=exact.group(1) if exact else None, ecosystem="npm",
+                                 source=rel, spec=spec, dev=dev))
+    return out
+
+
+# ------------------------------------------------------------------ Go
+def parse_go_mod(path: Path, root: Path) -> list[Component]:
+    rel = path.relative_to(root).as_posix()
+    out, in_block = [], False
+    for i, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        s = raw.split("//", 1)[0].strip()
+        indirect = "// indirect" in raw
+        if s.startswith("require ("):
+            in_block = True
+            continue
+        if in_block and s == ")":
+            in_block = False
+            continue
+        m = None
+        if in_block:
+            m = re.match(r"^(\S+)\s+(v\S+)$", s)
+        elif s.startswith("require "):
+            m = re.match(r"^require\s+(\S+)\s+(v\S+)$", s)
+        if m:
+            out.append(Component(name=m.group(1), version=m.group(2), ecosystem="Go", source=rel,
+                                 line=i, direct=not indirect, spec=m.group(2)))
+    return out
+
+
+# ------------------------------------------------------------------ Docker
+def split_image(ref: str) -> tuple[str, str]:
+    """'python:3.11-slim' -> ('library/python', '3.11-slim'). Digests are kept in the tag slot."""
+    ref = ref.strip()
+    if "@" in ref:
+        name, digest = ref.split("@", 1)
+        return _norm_repo(name.rsplit(":", 1)[0] if ":" in name.rsplit("/", 1)[-1] else name), "@" + digest
+    last = ref.rsplit("/", 1)[-1]
+    if ":" in last:
+        name, tag = ref.rsplit(":", 1)
+    else:
+        name, tag = ref, "latest"
+    return _norm_repo(name), tag
+
+
+def _norm_repo(name: str) -> str:
+    if "/" not in name:
+        return f"library/{name}"
+    return name
+
+
+def parse_dockerfile(path: Path, root: Path) -> list[Component]:
+    rel = path.relative_to(root).as_posix()
+    out, stages, args = [], set(), {}
+    for i, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        s = raw.strip()
+        am = re.match(r"^ARG\s+(\w+)=(\S+)", s, re.I)
+        if am:
+            args[am.group(1)] = am.group(2).strip("\"'")
+            continue
+        m = re.match(r"^FROM\s+(?:--platform=\S+\s+)?(\S+)(?:\s+AS\s+(\S+))?", s, re.I)
+        if not m:
+            continue
+        ref = re.sub(r"\$\{?(\w+)\}?", lambda x: args.get(x.group(1), x.group(0)), m.group(1))
+        if m.group(2):
+            stages.add(m.group(2).lower())
+        if ref.lower() == "scratch" or ref.lower() in stages or "$" in ref:
+            continue
+        repo, tag = split_image(ref)
+        out.append(Component(name=repo, version=tag, ecosystem="docker", source=rel, line=i,
+                             spec=m.group(1), kind="base-image"))
+    return out
+
+
+# ------------------------------------------------------------------ discovery
+def discover(root: Path) -> list[Path]:
+    found = []
+    for p in sorted(root.rglob("*")):
+        if any(part in SKIP_DIRS for part in p.relative_to(root).parts):
+            continue
+        if not p.is_file():
+            continue
+        n = p.name
+        if (n.startswith("requirements") and n.endswith(".txt")) or n in (
+                "poetry.lock", "package-lock.json", "package.json", "go.mod") \
+                or n == "Dockerfile" or n.endswith(".Dockerfile"):
+            found.append(p)
+    return found
+
+
+def inventory(root: Path, use_syft: bool | None = None) -> list[Component]:
+    root = Path(root)
+    comps: list[Component] = []
+    files = discover(root)
+    locks = {p.parent for p in files if p.name == "package-lock.json"}
+    for p in files:
+        n = p.name
+        if n.startswith("requirements") and n.endswith(".txt"):
+            comps += parse_requirements(p, root)
+        elif n == "poetry.lock":
+            comps += parse_poetry_lock(p, root)
+        elif n == "package-lock.json":
+            comps += parse_package_lock(p, root)
+        elif n == "package.json" and p.parent not in locks:
+            comps += parse_package_json(p, root)
+        elif n == "go.mod":
+            comps += parse_go_mod(p, root)
+        else:
+            comps += parse_dockerfile(p, root)
+    if use_syft is not False and shutil.which("syft"):
+        comps = merge(comps, syft_inventory(root))
+    # de-duplicate (requirements.txt -r includes can repeat a line)
+    uniq: dict[str, Component] = {}
+    for c in comps:
+        uniq.setdefault(c.key, c)
+    return list(uniq.values())
+
+
+_PURL_ECO = {"pypi": "PyPI", "npm": "npm", "golang": "Go", "maven": "Maven", "cargo": "crates.io",
+             "gem": "RubyGems", "nuget": "NuGet", "composer": "Packagist"}
+
+
+def from_cyclonedx(doc: dict, source: str = "syft") -> list[Component]:
+    out = []
+    for c in doc.get("components", []):
+        purl = c.get("purl", "")
+        m = re.match(r"^pkg:([^/]+)/(.+?)@([^?#]+)", purl)
+        if not m or m.group(1) not in _PURL_ECO:
+            continue
+        name = m.group(2).replace("%40", "@")
+        if m.group(1) == "maven":
+            name = name.replace("/", ":")
+        out.append(Component(name=name, version=c.get("version") or m.group(3), ecosystem=_PURL_ECO[m.group(1)],
+                             source=source, direct=False))
+    return out
+
+
+def syft_inventory(root: Path) -> list[Component]:
+    try:
+        r = subprocess.run(["syft", "scan", f"dir:{root}", "-o", "cyclonedx-json", "-q"],
+                           capture_output=True, text=True, timeout=600, check=True)
+        return from_cyclonedx(json.loads(r.stdout))
+    except (OSError, subprocess.SubprocessError, json.JSONDecodeError):
+        return []
+
+
+def merge(ours: list[Component], theirs: list[Component]) -> list[Component]:
+    have = {(c.ecosystem, c.name.lower(), c.version) for c in ours}
+    return ours + [c for c in theirs if (c.ecosystem, c.name.lower(), c.version) not in have]
+
+
+def to_cyclonedx(components: list[Component], project: str) -> dict:
+    return {
+        "bomFormat": "CycloneDX",
+        "specVersion": "1.5",
+        "version": 1,
+        "metadata": {"tools": {"components": [{"type": "application", "name": "suture", "version": "0.1.0"}]},
+                     "component": {"type": "application", "name": project}},
+        "components": [
+            {"type": "container" if c.kind == "base-image" else "library",
+             "name": c.name, "version": c.version or "", "purl": c.purl,
+             "properties": [{"name": "suture:source", "value": c.source},
+                            {"name": "suture:direct", "value": str(c.direct).lower()}]}
+            for c in components
+        ],
+    }

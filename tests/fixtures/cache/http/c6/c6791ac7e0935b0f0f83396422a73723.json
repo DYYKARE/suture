@@ -1,0 +1,18 @@
+{
+ "body": {
+  "info": {
+   "requires_dist": [
+    "cryptography (>=1.4) ; extra == 'crypto'",
+    "flake8 ; extra == 'flake8'",
+    "flake8-import-order ; extra == 'flake8'",
+    "pep8-naming ; extra == 'flake8'",
+    "pytest (<5.0.0,>=4.0.1) ; extra == 'test'",
+    "pytest-cov (<3.0.0,>=2.6.0) ; extra == 'test'",
+    "pytest-runner (<5.0.0,>=4.2) ; extra == 'test'"
+   ],
+   "version": "1.7.1"
+  },
+  "releases": {}
+ },
+ "request": "GET https://pypi.org/pypi/pyjwt/1.7.1/json"
+}

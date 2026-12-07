@@ -1,0 +1,555 @@
+{
+ "body": {
+  "affected": [
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-1551.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.10",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.1.1"
+       },
+       {
+        "fixed": "1.1.1d-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-1551.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.11",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.1.1"
+       },
+       {
+        "fixed": "1.1.1d-r3"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-1551.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.12",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.1.1"
+       },
+       {
+        "fixed": "1.1.1d-r3"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-1551.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.13",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.1.1"
+       },
+       {
+        "fixed": "1.1.1d-r3"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-1551.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.14",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.1.1"
+       },
+       {
+        "fixed": "1.1.1d-r3"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-1551.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.15",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.1.1"
+       },
+       {
+        "fixed": "1.1.1d-r3"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-1551.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.16",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.1.1"
+       },
+       {
+        "fixed": "1.1.1d-r3"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-1551.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.17",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.1.1"
+       },
+       {
+        "fixed": "1.1.1d-r3"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-1551.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.1.1"
+       },
+       {
+        "fixed": "1.1.1d-r3"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-1551.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.19",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.1.1"
+       },
+       {
+        "fixed": "1.1.1d-r3"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-1551.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.20",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.1.1"
+       },
+       {
+        "fixed": "1.1.1d-r3"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-1551.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.21",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.1.1"
+       },
+       {
+        "fixed": "1.1.1d-r3"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-1551.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.22",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.1.1"
+       },
+       {
+        "fixed": "1.1.1d-r3"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-1551.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.23",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.1.1"
+       },
+       {
+        "fixed": "1.1.1d-r3"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-1551.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.24",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.1.1"
+       },
+       {
+        "fixed": "1.1.1d-r3"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-1551.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.25",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.1.1"
+       },
+       {
+        "fixed": "1.1.1d-r3"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-1551.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.8",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.0.2"
+       },
+       {
+        "fixed": "1.0.2u-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-1551.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.9",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.1.1"
+       },
+       {
+        "fixed": "1.1.1d-r2"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-1551.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.17",
+     "name": "openssl1.1-compat",
+     "purl": "pkg:apk/alpine/openssl1.1-compat?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.1.1d-r3"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-1551.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl1.1-compat",
+     "purl": "pkg:apk/alpine/openssl1.1-compat?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.1.1d-r3"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-1551.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.15",
+     "name": "openssl3",
+     "purl": "pkg:apk/alpine/openssl3?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.1.1d-r3"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2019-1551.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.16",
+     "name": "openssl3",
+     "purl": "pkg:apk/alpine/openssl3?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.1.1d-r3"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   }
+  ],
+  "details": "There is an overflow bug in the x64_64 Montgomery squaring procedure used in exponentiation with 512-bit moduli. No EC algorithms are affected. Analysis suggests that attacks against 2-prime RSA1024, 3-prime RSA1536, and DSA1024 as a result of this defect would be very difficult to perform and are not believed likely. Attacks against DH512 are considered just feasible. However, for an attack the target would have to re-use the DH512 private key, which is not recommended anyway. Also applications directly using the low level API BN_mod_exp may be affected if they use BN_FLG_CONSTTIME. Fixed in OpenSSL 1.1.1e (Affected 1.1.1-1.1.1d). Fixed in OpenSSL 1.0.2u (Affected 1.0.2-1.0.2t).",
+  "id": "ALPINE-CVE-2019-1551",
+  "modified": "2026-12-03T23:32:28.219086151Z",
+  "published": "2019-12-06T18:15:12.840Z",
+  "references": [
+   {
+    "type": "ADVISORY",
+    "url": "https://security.alpinelinux.org/vuln/CVE-2019-1551"
+   }
+  ],
+  "schema_version": "1.9.2",
+  "severity": [
+   {
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+    "type": "CVSS_V3"
+   }
+  ],
+  "upstream": [
+   "CVE-2019-1551"
+  ]
+ },
+ "request": "GET https://api.osv.dev/v1/vulns/ALPINE-CVE-2019-1551"
+}

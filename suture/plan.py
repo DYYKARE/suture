@@ -1,0 +1,483 @@
+"""plan: smallest version change that clears the advisories, grouped and diffed.
+
+For each vulnerable, directly declared package:
+
+1. Candidates are every "fixed" version named by any OSV record for the
+   package, plus published versions from the registry when known. Anything
+   not newer than the current version, any prerelease, and anything that
+   breaks a declared constraint (suture.json "constraints", or a dependent's
+   requires_dist specifier from PyPI metadata) is dropped.
+2. The target is the *lowest* remaining candidate that no OSV record for the
+   package marks as affected. Lowest first means patch beats minor beats
+   major without a separate rule.
+3. A target that is a major bump is flagged risky. A fallback is computed in
+   the same major line: the lowest version that clears the most advisories.
+   If the major bump fails verification, apply tries the fallback.
+
+Patch and minor bumps in the same manifest form one low-risk group. Every
+major bump and every base image bump gets its own group, so a failure rolls
+back only that change.
+"""
+from __future__ import annotations
+
+import difflib
+import json
+import re
+import time
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+
+from . import dockerimg, osv, registry, versions
+from .net import Fetcher
+from .sbom import normalize_pypi
+from .scan import ScanResult
+
+
+@dataclass
+class Change:
+    ecosystem: str
+    package: str
+    source: str
+    line: int
+    current: str
+    target: str
+    bump: str
+    clears: list[str]
+    remaining: list[str]
+    reason: str
+    spec: str = ""
+    mode: str = "pin"              # pin: edit the declared version; override: npm "overrides" entry
+
+
+@dataclass
+class Group:
+    id: str
+    title: str
+    risk: str                      # low | risky
+    kind: str                      # deps | base-image
+    changes: list[Change]
+    fallback: "Group | None" = None
+    diff: str = ""
+    score: int = 0
+
+    def to_dict(self) -> dict:
+        d = asdict(self)
+        d["fallback"] = self.fallback.to_dict() if self.fallback else None
+        return d
+
+
+@dataclass
+class Plan:
+    groups: list[Group] = field(default_factory=list)
+    deferred: list[dict] = field(default_factory=list)
+    notes: list[str] = field(default_factory=list)
+
+    def to_dict(self) -> dict:
+        return {"groups": [g.to_dict() for g in self.groups], "deferred": self.deferred, "notes": self.notes}
+
+
+# ------------------------------------------------------------------ version selection
+def _affecting(recs, eco, name, version) -> list[str]:
+    hits = [r for r in recs if osv.is_affected(r, eco, name, version)]
+    return sorted(g[0]["id"] if len(g) == 1 else sorted(r["id"] for r in g)[0] for g in osv.group_advisories(hits))
+
+
+def _ok_constraints(eco: str, version: str, specs: list[str]) -> bool:
+    for s in specs:
+        if not s:
+            continue
+        if eco == "PyPI" and not versions.pep440_satisfies(version, s):
+            return False
+        if eco == "npm" and not versions.npm_satisfies(version, s):
+            return False
+    return True
+
+
+def choose_target(eco: str, name: str, current: str, recs: list[dict], published: list[str] | None,
+                  specs: list[str]) -> dict:
+    cands = {v for r in recs for v in osv.fixed_versions(r, eco, name)}
+    if published:
+        pub = set(published)
+        cands = (cands & pub) | pub
+    key = versions.sort_key(eco)
+    cands = sorted((v for v in cands if versions.compare(eco, v, current) > 0
+                    and not versions.is_prerelease(eco, v)), key=key)
+    before = _affecting(recs, eco, name, current)
+    excluded = [v for v in cands if not _ok_constraints(eco, v, specs)]
+    cands = [v for v in cands if v not in excluded]
+    full = next((v for v in cands if not _affecting(recs, eco, name, v)), None)
+    out = {"before": before, "full": full, "fallback": None, "excluded_by_constraints": excluded[:5]}
+    if full and versions.bump_kind(eco, current, full) == "major" or (full is None and cands):
+        cur_major = versions.major_minor_patch(eco, current)
+        same = [v for v in cands if versions.bump_kind(eco, current, v) != "major"]
+        best, best_left = None, len(before)
+        for v in same:
+            left = len(_affecting(recs, eco, name, v))
+            if left < best_left:
+                best, best_left = v, left
+        if best:
+            out["fallback"] = best
+        out["major_line"] = cur_major[0]
+    return out
+
+
+# ------------------------------------------------------------------ edits
+def edit_requirement(text: str, line: int, pkg: str, old: str, new: str) -> str:
+    lines = text.splitlines(keepends=True)
+    i = line - 1
+    lines[i] = re.sub(rf"(===?\s*){re.escape(old)}(?=[\s;#,]|$)", rf"\g<1>{new}", lines[i], count=1)
+    return "".join(lines)
+
+
+def edit_package_json(text: str, pkg: str, spec: str, new: str) -> str:
+    m = re.match(r"^\s*([\^~]|>=)?\s*v?(\d+\.\d+\.\d+\S*)\s*$", spec)
+    op = (m.group(1) or "") if m else "^"
+    new_spec = f"{op}{new}"
+    pat = re.compile(rf'("{re.escape(pkg)}"\s*:\s*"){re.escape(spec)}(")')
+    return pat.sub(rf"\g<1>{new_spec}\g<2>", text, count=1)
+
+
+def edit_npm_override(text: str, pkg: str, version: str) -> str:
+    data = json.loads(text)
+    data.setdefault("overrides", {})[pkg] = version
+    return json.dumps(data, indent=2) + "\n"
+
+
+def edit_dockerfile(text: str, line: int, old_ref: str, new_ref: str) -> str:
+    lines = text.splitlines(keepends=True)
+    lines[line - 1] = lines[line - 1].replace(old_ref, new_ref, 1)
+    return "".join(lines)
+
+
+def render(root: Path, changes: list[Change]) -> dict[str, str]:
+    """Return {relative file: new text} for a set of changes."""
+    files: dict[str, str] = {}
+
+    def text(rel: str) -> str:
+        if rel not in files:
+            files[rel] = (root / rel).read_text(encoding="utf-8")
+        return files[rel]
+
+    for ch in changes:
+        if ch.ecosystem == "docker":
+            files[ch.source] = edit_dockerfile(text(ch.source), ch.line, ch.spec, _new_ref(ch))
+        elif ch.ecosystem == "npm" and ch.mode == "override":
+            pj = (Path(ch.source).parent / "package.json").as_posix()
+            files[pj] = edit_npm_override(text(pj), ch.package, ch.target)
+        elif ch.ecosystem == "npm":
+            # package.json carries the range; package-lock.json is regenerated by npm during verification
+            pj = (Path(ch.source).parent / "package.json").as_posix()
+            files[pj] = edit_package_json(text(pj), ch.package, ch.spec or ch.current, ch.target)
+        else:
+            files[ch.source] = edit_requirement(text(ch.source), ch.line, ch.package, ch.current, ch.target)
+    return files
+
+
+def _new_ref(ch: Change) -> str:
+    repo = ch.package[len("library/"):] if ch.package.startswith("library/") else ch.package
+    return f"{repo}:{ch.target}"
+
+
+def unified_diff(root: Path, files: dict[str, str]) -> str:
+    out = []
+    for rel, new in sorted(files.items()):
+        old = (root / rel).read_text(encoding="utf-8")
+        out += difflib.unified_diff(old.splitlines(keepends=True), new.splitlines(keepends=True),
+                                    fromfile=f"a/{rel}", tofile=f"b/{rel}")
+    return "".join(out)
+
+
+# ------------------------------------------------------------------ docker tag families
+_TAG = re.compile(r"^(\d+(?:\.\d+)*)(.*)$")
+
+
+def tag_family(tag: str):
+    m = _TAG.match(tag)
+    if not m:
+        return None
+    nums = tuple(int(x) for x in m.group(1).split("."))
+    return nums, m.group(2)
+
+
+def choose_image_tag(current: str, tags: list[str]) -> dict:
+    fam = tag_family(current)
+    if not fam:
+        return {"target": None, "reason": f"tag '{current}' has no version number to stay in family with"}
+    nums, suffix = fam
+    keep = 2 if len(nums) >= 3 else 1
+    same, newer_lines = [], []
+    for t in tags:
+        tf = tag_family(t)
+        if not tf or tf[1] != suffix or len(tf[0]) != len(nums):
+            continue
+        if tf[0][:keep] == nums[:keep] and tf[0] > nums:
+            same.append(t)
+        elif tf[0][:1] == nums[:1] and tf[0] > nums:
+            newer_lines.append(t)
+    same.sort(key=lambda t: tag_family(t)[0])
+    newer_lines.sort(key=lambda t: tag_family(t)[0])
+    return {"target": same[-1] if same else None,
+            "next_line": newer_lines[-1] if newer_lines else None}
+
+
+# ------------------------------------------------------------------ build the plan
+def build_plan(scan: ScanResult, fetcher: Fetcher) -> Plan:
+    root = Path(scan.root)
+    cfg = scan.config
+    plan = Plan()
+    by_comp: dict[tuple, list] = {}
+    for f in scan.findings:
+        by_comp.setdefault((f.ecosystem, f.package, f.version, f.source, f.kind), []).append(f)
+    comps = {(c.ecosystem, c.name, c.version, c.source, c.kind): c for c in scan.components}
+
+    # dependents' constraints from PyPI metadata (who requires what, at the pinned versions)
+    py_specs: dict[str, list[tuple[str, str]]] = {}
+    for c in scan.components:
+        if c.ecosystem == "PyPI" and c.version:
+            for dep, spec in registry.pypi_requires_specs(fetcher, c.name, c.version).items():
+                py_specs.setdefault(dep, []).append((f"{c.name} {c.version}", spec))
+
+    low: dict[str, list[Change]] = {}
+    risky: list[tuple[Change, Change | None, int]] = []
+    images: list[tuple[Change, int]] = []
+    image_targets: dict[str, str] = {}
+
+    for key, fs in sorted(by_comp.items(), key=lambda kv: -max(f.score for f in kv[1])):
+        eco, name, ver, source, kind = key
+        c = comps.get(key)
+        ids = [f.id for f in fs]
+        top = max(f.score for f in fs)
+        if kind == "os-package":
+            continue  # handled through base images below
+        if kind == "base-image":
+            continue
+        if not c.direct:
+            parents = ", ".join(c.parents[:3]) or "unknown parent"
+            plan.deferred.append({"package": name, "version": ver, "findings": ids, "source": source,
+                                  "reason": f"transitive dependency (pulled in by {parents}); re-checked after direct "
+                                            f"bumps, pin with npm overrides if it survives them"})
+            continue
+        recs = scan.advisories.get(f"{eco}|{name}", [])
+        published = registry.pypi_versions(fetcher, name) if eco == "PyPI" else \
+            registry.npm_versions(fetcher, name) if eco == "npm" else None
+        specs = [cfg.get("constraints", {}).get(name, "")]
+        notes_c = []
+        if eco == "PyPI":
+            for who, spec in py_specs.get(normalize_pypi(name), []):
+                specs.append(spec)
+                notes_c.append(f"{who} requires {name}{spec or ' (any)'}")
+        pick = choose_target(eco, name, ver, recs, published, specs)
+        if not pick["full"] and not pick["fallback"]:
+            plan.deferred.append({"package": name, "version": ver, "findings": ids, "source": source,
+                                  "reason": "no released version clears these advisories within the constraints"
+                                            + (f" ({'; '.join(notes_c)})" if notes_c else "")})
+            continue
+        reachable = any(f.reach["status"] != "not-imported" for f in fs)
+
+        def mk(target, why):
+            left = _affecting(recs, eco, name, target)
+            return Change(ecosystem=eco, package=name, source=source, line=c.line, current=ver, target=target,
+                          bump=versions.bump_kind(eco, ver, target),
+                          clears=sorted(set(pick["before"]) - set(left)), remaining=left, reason=why, spec=c.spec)
+
+        if pick["full"]:
+            ch = mk(pick["full"], "lowest version clean of every known advisory for this package")
+            if ch.bump == "major":
+                if not cfg["policy"].get("allow_major", True):
+                    target = None
+                elif not reachable and cfg["policy"].get("defer_unreachable_major", True):
+                    plan.deferred.append({"package": name, "version": ver, "findings": ids, "source": source,
+                                          "reason": f"fix needs a major upgrade to {pick['full']} and the import scan found no "
+                                                    f"path to the package; deferred by policy (see VEX not_affected)"})
+                    continue
+                fb = mk(pick["fallback"], f"best fix inside the {ver.split('.')[0]}.x line, used if the major upgrade fails") \
+                    if pick["fallback"] else None
+                risky.append((ch, fb, top))
+            else:
+                low.setdefault(source, []).append(ch)
+        else:
+            ch = mk(pick["fallback"], "no version clears every advisory; this one clears the most without a major upgrade")
+            low.setdefault(source, []).append(ch) if ch.bump != "major" else risky.append((ch, None, top))
+
+    # base images
+    for c in [c for c in scan.components if c.kind == "base-image"]:
+        tagsrc = c.version
+        fam = tag_family(tagsrc)
+        ref = dockerimg.image_ref(c)
+        os_findings = [f for f in scan.findings if f.kind == "os-package" and f.image == ref]
+        if not fam:
+            continue
+        nums = fam[0]
+        line_filter = ".".join(str(x) for x in nums[:2]) + "." if len(nums) >= 3 else f"{nums[0]}"
+        tags = list(registry.docker_tags(fetcher, c.name, line_filter) or [])
+        tags += registry.docker_tags(fetcher, c.name, f"{nums[0]}.") or []
+        pick = choose_image_tag(tagsrc, sorted(set(tags)))
+        top = max((f.score for f in os_findings), default=0)
+        if pick["target"]:
+            ch = Change(ecosystem="docker", package=c.name, source=c.source, line=c.line, current=c.version,
+                        target=pick["target"], bump="patch",
+                        clears=[], remaining=[], spec=c.spec,
+                        reason="newest tag in the same version line and variant; OS package fixes are measured by rescanning the new image")
+            images.append((ch, top))
+            image_targets[c.name] = pick["target"]
+        eol = registry.image_eol(fetcher, c.name, c.version, time.strftime("%Y-%m-%d"))
+        if eol and eol["is_eol"]:
+            plan.notes.append(f"{ref}: release line {eol['product']} {eol['cycle']} reached end of life on {eol['eol']} "
+                              f"(endoflife.date). Advisory feeds stop tracking a line after EOL, so a clean rescan inside "
+                              f"this line does not mean the image is free of known flaws.")
+        if pick.get("next_line"):
+            plan.deferred.append({"package": c.name, "version": c.version, "findings": [f.id for f in os_findings],
+                                  "source": c.source,
+                                  "reason": f"newer release line {pick['next_line']} exists; changing release line is "
+                                            f"outside the tag family and needs a human decision"
+                                            + (f". This line is end of life since {eol['eol']}, so that move is the real fix"
+                                               if eol and eol["is_eol"] else "")})
+        if not pick["target"] and not pick.get("next_line"):
+            plan.deferred.append({"package": c.name, "version": c.version, "findings": [f.id for f in os_findings],
+                                  "source": c.source, "reason": "no newer tag found in the same family"})
+
+    # assemble groups
+    n = 0
+    for source, chs in sorted(low.items()):
+        n += 1
+        manifest = ", ".join(sorted(render(root, chs))) or source
+        g = Group(id=f"G{n}", title=f"patch/minor bumps in {manifest}", risk="low", kind="deps", changes=chs,
+                  score=max((f.score for f in scan.findings if f.source == source and f.package in {c.package for c in chs}), default=0))
+        plan.groups.append(g)
+    for ch, top in images:
+        n += 1
+        plan.groups.append(Group(id=f"G{n}", title=f"base image {ch.package}:{ch.current} -> {ch.target}",
+                                 risk="low", kind="base-image", changes=[ch], score=top))
+    for members, why in couple_risky(risky, fetcher):
+        n += 1
+        chs = [m[0] for m in members]
+        fbs = [m[1] for m in members if m[1]]
+        top = max(m[2] for m in members)
+        title = "major upgrade " + " + ".join(f"{c.package} {c.current} -> {c.target}" for c in chs)
+        g = Group(id=f"G{n}", title=title + (f" (coupled: {why})" if why else ""), risk="risky", kind="deps",
+                  changes=chs, score=top)
+        if fbs:
+            g.fallback = Group(id=f"G{n}b", title="fallback " + " + ".join(
+                f"{c.package} {c.current} -> {c.target}" for c in fbs), risk="low", kind="deps", changes=fbs, score=top)
+        plan.groups.append(g)
+    for g in plan.groups:
+        g.diff = unified_diff(root, render(root, g.changes))
+        if g.fallback:
+            g.fallback.diff = unified_diff(root, render(root, g.fallback.changes))
+    return plan
+
+
+def build_override_group(scan: ScanResult, fetcher: Fetcher, gid: str) -> Group | None:
+    """Second pass for npm: transitive packages still vulnerable after the direct bumps.
+
+    Adds an npm "overrides" entry (npm 8.3+) with the lowest clean version in
+    the same major line as every installed copy. Overrides can step outside a
+    parent's declared range, so the group is marked risky and verified like
+    any other.
+    """
+    direct = {c.name for c in scan.components if c.ecosystem == "npm" and c.direct}
+    by_pkg: dict[str, list] = {}
+    for f in scan.findings:
+        if f.ecosystem == "npm" and not f.direct and f.package not in direct:
+            by_pkg.setdefault(f.package, []).append(f)
+    changes = []
+    for name, fs in sorted(by_pkg.items()):
+        installed = sorted({c.version for c in scan.components if c.ecosystem == "npm" and c.name == name and c.version},
+                           key=versions.sort_key("npm"))
+        if not installed:
+            continue
+        recs = scan.advisories.get(f"npm|{name}", [])
+        pick = choose_target("npm", name, installed[-1], recs, registry.npm_versions(fetcher, name), [])
+        target = pick["full"] if pick["full"] and versions.bump_kind("npm", installed[-1], pick["full"]) != "major"             else pick["fallback"]
+        if not target or any(versions.bump_kind("npm", v, target) == "major" for v in installed):
+            continue
+        before = set()
+        for v in installed:
+            before |= set(_affecting(recs, "npm", name, v))
+        left = _affecting(recs, "npm", name, target)
+        src = fs[0].source
+        changes.append(Change(ecosystem="npm", package=name, source=src, line=0, current=",".join(installed),
+                              target=target, bump=max((versions.bump_kind("npm", v, target) for v in installed),
+                                                      key=["patch", "minor", "major"].index),
+                              clears=sorted(before - set(left)), remaining=left, mode="override",
+                              reason="transitive package still vulnerable after direct upgrades; npm override to the lowest clean version in the same major line"))
+    if not changes:
+        return None
+    return Group(id=gid, title="npm overrides for transitive packages: " + ", ".join(f"{c.package}@{c.target}" for c in changes),
+                 risk="risky", kind="deps", changes=changes, score=max(f.score for fs in by_pkg.values() for f in fs))
+
+
+def couple_risky(risky: list, fetcher: Fetcher) -> list[tuple[list, str]]:
+    """Merge major upgrades that only work together.
+
+    If upgrade A's target declares (PyPI requires_dist) a minimum for package B
+    that B's current pin fails and B's planned target meets, A and B are
+    applied and verified as one group. Applying A alone would just fail at
+    install time and teach us nothing.
+    """
+    by_pkg = {normalize_pypi(r[0].package): i for i, r in enumerate(risky) if r[0].ecosystem == "PyPI"}
+    parent = list(range(len(risky)))
+    reasons: dict[int, list[str]] = {}
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    for i, (ch, _, _) in enumerate(risky):
+        if ch.ecosystem != "PyPI":
+            continue
+        for dep, spec in registry.pypi_requires_specs(fetcher, ch.package, ch.target).items():
+            j = by_pkg.get(dep)
+            if j is None or j == i or not spec:
+                continue
+            other = risky[j][0]
+            if not versions.pep440_satisfies(other.current, spec) and versions.pep440_satisfies(other.target, spec):
+                a, b = find(i), find(j)
+                parent[b] = a
+                reasons.setdefault(a, []).append(f"{ch.package} {ch.target} requires {other.package}{spec}")
+    groups: dict[int, list[int]] = {}
+    for i in range(len(risky)):
+        groups.setdefault(find(i), []).append(i)
+    out = []
+    for root_i, idxs in groups.items():
+        why = "; ".join(r for k in idxs for r in reasons.get(k, []))
+        out.append(([risky[k] for k in idxs], why))
+    out.sort(key=lambda x: -max(m[2] for m in x[0]))
+    return out
+
+
+def plan_text(plan: Plan) -> str:
+    out = []
+    for g in plan.groups:
+        out.append(f"{g.id} [{g.risk}] {g.title}")
+        for c in g.changes:
+            if c.ecosystem == "docker":
+                out.append(f"   {c.package} {c.current} -> {c.target}; OS package fixes are measured by rescanning the new image")
+            else:
+                out.append(f"   {c.package} {c.current} -> {c.target} ({c.bump}); clears {len(c.clears)}, leaves {len(c.remaining)}")
+        if g.fallback:
+            for c in g.fallback.changes:
+                out.append(f"   fallback if it fails: {c.package} {c.current} -> {c.target} ({c.bump}); clears {len(c.clears)}, leaves {len(c.remaining)}")
+        out.append(g.diff.rstrip() or "   (no textual diff)")
+        out.append("")
+    for d in plan.deferred:
+        out.append(f"deferred: {d['package']} {d['version']}: {d['reason']}")
+    for n in plan.notes:
+        out.append(f"note: {n}")
+    return "\n".join(out)
+
+
+def load_plan(d: dict) -> Plan:
+    def g(x):
+        if not x:
+            return None
+        return Group(id=x["id"], title=x["title"], risk=x["risk"], kind=x["kind"],
+                     changes=[Change(**c) for c in x["changes"]], fallback=g(x.get("fallback")), diff=x.get("diff", ""),
+                     score=x.get("score", 0))
+    return Plan(groups=[g(x) for x in d["groups"]], deferred=d.get("deferred", []), notes=d.get("notes", []))
+
+
+def dumps(plan: Plan) -> str:
+    return json.dumps(plan.to_dict(), indent=2)

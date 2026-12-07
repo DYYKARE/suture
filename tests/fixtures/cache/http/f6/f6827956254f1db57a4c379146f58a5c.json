@@ -1,0 +1,171 @@
+{
+ "body": {
+  "info": {
+   "requires_dist": null,
+   "version": "7.7.0"
+  },
+  "releases": {
+   "1.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "1.0.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "1.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "2.1.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "2.2.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "2.3.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.0.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.0.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.0.2": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.0.3": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.0.4": [
+    {
+     "yanked": false
+    }
+   ],
+   "4.0.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "5.0.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "5.1.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "5.2.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "6.0.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "6.0.0.post1": [
+    {
+     "yanked": false
+    }
+   ],
+   "7.0.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "7.0.0rc4": [
+    {
+     "yanked": false
+    }
+   ],
+   "7.0.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "7.1.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "7.2.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "7.3.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "7.4.0.post1": [
+    {
+     "yanked": false
+    }
+   ],
+   "7.4.0.post2": [
+    {
+     "yanked": false
+    }
+   ],
+   "7.4.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "7.4.2": [
+    {
+     "yanked": false
+    }
+   ],
+   "7.4.3": [
+    {
+     "yanked": false
+    }
+   ],
+   "7.5.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "7.5.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "7.6.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "7.7.0": [
+    {
+     "yanked": false
+    }
+   ]
+  }
+ },
+ "request": "GET https://pypi.org/pypi/chardet/json"
+}

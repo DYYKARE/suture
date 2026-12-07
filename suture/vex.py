@@ -1,0 +1,75 @@
+"""OpenVEX v0.2.0 output (https://github.com/openvex/spec).
+
+- not_affected + vulnerable_code_not_in_execute_path when the import scan
+  found no path to the package. The impact statement names the method, so a
+  reader knows this is a static import check and not a call graph proof.
+- fixed when a verified group upgraded the package (product = the new version).
+- affected + action_statement for everything else (deferred, rolled back).
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import time
+import uuid
+
+CONTEXT = "https://openvex.dev/ns/v0.2.0"
+
+
+def build(project: str, findings: list, apply_result=None, residual=None) -> dict:
+    """residual: ScanResult of the remediated workspace, the ground truth for 'fixed'."""
+    fixed: dict[tuple[str, str], tuple[str, set]] = {}
+    rolled: dict[str, str] = {}
+    if apply_result is not None:
+        for gr in apply_result.groups:
+            for ch in gr.changes:
+                if gr.outcome == "kept":
+                    fixed[(ch["package"], ch["current"])] = (ch["target"], set(ch["remaining"]))
+                else:
+                    rolled.setdefault(ch["package"], gr.reason)
+    product = f"pkg:generic/{project}"
+    stamp = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    statements = []
+    for f in findings:
+        name = f.cves[0] if f.cves else f.id
+        vuln = {"name": name, "aliases": [i for i in f.ids if i != name]}
+        sub = f.purl
+        st: dict = {"vulnerability": vuln, "timestamp": stamp}
+        target, open_ids = fixed.get((f.package, f.version), (None, set()))
+        gone = False
+        if residual is not None:
+            open_keys = {(r.package.lower(), i) for r in residual.findings for i in r.ids}
+            gone = not any((f.package.lower(), i) in open_keys for i in f.ids)
+            if gone and not target:
+                target = next((c.version for c in residual.components
+                               if c.name == f.package and c.ecosystem == f.ecosystem), None)
+        elif target:
+            gone = not (open_ids & set(f.ids))
+        if gone and target and target != f.version:
+            st["products"] = [{"@id": product, "subcomponents": [{"@id": sub.replace("@" + f.version, "@" + target)}]}]
+            st["status"] = "fixed"
+        elif f.reach["status"] == "not-imported":
+            st["products"] = [{"@id": product, "subcomponents": [{"@id": sub}]}]
+            st["status"] = "not_affected"
+            st["justification"] = "vulnerable_code_not_in_execute_path"
+            st["impact_statement"] = (f"SUTURE static import scan: {f.reach['detail']}. This is an import-level check, "
+                                      f"not a call graph; revisit if the code starts importing {f.package}.")
+        else:
+            st["products"] = [{"@id": product, "subcomponents": [{"@id": sub}]}]
+            st["status"] = "affected"
+            why = rolled.get(f.package)
+            st["action_statement"] = (f"Upgrade {f.package} to a fixed version ({', '.join(f.fixed_in[-3:]) or 'none published'})."
+                                      + (f" Automatic upgrade was rolled back: {why}." if why else ""))
+        statements.append(st)
+    body = json.dumps(statements, sort_keys=True).encode()
+    return {
+        "@context": CONTEXT,
+        "@id": f"urn:uuid:{uuid.UUID(hashlib.sha256(body).hexdigest()[:32])}",
+        "author": "SUTURE automated remediation",
+        "role": "Document Creator",
+        "timestamp": stamp,
+        "version": 1,
+        "tooling": "suture 0.1.0",
+        "statements": statements,
+    }
+

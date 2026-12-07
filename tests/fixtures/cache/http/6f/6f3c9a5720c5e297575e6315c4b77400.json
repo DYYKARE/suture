@@ -1,0 +1,146 @@
+{
+ "body": {
+  "info": {
+   "requires_dist": null,
+   "version": "2.2.0"
+  },
+  "releases": {
+   "0.10": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.11": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.12": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.13": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.14": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.15": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.16": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.17": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.18": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.19": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.20": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.21": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.22": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.23": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.24": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.9": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.9.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "1.1.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "2.0.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "2.0.0a1": [
+    {
+     "yanked": false
+    }
+   ],
+   "2.0.0rc1": [
+    {
+     "yanked": false
+    }
+   ],
+   "2.0.0rc2": [
+    {
+     "yanked": false
+    }
+   ],
+   "2.0.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "2.1.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "2.1.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "2.1.2": [
+    {
+     "yanked": false
+    }
+   ],
+   "2.2.0": [
+    {
+     "yanked": false
+    }
+   ]
+  }
+ },
+ "request": "GET https://pypi.org/pypi/itsdangerous/json"
+}

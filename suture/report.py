@@ -1,0 +1,173 @@
+"""Evidence: JSON for machines and auditors, Markdown for a PR description."""
+from __future__ import annotations
+
+import json
+import time
+from dataclasses import asdict
+from pathlib import Path
+
+from . import __version__, sbom, vex
+
+NO_EXPLOIT = ("SUTURE is defensive remediation tooling. It contains no exploit code and does not attempt "
+              "exploitation; 'reachable' means an import path exists, not that an attack was performed.")
+
+
+def summarize(scan, the_plan=None, applied=None, residual=None) -> dict:
+    s = {
+        "components": len(scan.components),
+        "findings": len(scan.findings),
+        "by_priority": {p: sum(1 for f in scan.findings if f.priority == p) for p in ("P1", "P2", "P3", "P4")},
+        "in_kev": sum(1 for f in scan.findings if f.kev),
+        "reach": {k: sum(1 for f in scan.findings if f.reach["status"] == k)
+                  for k in ("imported", "indirect", "unknown", "not-imported")},
+        "scan_seconds": scan.seconds,
+    }
+    if the_plan is not None:
+        s["groups_planned"] = len(the_plan.groups)
+        s["deferred"] = len(the_plan.deferred)
+    if applied is not None:
+        s["groups_kept"] = sum(1 for g in applied.groups if g.outcome == "kept")
+        s["groups_rolled_back"] = sum(1 for g in applied.groups if g.outcome == "rolled-back")
+        s["apply_seconds"] = applied.seconds
+        s["aborted"] = applied.aborted
+    if residual is not None:
+        open_keys = {(r.package.lower(), i) for r in residual.findings for i in r.ids}
+        fixed = [f for f in scan.findings if not any((f.package.lower(), i) in open_keys for i in f.ids)]
+        s["findings_fixed"] = len(fixed)
+        s["findings_remaining"] = len(residual.findings)
+        before = {(f.package.lower(), i) for f in scan.findings for i in f.ids}
+        s["new_findings_introduced"] = sum(
+            1 for r in residual.findings if not any((r.package.lower(), i) in before for i in r.ids))
+    return s
+
+
+def evidence(scan, the_plan=None, applied=None, residual=None, offline=False) -> dict:
+    return {
+        "tool": {"name": "suture", "version": __version__},
+        "generated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "project": scan.config["name"],
+        "mode": "offline (recorded cache)" if offline else "online",
+        "statement": NO_EXPLOIT,
+        "summary": summarize(scan, the_plan, applied, residual),
+        "notes": scan.notes,
+        "images": scan.images,
+        "findings": [f.to_dict() for f in scan.findings],
+        "plan": the_plan.to_dict() if the_plan else None,
+        "apply": asdict(applied) if applied else None,
+        "residual_findings": [f.to_dict() for f in residual.findings] if residual else None,
+    }
+
+
+def _md_escape(s: str) -> str:
+    return (s or "").replace("|", "\\|").replace("\n", " ")
+
+
+def markdown(ev: dict) -> str:
+    s = ev["summary"]
+    L = [f"# SUTURE remediation report: {ev['project']}", "",
+         f"Generated {ev['generated']} by suture {ev['tool']['version']} ({ev['mode']}).", "",
+         f"> {ev['statement']}", "", "## Summary", "",
+         "| measure | value |", "|---|---|",
+         f"| components inventoried | {s['components']} |",
+         f"| vulnerability findings | {s['findings']} (P1 {s['by_priority']['P1']}, P2 {s['by_priority']['P2']}, "
+         f"P3 {s['by_priority']['P3']}, P4 {s['by_priority']['P4']}) |",
+         f"| in CISA KEV | {s['in_kev']} |",
+         f"| reachability | imported {s['reach']['imported']}, indirect {s['reach']['indirect']}, "
+         f"unknown {s['reach']['unknown']}, not imported {s['reach']['not-imported']} |"]
+    if "groups_planned" in s:
+        L.append(f"| change groups planned | {s['groups_planned']} (deferred items: {s['deferred']}) |")
+    if "groups_kept" in s:
+        L.append(f"| groups kept after verification | {s['groups_kept']} |")
+        L.append(f"| groups rolled back automatically | {s['groups_rolled_back']} |")
+    if "findings_fixed" in s:
+        L.append(f"| findings fixed (confirmed by rescan) | {s['findings_fixed']} |")
+        L.append(f"| findings remaining | {s['findings_remaining']} |")
+        L.append(f"| new findings introduced by the changes | {s['new_findings_introduced']} |")
+    L.append(f"| time | scan {s['scan_seconds']}s" + (f", apply and verify {s['apply_seconds']}s" if "apply_seconds" in s else "") + " |")
+    if s.get("aborted"):
+        L += ["", f"**Apply aborted:** {s['aborted']}"]
+
+    L += ["", "## Findings", "", "| pri | score | advisory | package | version | reach | KEV | EPSS |", "|---|---|---|---|---|---|---|---|"]
+    for f in ev["findings"]:
+        ep = f"{f['epss']['epss']:.4f}" if f.get("epss") else "n/a"
+        L.append(f"| {f['priority']} | {f['score']} | {f['id']} | {f['package']} | {f['version']} | {f['reach']['status']} | "
+                 f"{'yes' if f['kev'] else 'no'} | {ep} |")
+    L += ["", "<details><summary>Why each finding scored what it did</summary>", ""]
+    for f in ev["findings"]:
+        L.append(f"**{f['id']}** in {f['package']} {f['version']}: {_md_escape(f['summary'])}")
+        L += [f"- {line}" for line in f["explanation"]]
+        L.append("")
+    L += ["</details>", ""]
+
+    if ev.get("apply"):
+        a = ev["apply"]
+        L += ["## Changes", "", f"Workspace: {a['workspace_mode']}" + (f", branch `{a['branch']}`" if a["branch"] else "")
+              + (f". {a['note']}" if a.get("note") else "") + ".", ""]
+        L += ["Baseline before any change: " + ", ".join(
+            f"{st['name']} {'passed' if st['ok'] else 'FAILED'} ({st['seconds']}s)" for st in a["baseline"]["steps"]) + ".", ""]
+        plan_groups = {g["id"]: g for g in (ev["plan"] or {}).get("groups", [])}
+        for g in list(plan_groups.values()):
+            if g.get("fallback"):
+                plan_groups[g["fallback"]["id"]] = g["fallback"]
+        for g in a["groups"]:
+            mark = {"kept": "KEPT", "rolled-back": "ROLLED BACK"}.get(g["outcome"], g["outcome"])
+            L.append(f"### {g['group']} [{g['risk']}] {g['title']}: {mark}")
+            L.append("")
+            for c in g["changes"]:
+                L.append(f"- {c['package']} {c['current']} -> {c['target']} ({c['bump']}): clears {len(c['clears'])}, "
+                         f"leaves {len(c['remaining'])}. {c['reason']}.")
+            v = g.get("verification") or {}
+            for st in v.get("steps", []):
+                L.append(f"- {st['name']}: {'passed' if st['ok'] else 'FAILED'} in {st['seconds']}s ({_md_escape(st['detail'])})")
+            if g["outcome"] == "rolled-back":
+                L.append(f"- Rolled back because {g['reason']}.")
+                bad = next((st for st in v.get("steps", []) if not st["ok"]), None)
+                if bad and bad.get("output"):
+                    L += ["", "```text", bad["output"].strip()[-1200:], "```"]
+            if v.get("behaviour_diff"):
+                L += ["", "Behaviour changed (informational):", "", "```diff", v["behaviour_diff"].strip()[-1500:], "```"]
+            diff = g.get("diff") or plan_groups.get(g["group"], {}).get("diff")
+            if diff:
+                L += ["", "```diff", diff.strip(), "```"]
+            L.append("")
+    elif ev.get("plan"):
+        L += ["## Planned changes (not applied)", ""]
+        for g in ev["plan"]["groups"]:
+            L.append(f"### {g['group'] if 'group' in g else g['id']} [{g['risk']}] {g['title']}")
+            L += ["", "```diff", g["diff"].strip(), "```", ""]
+
+    if ev.get("plan") and ev["plan"]["deferred"]:
+        L += ["## Deferred", "", "| package | version | findings | why |", "|---|---|---|---|"]
+        for d in ev["plan"]["deferred"]:
+            L.append(f"| {d['package']} | {d['version']} | {len(d['findings'])} | {_md_escape(d['reason'])} |")
+        L.append("")
+    if ev.get("residual_findings") is not None:
+        L += ["## Still open after remediation", ""]
+        if not ev["residual_findings"]:
+            L.append("None.")
+        for f in ev["residual_findings"]:
+            L.append(f"- {f['priority']} {f['id']} {f['package']} {f['version']} (reach: {f['reach']['status']})")
+        L.append("")
+    notes = list(ev["notes"]) + list((ev.get("plan") or {}).get("notes", []))
+    if notes:
+        L += ["## Data sources and caveats", ""] + [f"- {n}" for n in notes] + [""]
+    L += ["## Method", "",
+          "Scores add CVSS severity (40), exploitation evidence from CISA KEV or FIRST EPSS (35), an import-level "
+          "reachability hint (15) and exposure from suture.json (10); no import path halves the total. "
+          "Every change was made in a separate workspace, verified with the project's own tests, a container "
+          "smoke check where a Dockerfile exists, and a behaviour diff where configured. Failed groups were rolled "
+          "back automatically. OpenVEX statements are in vex.openvex.json.", ""]
+    return "\n".join(L)
+
+
+def write_all(out_dir: Path, scan, the_plan=None, applied=None, residual=None, offline=False) -> dict:
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    ev = evidence(scan, the_plan, applied, residual, offline)
+    (out_dir / "evidence.json").write_text(json.dumps(ev, indent=2), encoding="utf-8")
+    (out_dir / "report.md").write_text(markdown(ev), encoding="utf-8")
+    (out_dir / "vex.openvex.json").write_text(json.dumps(vex.build(scan.config["name"], scan.findings, applied, residual),
+                                                         indent=2), encoding="utf-8")
+    (out_dir / "sbom.cdx.json").write_text(json.dumps(sbom.to_cyclonedx(scan.components, scan.config["name"]), indent=2),
+                                           encoding="utf-8")
+    return ev

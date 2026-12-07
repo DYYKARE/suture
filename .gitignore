@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.suture-venv/
+.suture-cache/
+suture-report/
+node_modules/
+dist/
+build/
+*.egg-info/
+.env

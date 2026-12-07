@@ -1,0 +1,234 @@
+{
+ "body": {
+  "info": {
+   "requires_dist": [
+    "ruff>=0.16.0; extra == \"all\"",
+    "mypy>=1.11.2; extra == \"all\"",
+    "ty>=0.0.37; extra == \"all\"",
+    "pytest>=8.3.2; extra == \"all\"",
+    "hypothesis>=6.141.1; extra == \"all\"",
+    "coverage>=7.10.0; extra == \"all\""
+   ],
+   "version": "3.21"
+  },
+  "releases": {
+   "0.1": [],
+   "0.2": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.3": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.4": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.5": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.6": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.7": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.8": [
+    {
+     "yanked": false
+    }
+   ],
+   "0.9": [
+    {
+     "yanked": false
+    }
+   ],
+   "1.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "1.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "2.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "2.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "2.10": [
+    {
+     "yanked": false
+    }
+   ],
+   "2.2": [
+    {
+     "yanked": false
+    }
+   ],
+   "2.3": [
+    {
+     "yanked": false
+    }
+   ],
+   "2.4": [
+    {
+     "yanked": false
+    }
+   ],
+   "2.5": [
+    {
+     "yanked": false
+    }
+   ],
+   "2.6": [
+    {
+     "yanked": false
+    }
+   ],
+   "2.7": [
+    {
+     "yanked": false
+    }
+   ],
+   "2.8": [
+    {
+     "yanked": false
+    }
+   ],
+   "2.9": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.0": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.1": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.10": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.11": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.12": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.13": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.14": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.15": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.16": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.17": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.18": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.19": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.2": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.20": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.21": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.3": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.4": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.5": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.6": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.7": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.8": [
+    {
+     "yanked": false
+    }
+   ],
+   "3.9": [
+    {
+     "yanked": false
+    }
+   ]
+  }
+ },
+ "request": "GET https://pypi.org/pypi/idna/json"
+}

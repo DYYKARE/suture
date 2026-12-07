@@ -1,0 +1,939 @@
+{
+ "body": {
+  "affected": [
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.13",
+     "name": "mariadb",
+     "purl": "pkg:apk/alpine/mariadb?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "10.5.0"
+       },
+       {
+        "fixed": "10.5.17-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.14",
+     "name": "mariadb",
+     "purl": "pkg:apk/alpine/mariadb?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "10.5.0"
+       },
+       {
+        "fixed": "10.5.17-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.15",
+     "name": "mariadb",
+     "purl": "pkg:apk/alpine/mariadb?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "10.6.0"
+       },
+       {
+        "fixed": "10.6.9-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.16",
+     "name": "mariadb",
+     "purl": "pkg:apk/alpine/mariadb?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "10.6.0"
+       },
+       {
+        "fixed": "10.6.9-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.17",
+     "name": "mariadb",
+     "purl": "pkg:apk/alpine/mariadb?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "10.6.0"
+       },
+       {
+        "fixed": "10.6.9-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "mariadb",
+     "purl": "pkg:apk/alpine/mariadb?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "10.6.0"
+       },
+       {
+        "fixed": "10.6.9-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.19",
+     "name": "mariadb",
+     "purl": "pkg:apk/alpine/mariadb?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "10.6.0"
+       },
+       {
+        "fixed": "10.6.9-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.20",
+     "name": "mariadb",
+     "purl": "pkg:apk/alpine/mariadb?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "10.6.0"
+       },
+       {
+        "fixed": "10.6.9-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.21",
+     "name": "mariadb",
+     "purl": "pkg:apk/alpine/mariadb?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "10.6.0"
+       },
+       {
+        "fixed": "10.6.9-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.22",
+     "name": "mariadb",
+     "purl": "pkg:apk/alpine/mariadb?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "10.6.0"
+       },
+       {
+        "fixed": "10.6.9-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.23",
+     "name": "mariadb",
+     "purl": "pkg:apk/alpine/mariadb?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "10.6.0"
+       },
+       {
+        "fixed": "10.6.9-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.24",
+     "name": "mariadb",
+     "purl": "pkg:apk/alpine/mariadb?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "10.6.0"
+       },
+       {
+        "fixed": "10.6.9-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.25",
+     "name": "mariadb",
+     "purl": "pkg:apk/alpine/mariadb?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "10.6.0"
+       },
+       {
+        "fixed": "10.6.9-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.15",
+     "name": "minizip",
+     "purl": "pkg:apk/alpine/minizip?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.2.12-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.16",
+     "name": "minizip",
+     "purl": "pkg:apk/alpine/minizip?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.2.12-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.17",
+     "name": "minizip",
+     "purl": "pkg:apk/alpine/minizip?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.2.12-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "minizip",
+     "purl": "pkg:apk/alpine/minizip?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.2.12-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.19",
+     "name": "minizip",
+     "purl": "pkg:apk/alpine/minizip?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.2.12-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.20",
+     "name": "minizip",
+     "purl": "pkg:apk/alpine/minizip?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.2.12-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.21",
+     "name": "minizip",
+     "purl": "pkg:apk/alpine/minizip?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.2.12-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.22",
+     "name": "minizip",
+     "purl": "pkg:apk/alpine/minizip?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.2.12-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.23",
+     "name": "minizip",
+     "purl": "pkg:apk/alpine/minizip?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.2.12-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.24",
+     "name": "minizip",
+     "purl": "pkg:apk/alpine/minizip?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.2.12-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.25",
+     "name": "minizip",
+     "purl": "pkg:apk/alpine/minizip?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.2.12-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.12",
+     "name": "zlib",
+     "purl": "pkg:apk/alpine/zlib?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.2.2.2"
+       },
+       {
+        "fixed": "1.2.12-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.13",
+     "name": "zlib",
+     "purl": "pkg:apk/alpine/zlib?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.2.2.2"
+       },
+       {
+        "fixed": "1.2.12-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.14",
+     "name": "zlib",
+     "purl": "pkg:apk/alpine/zlib?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.2.2.2"
+       },
+       {
+        "fixed": "1.2.12-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.15",
+     "name": "zlib",
+     "purl": "pkg:apk/alpine/zlib?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.2.2.2"
+       },
+       {
+        "fixed": "1.2.12-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.16",
+     "name": "zlib",
+     "purl": "pkg:apk/alpine/zlib?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.2.2.2"
+       },
+       {
+        "fixed": "1.2.11-r4"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.17",
+     "name": "zlib",
+     "purl": "pkg:apk/alpine/zlib?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.2.2.2"
+       },
+       {
+        "fixed": "1.2.11-r4"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "zlib",
+     "purl": "pkg:apk/alpine/zlib?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.2.2.2"
+       },
+       {
+        "fixed": "1.2.11-r4"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.19",
+     "name": "zlib",
+     "purl": "pkg:apk/alpine/zlib?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.2.2.2"
+       },
+       {
+        "fixed": "1.2.11-r4"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.20",
+     "name": "zlib",
+     "purl": "pkg:apk/alpine/zlib?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.2.2.2"
+       },
+       {
+        "fixed": "1.2.11-r4"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.21",
+     "name": "zlib",
+     "purl": "pkg:apk/alpine/zlib?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.2.2.2"
+       },
+       {
+        "fixed": "1.2.11-r4"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.22",
+     "name": "zlib",
+     "purl": "pkg:apk/alpine/zlib?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.2.2.2"
+       },
+       {
+        "fixed": "1.2.11-r4"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.23",
+     "name": "zlib",
+     "purl": "pkg:apk/alpine/zlib?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.2.2.2"
+       },
+       {
+        "fixed": "1.2.11-r4"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.24",
+     "name": "zlib",
+     "purl": "pkg:apk/alpine/zlib?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.2.2.2"
+       },
+       {
+        "fixed": "1.2.11-r4"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2018-25032.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.25",
+     "name": "zlib",
+     "purl": "pkg:apk/alpine/zlib?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.2.2.2"
+       },
+       {
+        "fixed": "1.2.11-r4"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   }
+  ],
+  "details": "zlib before 1.2.12 allows memory corruption when deflating (i.e., when compressing) if the input has many distant matches.",
+  "id": "ALPINE-CVE-2018-25032",
+  "modified": "2026-12-03T23:32:25.523777413Z",
+  "published": "2022-03-25T09:15:08.187Z",
+  "references": [
+   {
+    "type": "ADVISORY",
+    "url": "https://security.alpinelinux.org/vuln/CVE-2018-25032"
+   }
+  ],
+  "schema_version": "1.9.2",
+  "severity": [
+   {
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+    "type": "CVSS_V3"
+   }
+  ],
+  "upstream": [
+   "CVE-2018-25032"
+  ]
+ },
+ "request": "GET https://api.osv.dev/v1/vulns/ALPINE-CVE-2018-25032"
+}

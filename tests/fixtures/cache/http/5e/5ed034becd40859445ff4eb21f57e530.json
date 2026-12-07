@@ -1,0 +1,244 @@
+{
+ "body": {
+  "results": [
+   {},
+   {},
+   {
+    "vulns": [
+     {
+      "id": "ALPINE-CVE-2021-30139",
+      "modified": "2026-12-03T23:32:35.880994Z"
+     },
+     {
+      "id": "ALPINE-CVE-2021-36159",
+      "modified": "2026-12-03T23:32:37.241713Z"
+     }
+    ]
+   },
+   {
+    "vulns": [
+     {
+      "id": "ALPINE-CVE-2017-15873",
+      "modified": "2026-12-03T23:31:18.001934Z"
+     },
+     {
+      "id": "ALPINE-CVE-2017-15874",
+      "modified": "2026-12-03T23:31:34.068151Z"
+     },
+     {
+      "id": "ALPINE-CVE-2017-16544",
+      "modified": "2026-12-03T23:31:25.884944Z"
+     },
+     {
+      "id": "ALPINE-CVE-2018-1000500",
+      "modified": "2026-12-03T23:30:09.640332Z"
+     },
+     {
+      "id": "ALPINE-CVE-2018-20679",
+      "modified": "2026-12-03T23:32:25.391948Z"
+     },
+     {
+      "id": "ALPINE-CVE-2019-5747",
+      "modified": "2026-12-03T23:32:39.740521Z"
+     },
+     {
+      "id": "ALPINE-CVE-2021-28831",
+      "modified": "2026-12-03T23:32:35.349911Z"
+     },
+     {
+      "id": "ALPINE-CVE-2021-42374",
+      "modified": "2026-12-03T23:32:38.386981Z"
+     },
+     {
+      "id": "ALPINE-CVE-2021-42375",
+      "modified": "2026-12-03T23:32:37.948247Z"
+     },
+     {
+      "id": "ALPINE-CVE-2021-42378",
+      "modified": "2026-12-03T23:32:41.840203Z"
+     },
+     {
+      "id": "ALPINE-CVE-2021-42379",
+      "modified": "2026-12-03T23:32:37.943220Z"
+     },
+     {
+      "id": "ALPINE-CVE-2021-42380",
+      "modified": "2026-12-03T23:32:41.935351Z"
+     },
+     {
+      "id": "ALPINE-CVE-2021-42381",
+      "modified": "2026-12-03T23:32:59.283115Z"
+     },
+     {
+      "id": "ALPINE-CVE-2021-42382",
+      "modified": "2026-12-03T23:32:37.876454Z"
+     },
+     {
+      "id": "ALPINE-CVE-2021-42383",
+      "modified": "2026-12-03T23:32:38.033498Z"
+     },
+     {
+      "id": "ALPINE-CVE-2021-42384",
+      "modified": "2026-12-03T23:32:37.839783Z"
+     },
+     {
+      "id": "ALPINE-CVE-2021-42385",
+      "modified": "2026-12-03T23:32:37.913703Z"
+     },
+     {
+      "id": "ALPINE-CVE-2021-42386",
+      "modified": "2026-12-03T23:32:38.424245Z"
+     },
+     {
+      "id": "ALPINE-CVE-2022-28391",
+      "modified": "2026-12-03T23:32:50.321694Z"
+     },
+     {
+      "id": "ALPINE-CVE-2022-30065",
+      "modified": "2026-12-03T23:32:44.585675Z"
+     }
+    ]
+   },
+   {},
+   {},
+   {
+    "vulns": [
+     {
+      "id": "ALPINE-CVE-2022-0778",
+      "modified": "2026-12-03T23:32:59.669046Z"
+     }
+    ]
+   },
+   {
+    "vulns": [
+     {
+      "id": "ALPINE-CVE-2016-8859",
+      "modified": "2026-12-03T23:30:49.070416Z"
+     },
+     {
+      "id": "ALPINE-CVE-2019-14697",
+      "modified": "2026-12-03T23:32:28.086315Z"
+     },
+     {
+      "id": "ALPINE-CVE-2020-28928",
+      "modified": "2026-12-03T23:32:33.465431Z"
+     }
+    ]
+   },
+   {
+    "vulns": [
+     {
+      "id": "ALPINE-CVE-2018-0734",
+      "modified": "2026-12-03T23:30:09.601666Z"
+     },
+     {
+      "id": "ALPINE-CVE-2018-0735",
+      "modified": "2026-12-03T23:32:00.826735Z"
+     },
+     {
+      "id": "ALPINE-CVE-2019-1543",
+      "modified": "2026-12-03T23:32:28.152374Z"
+     },
+     {
+      "id": "ALPINE-CVE-2019-1547",
+      "modified": "2026-12-03T23:32:28.146135Z"
+     },
+     {
+      "id": "ALPINE-CVE-2019-1549",
+      "modified": "2026-12-03T23:32:28.144322Z"
+     },
+     {
+      "id": "ALPINE-CVE-2019-1551",
+      "modified": "2026-12-03T23:32:28.219086Z"
+     },
+     {
+      "id": "ALPINE-CVE-2019-1563",
+      "modified": "2026-12-03T23:32:56.988851Z"
+     },
+     {
+      "id": "ALPINE-CVE-2020-1967",
+      "modified": "2026-12-03T23:30:35.550843Z"
+     },
+     {
+      "id": "ALPINE-CVE-2020-1971",
+      "modified": "2026-12-03T23:32:31.493898Z"
+     },
+     {
+      "id": "ALPINE-CVE-2021-23839",
+      "modified": "2026-12-03T23:32:34.714246Z"
+     },
+     {
+      "id": "ALPINE-CVE-2021-23840",
+      "modified": "2026-12-03T23:32:34.723364Z"
+     },
+     {
+      "id": "ALPINE-CVE-2021-23841",
+      "modified": "2026-12-03T23:32:34.825595Z"
+     },
+     {
+      "id": "ALPINE-CVE-2021-3449",
+      "modified": "2026-12-03T23:32:36.928416Z"
+     },
+     {
+      "id": "ALPINE-CVE-2021-3450",
+      "modified": "2026-12-03T23:32:36.835179Z"
+     },
+     {
+      "id": "ALPINE-CVE-2021-3711",
+      "modified": "2026-12-03T23:32:37.265386Z"
+     },
+     {
+      "id": "ALPINE-CVE-2021-3712",
+      "modified": "2026-12-03T23:32:37.290888Z"
+     },
+     {
+      "id": "ALPINE-CVE-2022-0778",
+      "modified": "2026-12-03T23:32:59.669046Z"
+     },
+     {
+      "id": "ALPINE-CVE-2022-2097",
+      "modified": "2026-12-03T23:32:59.944468Z"
+     },
+     {
+      "id": "ALPINE-CVE-2022-4304",
+      "modified": "2026-12-03T23:33:02.257883Z"
+     },
+     {
+      "id": "ALPINE-CVE-2022-4450",
+      "modified": "2026-12-03T23:33:02.328725Z"
+     },
+     {
+      "id": "ALPINE-CVE-2023-0215",
+      "modified": "2026-12-03T23:30:18.625247Z"
+     },
+     {
+      "id": "ALPINE-CVE-2023-0286",
+      "modified": "2026-12-03T23:31:06.081817Z"
+     },
+     {
+      "id": "ALPINE-CVE-2023-0464",
+      "modified": "2026-12-03T23:32:45.662706Z"
+     },
+     {
+      "id": "ALPINE-CVE-2023-0465",
+      "modified": "2026-12-03T23:32:45.674197Z"
+     }
+    ]
+   },
+   {},
+   {
+    "vulns": [
+     {
+      "id": "ALPINE-CVE-2018-25032",
+      "modified": "2026-12-03T23:32:25.523777Z"
+     },
+     {
+      "id": "ALPINE-CVE-2022-37434",
+      "modified": "2026-12-03T23:32:44.945486Z"
+     }
+    ]
+   }
+  ]
+ },
+ "request": "POST https://api.osv.dev/v1/querybatch {\"queries\": [{\"package\": {\"ecosystem\": \"Alpine:v3.14\", \"name\": \"alpine-baselayout\"}}, {\"package\": {\"ecosystem\": \"Alpine:v3.14\", \"name\": \"alpine-keys\"}}, {\"package\": {\"ecosystem\": \"Alpine:v3.14\", \"name\": \"apk-tools\"}}, {\"package\": {\"ecosystem\": \"Alpine:v3.14\", \"name\": \"busybox\"}}, {\"package\": {\"ecosystem\": \"Alpine:v3.14\", \"name\": \"ca-certificates\"}}, {\"package\": {\"ecosystem\": \"Alpine:v3.14\", \"name\": \"libc-dev\"}}, {\"package\": {\"ecosystem\": \"Alpine:v3.14\", \"name\": \"libretls\"}}, {\"package\": {\"ecosystem\": \"Alpine:v3.14\", \"name\": \"musl\"}}, {\"package\": {\"ecosystem\": \"Alpine:v3.14\", \"name\": \"openssl\"}}, {\"package\": {\"ecosystem\": \"Alpine:v3.14\", \"name\": \"pax-utils\"}}, {\"package\": {\"ecosystem\": \"Alpine:v3.14\", \"name\": \"zlib\"}}]}"
+}

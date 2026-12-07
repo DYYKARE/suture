@@ -1,0 +1,13 @@
+{
+ "body": {
+  "info": {
+   "requires_dist": [
+    "markupsafe>=2.1.1",
+    "watchdog>=2.3; extra == \"watchdog\""
+   ],
+   "version": "3.1.9"
+  },
+  "releases": {}
+ },
+ "request": "GET https://pypi.org/pypi/werkzeug/3.1.9/json"
+}

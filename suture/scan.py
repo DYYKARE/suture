@@ -1,0 +1,107 @@
+"""scan + prioritize: inventory, OSV matching, intel, reachability, scoring."""
+from __future__ import annotations
+
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from . import dockerimg, intel, osv, reach, registry, sbom
+from .net import Fetcher, OfflineMiss
+from .prioritize import Finding, reach_dict, score_finding
+
+
+@dataclass
+class ScanResult:
+    root: str
+    config: dict
+    components: list[sbom.Component]
+    findings: list[Finding]
+    advisories: dict            # (ecosystem, name) -> [OSV records], used by the planner
+    notes: list[str] = field(default_factory=list)
+    images: dict = field(default_factory=dict)
+    seconds: float = 0.0
+
+
+def run_scan(root: Path, cfg: dict, fetcher: Fetcher, osv_db: str | None = None,
+             use_syft: bool | None = None, scan_images: bool | None = None) -> ScanResult:
+    t0 = time.perf_counter()
+    root = Path(root)
+    notes: list[str] = []
+    comps = sbom.inventory(root, use_syft=use_syft)
+
+    # base images -> OS packages
+    images = {}
+    if scan_images if scan_images is not None else cfg["policy"].get("scan_images", True):
+        for base in [c for c in comps if c.kind == "base-image"]:
+            ref = dockerimg.image_ref(base)
+            try:
+                if not fetcher.offline and not dockerimg.docker_available():
+                    raise RuntimeError("docker is not reachable")
+                extra, inv = dockerimg.os_components(fetcher, base)
+                images[ref] = {k: v for k, v in inv.items() if k != "packages"} | {"package_count": len(extra)}
+                comps += extra
+            except (OfflineMiss, RuntimeError, OSError) as e:
+                notes.append(f"OS packages of {ref} not inventoried: {e}")
+
+    source = osv.OSVSource(fetcher, osv_db)
+    pairs = sorted({(c.ecosystem, c.name) for c in comps if c.version and c.ecosystem != "docker"})
+    try:
+        advisories = source.advisories(pairs)
+    except OfflineMiss as e:
+        notes.append(f"OSV data missing in offline mode: {e}")
+        advisories = {}
+    for c in comps:
+        if c.ecosystem != "docker" and not c.version:
+            notes.append(f"{c.name} in {c.source} is not pinned ({c.spec or 'no version'}); cannot match it to advisories")
+
+    # reachability inputs
+    idx = reach.scan_imports(root)
+    py_parents, py_complete = registry.pypi_parent_graph(fetcher, comps) if any(
+        c.ecosystem == "PyPI" for c in comps) else ({}, True)
+    has_lock = any(c.ecosystem == "npm" and c.source.endswith("package-lock.json") for c in comps)
+    npm_parents = registry.npm_parent_graph(comps)
+    if not py_complete:
+        notes.append("Python dependency graph incomplete (PyPI metadata unavailable); reachability falls back to 'unknown'")
+
+    kev_db = None
+    raw: list[tuple[sbom.Component, list[dict]]] = []
+    for c in comps:
+        recs = advisories.get((c.ecosystem, c.name), [])
+        for group in osv.match(c, recs):
+            ids = sorted({r["id"] for r in group} | {a for r in group for a in r.get("aliases", [])})
+            if any(i in cfg.get("ignore", []) for i in ids):
+                continue
+            raw.append((c, group))
+    ti = intel.Intel(fetcher)
+    all_cves = sorted({cve for _, g in raw for r in g for cve in osv.cve_ids(r)})
+    epss = ti.epss(all_cves) if all_cves else {}
+    kev_db = ti.kev() if all_cves else {}
+    notes += ti.notes
+
+    findings: list[Finding] = []
+    for c, group in raw:
+        cves = sorted({cve for r in group for cve in osv.cve_ids(r)})
+        ids = sorted({r["id"] for r in group} | {a for r in group for a in r.get("aliases", [])})
+        primary = cves[0] if cves else sorted(r["id"] for r in group)[0]
+        symbols = sorted({s for r in group for s in osv.affected_functions(r, c.ecosystem, c.name)})
+        if c.ecosystem == "PyPI":
+            r = reach.assess(c, idx, py_parents, symbols, graph_known=py_complete)
+        else:
+            r = reach.assess(c, idx, npm_parents, symbols, graph_known=has_lock)
+        kev = next((kev_db[x] for x in cves if x in kev_db), None)
+        ep = max((epss[x] for x in cves if x in epss), key=lambda e: e["epss"], default=None)
+        fixed = sorted({v for rec in group for v in osv.fixed_versions(rec, c.ecosystem, c.name)})
+        summary = next((rec.get("summary") for rec in group if rec.get("summary")), "") or \
+            (group[0].get("details", "")[:140])
+        f = Finding(
+            id=primary, ids=ids, cves=cves, summary=summary.strip(), ecosystem=c.ecosystem, package=c.name,
+            version=c.version or "", source=c.source, purl=c.purl, direct=c.direct, kind=c.kind,
+            severity=intel.severity_of(group), kev=kev and {k: kev.get(k) for k in ("dateAdded", "knownRansomwareCampaignUse", "vulnerabilityName")},
+            epss=ep, reach=reach_dict(r), internet_facing=bool(cfg.get("internet_facing")),
+            fixed_in=fixed, image=c.image,
+        )
+        findings.append(score_finding(f))
+    findings.sort(key=lambda f: (-f.score, f.package, f.id))
+    return ScanResult(root=str(root), config=cfg, components=comps, findings=findings,
+                      advisories={f"{k[0]}|{k[1]}": v for k, v in advisories.items()}, notes=notes,
+                      images=images, seconds=round(time.perf_counter() - t0, 2))

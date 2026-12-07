@@ -1,0 +1,435 @@
+{
+ "body": {
+  "affected": [
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2022-2097.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.13",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.1.1"
+       },
+       {
+        "fixed": "1.1.1q-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2022-2097.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.14",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.1.1"
+       },
+       {
+        "fixed": "1.1.1q-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2022-2097.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.15",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.1.1"
+       },
+       {
+        "fixed": "1.1.1q-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2022-2097.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.16",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.1.1"
+       },
+       {
+        "fixed": "1.1.1q-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2022-2097.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.17",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "3.0.0"
+       },
+       {
+        "fixed": "3.0.5-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2022-2097.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "3.0.0"
+       },
+       {
+        "fixed": "3.0.5-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2022-2097.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.19",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "3.0.0"
+       },
+       {
+        "fixed": "3.0.5-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2022-2097.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.20",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "3.0.0"
+       },
+       {
+        "fixed": "3.0.5-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2022-2097.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.21",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "3.0.0"
+       },
+       {
+        "fixed": "3.0.5-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2022-2097.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.22",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "3.0.0"
+       },
+       {
+        "fixed": "3.0.5-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2022-2097.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.23",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "3.0.0"
+       },
+       {
+        "fixed": "3.0.5-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2022-2097.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.24",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "3.0.0"
+       },
+       {
+        "fixed": "3.0.5-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2022-2097.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.25",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "3.0.0"
+       },
+       {
+        "fixed": "3.0.5-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2022-2097.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.17",
+     "name": "openssl1.1-compat",
+     "purl": "pkg:apk/alpine/openssl1.1-compat?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.1.1q-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2022-2097.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl1.1-compat",
+     "purl": "pkg:apk/alpine/openssl1.1-compat?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.1.1q-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2022-2097.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.15",
+     "name": "openssl3",
+     "purl": "pkg:apk/alpine/openssl3?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "3.0.5-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   },
+   {
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/alpine/ALPINE-CVE-2022-2097.json"
+    },
+    "ecosystem_specific": {},
+    "package": {
+     "ecosystem": "Alpine:v3.16",
+     "name": "openssl3",
+     "purl": "pkg:apk/alpine/openssl3?arch=source"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "3.0.5-r0"
+       }
+      ],
+      "type": "ECOSYSTEM"
+     }
+    ]
+   }
+  ],
+  "details": "AES OCB mode for 32-bit x86 platforms using the AES-NI assembly optimised implementation will not encrypt the entirety of the data under some circumstances. This could reveal sixteen bytes of data that was preexisting in the memory that wasn't written. In the special case of \"in place\" encryption, sixteen bytes of the plaintext would be revealed. Since OpenSSL does not support OCB based cipher suites for TLS and DTLS, they are both unaffected. Fixed in OpenSSL 3.0.5 (Affected 3.0.0-3.0.4). Fixed in OpenSSL 1.1.1q (Affected 1.1.1-1.1.1p).",
+  "id": "ALPINE-CVE-2022-2097",
+  "modified": "2026-12-03T23:32:59.944468478Z",
+  "published": "2022-07-05T11:15:08.340Z",
+  "references": [
+   {
+    "type": "ADVISORY",
+    "url": "https://security.alpinelinux.org/vuln/CVE-2022-2097"
+   }
+  ],
+  "schema_version": "1.9.2",
+  "severity": [
+   {
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+    "type": "CVSS_V3"
+   }
+  ],
+  "upstream": [
+   "CVE-2022-2097"
+  ]
+ },
+ "request": "GET https://api.osv.dev/v1/vulns/ALPINE-CVE-2022-2097"
+}

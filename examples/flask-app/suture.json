@@ -1,0 +1,5 @@
+{
+  "name": "flask-demo",
+  "internet_facing": true,
+  "behaviour_command": ["{python}", "behaviour.py"]
+}

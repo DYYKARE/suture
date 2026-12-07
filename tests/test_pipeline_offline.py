@@ -1,0 +1,150 @@
+"""End to end on the demo targets, offline, from recorded OSV/EPSS/KEV/registry data."""
+import contextlib
+import io
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from suture import config, plan, report, vex
+from suture.cli import main
+from suture.net import Fetcher
+from suture.scan import run_scan
+
+ROOT = Path(__file__).resolve().parents[1]
+EX = ROOT / "examples"
+FIX = ROOT / "tests" / "fixtures" / "cache"
+
+
+def scan(name):
+    root = EX / name
+    f = Fetcher(FIX, offline=True)
+    return run_scan(root, config.load(root), f, use_syft=False), f
+
+
+class FlaskDemo(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.res, cls.f = scan("flask-app")
+        cls.plan = plan.build_plan(cls.res, cls.f)
+
+    def test_inventory_and_findings(self):
+        self.assertEqual(len(self.res.components), 5)
+        ids = {(f.package, f.id) for f in self.res.findings}
+        self.assertIn(("flask", "CVE-2023-30861"), ids)
+        self.assertIn(("werkzeug", "CVE-2024-34069"), ids)
+        self.assertIn(("jinja2", "CVE-2024-56201"), ids)
+        self.assertIn(("requests", "CVE-2023-32681"), ids)
+        self.assertFalse(any("not inventoried" in n or "missing" in n for n in self.res.notes), self.res.notes)
+
+    def test_reachability(self):
+        status = {f.package: f.reach["status"] for f in self.res.findings}
+        self.assertEqual(status["flask"], "imported")
+        self.assertEqual(status["requests"], "imported")
+        self.assertEqual(status["werkzeug"], "indirect")   # through flask's requires_dist
+        self.assertEqual(status["pyjwt"], "not-imported")
+
+    def test_scores_are_sorted_and_explained(self):
+        scores = [f.score for f in self.res.findings]
+        self.assertEqual(scores, sorted(scores, reverse=True))
+        for f in self.res.findings:
+            self.assertTrue(f.explanation[-1].startswith(f"Total {f.score}/100"))
+
+    def test_plan_prefers_small_bumps_and_couples_majors(self):
+        g1 = self.plan.groups[0]
+        self.assertEqual(g1.risk, "low")
+        targets = {c.package: c.target for c in g1.changes}
+        self.assertEqual(targets["jinja2"], "3.1.6")
+        self.assertTrue(all(c.bump in ("patch", "minor") for c in g1.changes))
+        g2 = self.plan.groups[1]
+        self.assertEqual(g2.risk, "risky")
+        self.assertEqual({c.package for c in g2.changes}, {"flask", "werkzeug"})
+        self.assertIn("requires werkzeug", g2.title)
+        fb = {c.package: c.target for c in g2.fallback.changes}
+        self.assertEqual(fb, {"flask": "2.2.5", "werkzeug": "2.3.8"})
+        self.assertIn("-flask==2.2.2", g2.diff)
+        self.assertIn("+flask==3.1.3", g2.diff)
+
+    def test_unreachable_major_is_deferred(self):
+        d = [x for x in self.plan.deferred if x["package"] == "pyjwt"]
+        self.assertEqual(len(d), 1)
+        self.assertIn("deferred by policy", d[0]["reason"])
+
+    def test_vex(self):
+        doc = vex.build("flask-demo", self.res.findings)
+        self.assertEqual(doc["@context"], "https://openvex.dev/ns/v0.2.0")
+        na = [s for s in doc["statements"] if s["status"] == "not_affected"]
+        self.assertTrue(na)
+        self.assertTrue(all(s["justification"] == "vulnerable_code_not_in_execute_path" for s in na))
+        self.assertTrue(all("pyjwt" in s["products"][0]["subcomponents"][0]["@id"] for s in na))
+        aff = [s for s in doc["statements"] if s["status"] == "affected"]
+        self.assertTrue(all("action_statement" in s for s in aff))
+
+    def test_plan_does_not_touch_files(self):
+        before = (EX / "flask-app" / "requirements.txt").read_text()
+        plan.build_plan(self.res, self.f)
+        self.assertEqual((EX / "flask-app" / "requirements.txt").read_text(), before)
+
+
+class ExpressDemo(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.res, cls.f = scan("express-app")
+        cls.plan = plan.build_plan(cls.res, cls.f)
+
+    def test_transitive_found_with_parents(self):
+        qs = [f for f in self.res.findings if f.package == "qs"]
+        self.assertTrue(qs)
+        self.assertEqual(qs[0].reach["status"], "indirect")
+        self.assertFalse(qs[0].direct)
+
+    def test_plan(self):
+        low = self.plan.groups[0]
+        self.assertEqual({c.package for c in low.changes}, {"express", "lodash"})
+        self.assertIn('"express": "4.20.0"', low.diff)
+        risky = [g for g in self.plan.groups if g.risk == "risky"]
+        self.assertEqual(risky[0].changes[0].package, "jsonwebtoken")
+        self.assertEqual(risky[0].changes[0].target, "9.0.0")
+        self.assertTrue(any(d["package"] == "qs" and "transitive" in d["reason"] for d in self.plan.deferred))
+
+    def test_override_pass_on_residual(self):
+        g = plan.build_override_group(self.res, self.f, "G9")
+        self.assertIsNotNone(g)
+        pkgs = {c.package: c for c in g.changes}
+        self.assertIn("qs", pkgs)
+        self.assertEqual(pkgs["qs"].mode, "override")
+        rendered = plan.render(EX / "express-app", g.changes)
+        self.assertIn("overrides", json.loads(rendered["package.json"]))
+
+
+class DockerDemo(unittest.TestCase):
+    def test_base_image(self):
+        res, f = scan("docker-base")
+        self.assertEqual(res.images["alpine:3.14.0"]["ecosystem"], "Alpine:v3.14")
+        self.assertTrue(any(x.package == "busybox" for x in res.findings))
+        p = plan.build_plan(res, f)
+        self.assertEqual(p.groups[0].kind, "base-image")
+        self.assertEqual(p.groups[0].changes[0].target, "3.14.10")
+        self.assertIn("+FROM alpine:3.14.10", p.groups[0].diff)
+        self.assertTrue(any("end of life" in n for n in p.notes))
+        self.assertTrue(any("release line" in d["reason"] for d in p.deferred))
+
+
+class Cli(unittest.TestCase):
+    def test_scan_report_and_fail_on(self):
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()),                 contextlib.redirect_stderr(io.StringIO()):
+            args = ["--offline", "--cache", str(FIX), "--no-syft"]
+            out = Path(tmp) / "f.json"
+            self.assertEqual(main(["scan", str(EX / "flask-app"), *args, "--json", str(out)]), 0)
+            self.assertEqual(json.loads(out.read_text())["summary"]["components"], 5)
+            self.assertEqual(main(["scan", str(EX / "flask-app"), *args, "--fail-on", "P2"]), 1)
+            self.assertEqual(main(["report", str(EX / "express-app"), *args, "--out-dir", tmp]), 0)
+            for name in ("report.md", "evidence.json", "vex.openvex.json", "sbom.cdx.json"):
+                self.assertTrue((Path(tmp) / name).exists(), name)
+            md = (Path(tmp) / "report.md").read_text(encoding="utf-8")
+            self.assertIn(report.NO_EXPLOIT, md)
+            self.assertIn("Planned changes (not applied)", md)
+
+
+if __name__ == "__main__":
+    unittest.main()
