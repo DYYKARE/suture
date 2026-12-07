@@ -1,0 +1,53 @@
+# Contributing
+
+Thanks for looking. SUTURE is a small, stdlib-only Python project and I want
+to keep it that way: no runtime dependencies, every network call through
+`suture/net.py`, and every decision explained in the output.
+
+## Set up
+
+```bash
+git clone https://github.com/Saivignesh-1177/suture && cd suture
+python -m venv .venv && . .venv/bin/activate   # Windows: .venv\Scripts\activate
+python -m unittest -v                          # 56 tests, no network
+```
+
+Python 3.10 or newer. Nothing to install for the tests. `apply` on the demo
+targets also needs pip, npm and (for `examples/docker-base`) Docker.
+
+## Tests and fixtures
+
+- Tests never touch the network. They replay recorded OSV, EPSS, KEV, PyPI,
+  npm and Docker Hub responses from `tests/fixtures/cache`.
+- If your change makes a new request (a new endpoint, a different query
+  shape), refresh the fixtures with `python scripts/record_fixtures.py` and
+  commit the new cache files in the same pull request. Say in the PR that you
+  re-recorded, because advisory data changes over time and some expected
+  counts in the tests may move.
+- New parsers, comparators or planner rules need a test with a real-world
+  input. Trim it, but keep it real.
+
+## Pull requests
+
+- One change per pull request, with a sentence on why.
+- Run `python -m unittest -v` and the offline demo plan before pushing:
+  `python -m suture plan examples/flask-app --offline --cache tests/fixtures/cache --no-syft`.
+- If output changes, update the README or docs that quote it.
+- Keep explanations honest. If a heuristic can be wrong (reachability is the
+  obvious one), the output has to say so.
+
+Good starting points are labelled
+[good first issue](https://github.com/Saivignesh-1177/suture/labels/good%20first%20issue).
+Questions and ideas go in
+[Discussions](https://github.com/Saivignesh-1177/suture/discussions).
+
+## Security issues
+
+Please do not open a public issue. Use private vulnerability reporting, as
+described in [SECURITY.md](SECURITY.md).
+
+## Code of Conduct
+
+This project follows the
+[Contributor Covenant, version 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/).
+See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).

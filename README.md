@@ -1,32 +1,49 @@
 # SUTURE
 
-Safe vulnerability remediation. SUTURE finds the vulnerable dependencies in a
-project, works out which ones matter, upgrades them with the smallest change
-that clears the advisories, runs the project's own checks, and rolls a change
-back on its own when it breaks something. Every decision ends up in a report
-you can paste into a pull request or hand to an auditor.
+SUTURE upgrades vulnerable dependencies with the smallest change that clears the advisories, runs your tests, and rolls the change back on its own when it breaks something.
+
+[![CI](https://github.com/Saivignesh-1177/suture/actions/workflows/ci.yml/badge.svg)](https://github.com/Saivignesh-1177/suture/actions/workflows/ci.yml)
+[![release](https://img.shields.io/github/v/release/Saivignesh-1177/suture)](https://github.com/Saivignesh-1177/suture/releases)
+[![license](https://img.shields.io/github/license/Saivignesh-1177/suture)](LICENSE)
+![python](https://img.shields.io/badge/python-3.10%2B-blue)
+
+<img src="docs/demo.svg" width="100%" alt="Terminal recording of a real run: suture scans examples/flask-app (33 findings), applies G1, rolls back the Flask 3 major upgrade when the tests fail with ImportError, keeps the same-major fallback G2b, and rescans.">
+
+The recording above is a real run on the bundled Flask demo. The full text is
+in [docs/demo.txt](docs/demo.txt) and the report it wrote, including the
+failing test output for the rolled-back group, is
+[docs/demo/flask-app/report.md](docs/demo/flask-app/report.md).
 
 > **Defensive only.** SUTURE contains no exploit code and never attempts
 > exploitation. "Reachable" in its output means a static import path exists.
 
-## Why I built it
+## Quickstart (no network, no install)
 
-Finding vulnerable dependencies is a solved problem. Dependabot, Renovate,
-osv-scanner, Trivy and Grype all do it well. The part that still eats my
-time is what comes after: is this upgrade safe, does anything import that
-package at all, which of forty alerts should I touch first, and what do I do
-when the fix breaks the build. The bots open a pull request and let CI fail
-it; `osv-scanner fix` rewrites the lockfile and its docs say plainly that
-running the tests is up to you. Nobody backs the change out and tries a
-smaller one.
+Stdlib only, Python 3.10+. These replay recorded OSV, EPSS, KEV and registry
+responses from `tests/fixtures/cache`, so they work offline from a fresh clone:
 
-So SUTURE closes that loop:
-
-```
-scan -> prioritize -> plan -> apply one group -> verify -> keep or roll back -> report
+```bash
+git clone https://github.com/Saivignesh-1177/suture && cd suture
+python -m suture scan examples/flask-app --offline --cache tests/fixtures/cache --no-syft --explain
+python -m suture plan examples/flask-app --offline --cache tests/fixtures/cache --no-syft
 ```
 
-The survey behind that claim, with sources, is in [docs/RESEARCH.md](docs/RESEARCH.md).
+The first prints 33 findings with a sentence per score component, the second
+the grouped upgrade plan as unified diffs. Neither changes anything.
+
+The full loop, which installs packages with pip into a throwaway worktree and
+runs the demo's tests (needs network for pip, 2 to 3 minutes on my laptop):
+
+```bash
+python -m suture apply examples/flask-app --offline --cache tests/fixtures/cache --no-syft --out-dir out
+```
+
+On your own project, online:
+
+```bash
+python -m suture scan path/to/project --explain       # findings with the reasoning
+python -m suture apply path/to/project --out-dir out  # worktree, verify, roll back, report
+```
 
 ## What it does (phase 1)
 
@@ -41,7 +58,9 @@ The survey behind that claim, with sources, is in [docs/RESEARCH.md](docs/RESEAR
 
 Stdlib only. Python 3.10+. No API keys.
 
-## Demo results
+## Results
+
+### Demo targets, full online runs
 
 I ran `python -m suture apply examples/<name> --out-dir docs/demo/<name>` on
 the three demo targets on 2026-12-07, online with an empty SUTURE cache, on a
@@ -91,7 +110,97 @@ not the whole truth: Alpine 3.14 has been end of life since 2023-05-01
 (endoflife.date), the advisory feed stops tracking a branch at EOL, and the
 real fix is moving release line, which SUTURE deferred to a human.
 
-## Quick start
+### Rerun for this README (2026-12-07, same laptop, offline advisory data from `tests/fixtures/cache`)
+
+| command | result | time |
+|---|---|---|
+| `python -m unittest` | `Ran 56 tests` ... `OK` | 28.9 s |
+| `python -m suture scan examples/flask-app --offline --cache tests/fixtures/cache --no-syft` | `5 components, 33 findings` | 1.3 s |
+| `python -m suture plan examples/flask-app --offline ...` | G1 low (jinja2, requests), G2 risky coupled flask + werkzeug major with fallbacks, pyjwt deferred | under 2 s |
+| `python -m suture apply examples/flask-app --offline ... --out-dir out` | `found 33, groups kept 2, rolled back 1, fixed 13, remaining 20` | 160 s wall, of which apply 154.5 s |
+
+The apply rerun reproduced the table row above: same groups kept, same
+rollback, same 13 fixed and 20 still open. Almost all of the time is pip installing
+three package sets into the workspace virtualenv. The full
+console output is [docs/demo.txt](docs/demo.txt).
+
+## Why this exists
+
+Finding vulnerable dependencies is a solved problem: Dependabot, Renovate,
+osv-scanner, Trivy and Grype all do it well. What still eats my time is what
+comes after: is this upgrade safe, does anything import that package at all,
+which of forty alerts do I touch first, and what do I do when the fix breaks
+the build. The bots open a pull request and let CI fail it; `osv-scanner fix`
+rewrites the lockfile and its docs say plainly that running the tests is up
+to you. Nobody backs the change out and tries a smaller one.
+
+So SUTURE closes that loop:
+
+```
+scan -> prioritize -> plan -> apply one group -> verify -> keep or roll back -> report
+```
+
+The survey behind that claim, with sources, is in [docs/RESEARCH.md](docs/RESEARCH.md).
+
+## How it compares
+
+Each row is what that tool's own documentation says, as summarized with
+links in [docs/RESEARCH.md](docs/RESEARCH.md). These tools are good at what
+they do, and SUTURE uses OSV data and accepts `syft` output rather than
+replacing them.
+
+| | Dependabot security updates | Renovate | `osv-scanner fix` | Trivy / Grype | SUTURE |
+|---|---|---|---|---|---|
+| Category | hosted update bot | update bot (hosted or self-run) | guided remediation CLI | scanners | remediation CLI |
+| Finds vulnerable versions | yes (GitHub Advisory Database) | yes (GitHub alerts, or OSV with `osvVulnerabilityAlerts`) | yes (OSV) | yes | yes (OSV, online or offline zips) |
+| Changes your manifests | opens a PR to the minimum patched version | opens PRs, groups by rules | rewrites npm and Maven manifests and lockfiles | no | edits pins in a worktree; `--write` copies them back |
+| Runs your tests before keeping a change | CI runs after the PR exists | automerge only when CI passes | no, left to the user | no | yes, plus container smoke check and behaviour diff |
+| Backs out a failing upgrade and tries a smaller one | no, the red PR stays open | no, the PR stays open | no | no | yes, same-major fallback per risky group |
+| Uses reachability | no | no | call analysis for Go and Rust (scanner) | | import-level, Python and JavaScript |
+| Uses KEV / EPSS in the decision | no (alerts view can show EPSS) | | | | yes, in a 0 to 100 score with reasons |
+| VEX | | | | accept VEX input | writes OpenVEX |
+| Ecosystems it can fix | many | many | npm, Maven | (scan only) | PyPI requirements, npm, Docker base image tags |
+
+Blank cells mean I did not find it in their documentation, not that it is
+absent.
+
+## When not to use it
+
+- You want pull requests opened for you on a schedule. That is what
+  Dependabot and Renovate are for; SUTURE writes a branch and a
+  `report.md` you can paste into a PR, but `apply --pr` is still on the
+  [roadmap](docs/ROADMAP.md).
+- Your stack is Maven, Gradle, Cargo or Go module bumps. SUTURE scans
+  `go.mod` but does not edit it, and the JVM and Rust ecosystems are not
+  covered yet.
+- You need symbol-level proof that vulnerable code is not called. SUTURE's
+  reachability is import-level. For Go, `govulncheck` answers at the symbol
+  level.
+- You are pointing it at code you would not run. `apply` runs the project's
+  installer and tests (see [SECURITY.md](SECURITY.md)). `scan`, `plan` and
+  `report` do not execute project code.
+- The vulnerable packages are ones your Dockerfile installs on top of the
+  base image. Only the base image inventory is covered today.
+
+## Architecture
+
+```mermaid
+%%{init: {'theme':'neutral'}}%%
+flowchart LR
+    A[manifests<br/>+ Dockerfile] --> B[scan<br/>SBOM, OSV, KEV, EPSS,<br/>import reachability]
+    B --> C[plan<br/>smallest clean version,<br/>groups + fallbacks]
+    C --> D[apply one group<br/>in a git worktree]
+    D --> E{verify<br/>install, tests,<br/>smoke, behaviour}
+    E -- pass --> F[commit, next group]
+    E -- fail --> G[roll back,<br/>try fallback]
+    G --> D
+    F --> H[rescan + report<br/>report.md, evidence.json,<br/>OpenVEX, CycloneDX]
+```
+
+Module by module, with trust boundaries: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+A guided code tour: [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md).
+
+## Usage
 
 ```bash
 python -m suture scan examples/flask-app --explain           # findings with the reasoning
@@ -113,7 +222,7 @@ Useful flags: `--fail-on P1` (exit 1 for CI gates), `--no-git` (copy mode),
 `--keep` (keep the workspace), `--no-docker`, `--no-images`, `--no-syft`,
 `--json`, `--sbom`.
 
-### suture.json
+### Configuration: suture.json
 
 ```json
 {
@@ -164,6 +273,15 @@ CI runs them on Python 3.10 and 3.12 with actions pinned by SHA.
 
 More in [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md) and what comes next in
 [docs/ROADMAP.md](docs/ROADMAP.md).
+
+## Contributing
+
+Bug reports, parsers for new ecosystems and better reachability are all
+welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md); issues labelled
+[good first issue](https://github.com/Saivignesh-1177/suture/labels/good%20first%20issue)
+are scoped to an afternoon. Questions go in
+[Discussions](https://github.com/Saivignesh-1177/suture/discussions), and
+security reports go through [SECURITY.md](SECURITY.md).
 
 ## License
 

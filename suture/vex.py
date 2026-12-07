@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+
+from . import __version__
 import time
 import uuid
 
@@ -69,7 +71,7 @@ def build(project: str, findings: list, apply_result=None, residual=None) -> dic
         "role": "Document Creator",
         "timestamp": stamp,
         "version": 1,
-        "tooling": "suture 0.1.0",
+        "tooling": f"suture {__version__}",
         "statements": statements,
     }
 

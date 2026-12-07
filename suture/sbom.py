@@ -16,6 +16,8 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from urllib.parse import quote
 
+from . import __version__
+
 SKIP_DIRS = {".git", "node_modules", ".venv", "venv", ".suture-venv", "__pycache__", ".tox", ".suture-cache", "dist", "build"}
 
 
@@ -324,7 +326,7 @@ def to_cyclonedx(components: list[Component], project: str) -> dict:
         "bomFormat": "CycloneDX",
         "specVersion": "1.5",
         "version": 1,
-        "metadata": {"tools": {"components": [{"type": "application", "name": "suture", "version": "0.1.0"}]},
+        "metadata": {"tools": {"components": [{"type": "application", "name": "suture", "version": __version__}]},
                      "component": {"type": "application", "name": project}},
         "components": [
             {"type": "container" if c.kind == "base-image" else "library",
