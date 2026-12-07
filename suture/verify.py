@@ -19,6 +19,17 @@ from pathlib import Path
 from .dockerimg import docker_available
 
 TAIL = 1500
+_HOME = str(Path.home())
+
+
+def scrub(text: str, workspace: Path | None = None) -> str:
+    """Keep local paths (user name, temp dirs) out of evidence that may be shared."""
+    if workspace is not None:
+        for form in {str(workspace), str(workspace).replace("\\", "/")}:
+            text = text.replace(form, "<workspace>")
+    for form in {_HOME, _HOME.replace("\\", "/")}:
+        text = text.replace(form, "~")
+    return text
 
 
 @dataclass
@@ -53,7 +64,7 @@ def _run(name: str, argv: list[str], cwd: Path, timeout: int = 900, env: dict | 
     try:
         r = subprocess.run(argv, cwd=cwd, capture_output=True, text=True, timeout=timeout, encoding="utf-8",
                            errors="replace", env=env)
-        out = (r.stdout + r.stderr)
+        out = scrub(r.stdout + r.stderr, cwd)
         return StepResult(name, r.returncode == 0, round(time.perf_counter() - t0, 2),
                           f"exit {r.returncode}: {' '.join([Path(argv[0]).stem] + argv[1:6])}", out[-TAIL:])
     except (OSError, subprocess.TimeoutExpired) as e:
@@ -127,7 +138,7 @@ class Verifier:
         except (OSError, subprocess.TimeoutExpired) as e:
             return StepResult("behaviour", False, round(time.perf_counter() - t0, 2), str(e)), None
         step = StepResult("behaviour", p.returncode == 0, round(time.perf_counter() - t0, 2),
-                          f"exit {p.returncode}", (p.stdout + p.stderr)[-TAIL:])
+                          f"exit {p.returncode}", scrub(p.stdout + p.stderr, self.project)[-TAIL:])
         return step, (p.stdout if step.ok else None)
 
     def smoke(self) -> StepResult | None:
