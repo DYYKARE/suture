@@ -251,6 +251,10 @@ def build_plan(scan: ScanResult, fetcher: Fetcher) -> Plan:
             continue  # handled through base images below
         if kind == "base-image":
             continue
+        if Path(source).name == "pyproject.toml":
+            plan.deferred.append({"package": name, "version": ver, "findings": ids, "source": source,
+                                  "reason": "pyproject.toml editing is not supported yet"})
+            continue
         if not c.direct:
             parents = ", ".join(c.parents[:3]) or "unknown parent"
             plan.deferred.append({"package": name, "version": ver, "findings": ids, "source": source,
