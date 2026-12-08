@@ -2,6 +2,7 @@
 import contextlib
 import io
 import json
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -115,6 +116,26 @@ class ExpressDemo(unittest.TestCase):
         self.assertEqual(pkgs["qs"].mode, "override")
         rendered = plan.render(EX / "express-app", g.changes)
         self.assertIn("overrides", json.loads(rendered["package.json"]))
+
+
+class PyprojectDemo(unittest.TestCase):
+    def test_pinned_pyproject_entries_are_deferred_not_edited(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "app"
+            shutil.copytree(EX / "flask-app", root)
+            (root / "requirements.txt").unlink()
+            (root / "pyproject.toml").write_text(
+                '[project]\nname = "app"\nversion = "0.1.0"\ndependencies = [\n'
+                '    "flask==2.2.2",\n    "werkzeug==2.2.2",\n    "jinja2==3.1.2",\n'
+                '    "requests==2.25.1",\n    "pyjwt==1.7.1",\n]\n', encoding="utf-8")
+            f = Fetcher(FIX, offline=True)
+            res = run_scan(root, config.load(root), f, use_syft=False)
+            self.assertTrue(any(x.package == "flask" and x.source == "pyproject.toml" for x in res.findings))
+            p = plan.build_plan(res, f)
+            self.assertEqual([c for g in p.groups for c in g.changes], [])
+            flask = [d for d in p.deferred if d["package"] == "flask"]
+            self.assertEqual(flask[0]["source"], "pyproject.toml")
+            self.assertEqual(flask[0]["reason"], "pyproject.toml editing is not supported yet")
 
 
 class DockerDemo(unittest.TestCase):

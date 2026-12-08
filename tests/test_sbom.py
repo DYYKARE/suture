@@ -67,6 +67,44 @@ class Parsers(unittest.TestCase):
         self.assertEqual(comps["flask"].source, "svc/uv.lock")
         self.assertEqual(comps["lib"].version, "0.2.0")
 
+    PYPROJECT = (
+        '[build-system]\nrequires = ["setuptools>=61"]\n\n'
+        '[project]\nname = "demo"\nversion = "0.1.0"\ndependencies = [\n'
+        '    "flask==2.2.2",  # pinned\n'
+        '    "urllib3>=1.26,<2",\n'
+        '    "requests[socks]==2.31.0",\n'
+        "    'pywin32==306; sys_platform == \"win32\"',\n"
+        '    "mylib @ https://example.com/mylib.whl",\n'
+        ']\nclassifiers = ["Programming Language :: Python"]\n\n'
+        '[project.optional-dependencies]\ntest = ["pytest==7.4.0", "coverage"]\n\n'
+        '[tool.ruff]\nselect = ["E"]\n')
+
+    def test_pyproject(self):
+        p = self.write("pyproject.toml", self.PYPROJECT)
+        comps = sbom.parse_pyproject(p, self.root)
+        self.assertEqual([(c.name, c.version, c.spec, c.line, c.dev) for c in comps], [
+            ("flask", "2.2.2", "==2.2.2", 8, False),
+            ("urllib3", None, ">=1.26,<2", 9, False),
+            ("requests", "2.31.0", "==2.31.0", 10, False),
+            ("pywin32", "306", "==306", 11, False),
+            ("pytest", "7.4.0", "==7.4.0", 17, True),
+            ("coverage", None, "", 17, True),
+        ])
+        self.assertTrue(all(c.direct and c.source == "pyproject.toml" for c in comps))
+        self.assertEqual(comps[2].purl, "pkg:pypi/requests@2.31.0")
+
+    def test_pyproject_single_line_and_lockfiles_win(self):
+        self.write("a/pyproject.toml", '[project]\nname = "a"\ndependencies = ["jinja2==3.1.2"]\n')
+        self.write("b/pyproject.toml", '[project]\nname = "b"\ndependencies = ["django>=3"]\n')
+        self.write("b/poetry.lock", '[[package]]\nname = "django"\nversion = "3.2.0"\ncategory = "main"\n')
+        self.write("c/pyproject.toml", '[project]\nname = "c"\ndependencies = ["flask>=2"]\n')
+        self.write("c/uv.lock", 'version = 1\n\n[[package]]\nname = "c"\nversion = "0.1.0"\nsource = { virtual = "." }\n\n'
+                                '[[package]]\nname = "flask"\nversion = "2.2.2"\nsource = { registry = "https://pypi.org/simple" }\n')
+        comps = sbom.inventory(self.root, use_syft=False)
+        self.assertEqual(sorted((c.name, c.version, c.source) for c in comps),
+                         [("django", "3.2.0", "b/poetry.lock"), ("flask", "2.2.2", "c/uv.lock"),
+                          ("jinja2", "3.1.2", "a/pyproject.toml")])
+
     def test_package_lock_v3_from_demo(self):
         comps = sbom.parse_package_lock(EXAMPLES / "express-app" / "package-lock.json", EXAMPLES / "express-app")
         by = {c.name: c for c in comps}

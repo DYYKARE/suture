@@ -1,6 +1,7 @@
 """Inventory: turn a project directory into a list of components.
 
-Built-in parsers cover requirements*.txt, poetry.lock, uv.lock, package-lock.json
+Built-in parsers cover requirements*.txt, poetry.lock, uv.lock, pyproject.toml
+([project] dependencies, when there is no poetry.lock or uv.lock), package-lock.json
 (v1, v2, v3), package.json (when there is no lockfile), go.mod and
 Dockerfile FROM lines. If `syft` is on PATH its CycloneDX output is merged
 in, but the built-in parsers stay the source of truth for *where* a version
@@ -98,6 +99,80 @@ def parse_requirements(path: Path, root: Path, seen: set | None = None) -> list[
         pin = re.fullmatch(r"===?\s*([^\s,*]+)", spec)
         out.append(Component(name=name, version=pin.group(1) if pin else None, ecosystem="PyPI",
                              source=rel, spec=spec, line=i))
+    return out
+
+
+def _toml_line(raw: str) -> tuple[str, list[str], bool]:
+    """Split one TOML line into its text outside strings, its string values, and whether a ']' closes an array."""
+    bare, strings, closed, i = [], [], False, 0
+    while i < len(raw):
+        ch = raw[i]
+        if ch in "\"'":
+            j, buf = i + 1, []
+            while j < len(raw) and raw[j] != ch:
+                if ch == '"' and raw[j] == "\\" and j + 1 < len(raw):
+                    j += 1
+                buf.append(raw[j])
+                j += 1
+            strings.append("".join(buf))
+            bare.append('""')
+            i = j + 1
+            continue
+        if ch == "#":
+            break
+        if ch == "]":
+            closed = True
+        bare.append(ch)
+        i += 1
+    return "".join(bare), strings, closed
+
+
+def _pep508(entry: str, rel: str, line: int, dev: bool) -> Component | None:
+    if "://" in entry or re.search(r"\s@\s", entry):
+        return None  # direct URL references have no registry version to compare
+    m = _REQ.match(entry)
+    if not m:
+        return None
+    spec = m.group(3).strip()
+    pin = re.fullmatch(r"===?\s*([^\s,*]+)", spec)
+    return Component(name=m.group(1), version=pin.group(1) if pin else None, ecosystem="PyPI",
+                     source=rel, spec=spec, line=line, dev=dev)
+
+
+def parse_pyproject(path: Path, root: Path) -> list[Component]:
+    """Read PEP 621 [project] dependencies and [project.optional-dependencies] with a line parser.
+
+    No tomllib, so Python 3.10 works. Optional dependency groups are reported with dev=True.
+    Each entry keeps the line its string starts on, so a planner can find it later.
+    """
+    rel = path.relative_to(root).as_posix()
+    out: list[Component] = []
+    table, in_array, dev = "", False, False
+    for i, raw in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+        if not in_array:
+            bare, _, _ = _toml_line(raw)
+            st = bare.strip()
+            if st.startswith("["):
+                table = st.strip("[] ")
+                continue
+            m = re.match(r'^\s*("?)([A-Za-z0-9_.-]+)\1\s*=\s*\[', bare)
+            if not m:
+                continue
+            if table == "project" and m.group(2) == "dependencies":
+                dev = False
+            elif table == "project.optional-dependencies":
+                dev = True
+            else:
+                continue
+            in_array = True
+            raw = raw[raw.index("[", raw.index("=")) + 1:]
+        _, strings, closed = _toml_line(raw)
+        for entry in strings:
+            c = _pep508(entry, rel, i, dev)
+            if c:
+                out.append(c)
+        if closed:
+            in_array = False
     return out
 
 
@@ -283,7 +358,7 @@ def discover(root: Path) -> list[Path]:
             continue
         n = p.name
         if (n.startswith("requirements") and n.endswith(".txt")) or n in (
-                "poetry.lock", "uv.lock", "package-lock.json", "package.json", "go.mod") \
+                "poetry.lock", "uv.lock", "pyproject.toml", "package-lock.json", "package.json", "go.mod") \
                 or n == "Dockerfile" or n.endswith(".Dockerfile"):
             found.append(p)
     return found
@@ -294,6 +369,7 @@ def inventory(root: Path, use_syft: bool | None = None) -> list[Component]:
     comps: list[Component] = []
     files = discover(root)
     locks = {p.parent for p in files if p.name == "package-lock.json"}
+    py_locks = {p.parent for p in files if p.name in ("poetry.lock", "uv.lock")}
     for p in files:
         n = p.name
         if n.startswith("requirements") and n.endswith(".txt"):
@@ -302,6 +378,9 @@ def inventory(root: Path, use_syft: bool | None = None) -> list[Component]:
             comps += parse_poetry_lock(p, root)
         elif n == "uv.lock":
             comps += parse_uv_lock(p, root)
+        elif n == "pyproject.toml":
+            if p.parent not in py_locks:  # a lockfile pins exact versions, so it wins
+                comps += parse_pyproject(p, root)
         elif n == "package-lock.json":
             comps += parse_package_lock(p, root)
         elif n == "package.json" and p.parent not in locks:
