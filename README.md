@@ -1,11 +1,10 @@
-# SUTURE
+<p align="center">
+  <img src="docs/header.png" width="100%" alt="suture: Upgrades vulnerable dependencies with the smallest safe change and rolls back when tests fail. 60 / 82 findings fixed, 3 demo apps; 1 / 7 groups rolled back; 0 exploit code">
+</p>
 
-SUTURE upgrades vulnerable dependencies with the smallest change that clears the advisories, runs your tests, and rolls the change back on its own when it breaks something.
+**Upgrades vulnerable dependencies with the smallest change that clears the advisories, runs your tests, and rolls the change back on its own when it breaks something.** Across three demo apps it fixed 60 of 82 findings and rolled back 1 of 7 upgrade groups when the tests failed.
 
-[![CI](https://github.com/Saivignesh-1177/suture/actions/workflows/ci.yml/badge.svg)](https://github.com/Saivignesh-1177/suture/actions/workflows/ci.yml)
-[![release](https://img.shields.io/github/v/release/Saivignesh-1177/suture)](https://github.com/Saivignesh-1177/suture/releases)
-[![license](https://img.shields.io/github/license/Saivignesh-1177/suture)](LICENSE)
-![python](https://img.shields.io/badge/python-3.10%2B-blue)
+[![CI](https://github.com/Saivignesh-1177/suture/actions/workflows/ci.yml/badge.svg)](https://github.com/Saivignesh-1177/suture/actions/workflows/ci.yml) [![release](https://img.shields.io/github/v/release/Saivignesh-1177/suture)](https://github.com/Saivignesh-1177/suture/releases) [![license](https://img.shields.io/github/license/Saivignesh-1177/suture)](LICENSE)
 
 <img src="docs/demo.svg" width="100%" alt="Terminal recording of a real run: suture scans examples/flask-app (33 findings), applies G1, rolls back the Flask 3 major upgrade when the tests fail with ImportError, keeps the same-major fallback G2b, and rescans.">
 
