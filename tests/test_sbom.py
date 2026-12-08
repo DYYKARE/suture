@@ -42,6 +42,31 @@ class Parsers(unittest.TestCase):
         comps = sbom.parse_poetry_lock(p, self.root)
         self.assertEqual([(c.name, c.version, c.dev) for c in comps], [("Django", "3.2.0", False), ("pytest", "7.0.0", True)])
 
+    def test_uv_lock(self):
+        # trimmed from astral-sh/uv-docker-example's uv.lock; the project's own entry is editable "."
+        fixture = Path(__file__).resolve().parent / "fixtures" / "uv"
+        comps = sbom.parse_uv_lock(fixture / "uv.lock", fixture)
+        self.assertEqual([(c.name, c.version, c.line) for c in comps],
+                         [("anyio", "4.14.2", 5), ("idna", "3.20", 18), ("ruff", "0.13.3", 27)])
+        self.assertTrue(all(c.source == "uv.lock" and not c.direct and c.ecosystem == "PyPI" for c in comps))
+        self.assertEqual(comps[0].spec, "==4.14.2")
+        self.assertEqual(comps[0].purl, "pkg:pypi/anyio@4.14.2")
+
+    def test_uv_lock_skips_virtual_root_and_reads_inventory(self):
+        self.write("svc/uv.lock", 'version = 1\nrequires-python = ">=3.12"\n\n[[package]]\nname = "app"\n'
+                                  'version = "0.1.0"\nsource = { virtual = "." }\ndependencies = [\n'
+                                  '    { name = "flask" },\n]\n\n[package.metadata]\n'
+                                  'requires-dist = [{ name = "flask", specifier = ">=2" }]\n\n[[package]]\n'
+                                  'name = "flask"\nversion = "2.2.2"\nsource = { registry = "https://pypi.org/simple" }\n'
+                                  'dependencies = [\n    { name = "jinja2" },\n]\n\n[[package]]\nname = "lib"\n'
+                                  'version = "0.2.0"\nsource = { editable = "packages/lib" }\n')
+        comps = {c.name: c for c in sbom.inventory(self.root, use_syft=False)}
+        self.assertNotIn("app", comps)
+        self.assertEqual(comps["flask"].version, "2.2.2")
+        self.assertEqual(comps["flask"].line, 15)
+        self.assertEqual(comps["flask"].source, "svc/uv.lock")
+        self.assertEqual(comps["lib"].version, "0.2.0")
+
     def test_package_lock_v3_from_demo(self):
         comps = sbom.parse_package_lock(EXAMPLES / "express-app" / "package-lock.json", EXAMPLES / "express-app")
         by = {c.name: c for c in comps}

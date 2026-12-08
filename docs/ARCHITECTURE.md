@@ -10,7 +10,7 @@ possible. For a file-by-file reading order and a worked flask-app run, see
 %%{init: {'theme':'neutral'}}%%
 flowchart LR
     subgraph inputs[Project]
-        M[requirements*.txt<br/>poetry.lock<br/>package-lock.json / package.json<br/>go.mod<br/>Dockerfile FROM]
+        M[requirements*.txt<br/>poetry.lock<br/>uv.lock<br/>package-lock.json / package.json<br/>go.mod<br/>Dockerfile FROM]
         C[suture.json]
     end
     subgraph scan[scan.py]
