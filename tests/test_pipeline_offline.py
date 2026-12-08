@@ -2,6 +2,7 @@
 import contextlib
 import io
 import json
+import re
 import shutil
 import tempfile
 import unittest
@@ -119,23 +120,58 @@ class ExpressDemo(unittest.TestCase):
 
 
 class PyprojectDemo(unittest.TestCase):
-    def test_pinned_pyproject_entries_are_deferred_not_edited(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp) / "app"
-            shutil.copytree(EX / "flask-app", root)
+    """flask-app with its pins moved from requirements.txt into pyproject.toml."""
+
+    PYPROJECT = ('[project]\nname = "app"\nversion = "0.1.0"\ndependencies = [\n'
+                 '    "flask==2.2.2",  # web\n    "werkzeug==2.2.2",\n    "jinja2==3.1.2",\n'
+                 '    "requests[socks]==2.25.1",\n    \'pyjwt==1.7.1; python_version >= "3.8"\',\n'
+                 '    "click>=8",\n]\n')
+
+    def project(self, tmp, keep_requirements=False):
+        root = Path(tmp) / "app"
+        shutil.copytree(EX / "flask-app", root)
+        if not keep_requirements:
             (root / "requirements.txt").unlink()
-            (root / "pyproject.toml").write_text(
-                '[project]\nname = "app"\nversion = "0.1.0"\ndependencies = [\n'
-                '    "flask==2.2.2",\n    "werkzeug==2.2.2",\n    "jinja2==3.1.2",\n'
-                '    "requests==2.25.1",\n    "pyjwt==1.7.1",\n]\n', encoding="utf-8")
-            f = Fetcher(FIX, offline=True)
-            res = run_scan(root, config.load(root), f, use_syft=False)
-            self.assertTrue(any(x.package == "flask" and x.source == "pyproject.toml" for x in res.findings))
-            p = plan.build_plan(res, f)
-            self.assertEqual([c for g in p.groups for c in g.changes], [])
-            flask = [d for d in p.deferred if d["package"] == "flask"]
-            self.assertEqual(flask[0]["source"], "pyproject.toml")
-            self.assertEqual(flask[0]["reason"], "pyproject.toml editing is not supported yet")
+        (root / "pyproject.toml").write_text(self.PYPROJECT, encoding="utf-8")
+        f = Fetcher(FIX, offline=True)
+        res = run_scan(root, config.load(root), f, use_syft=False)
+        return res, plan.build_plan(res, f)
+
+    def test_pinned_entries_are_planned_like_requirements(self):
+        req = plan.build_plan(*scan("flask-app"))
+        with tempfile.TemporaryDirectory() as tmp:
+            res, p = self.project(tmp)
+        targets = lambda pl: [[(c.package, c.current, c.target) for c in g.changes] for g in pl.groups]
+        self.assertEqual(targets(p), targets(req))
+        self.assertTrue(all(c.source == "pyproject.toml" for g in p.groups for c in g.changes))
+        # only the version characters change
+        for g in p.groups + [g.fallback for g in p.groups if g.fallback]:
+            minus = [l[1:] for l in g.diff.splitlines() if l.startswith("-") and not l.startswith("---")]
+            plus = [l[1:] for l in g.diff.splitlines() if l.startswith("+") and not l.startswith("+++")]
+            self.assertEqual(len(minus), len(plus))
+            ver = re.compile(r"==[0-9][0-9.]*")
+            self.assertEqual([ver.sub("==V", l) for l in minus], [ver.sub("==V", l) for l in plus])
+        self.assertIn('+    "requests[socks]==2.33.0",', p.groups[0].diff)
+
+    def test_ranged_entry_is_not_planned(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            res, p = self.project(tmp)
+        self.assertIn("click in pyproject.toml is not pinned (>=8); cannot match it to advisories", res.notes)
+        self.assertNotIn("click", [c.package for g in p.groups for c in g.changes])
+
+    def test_same_pin_in_requirements_and_pyproject_is_one_finding(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            res, p = self.project(tmp, keep_requirements=True)
+            flask = [c for c in res.components if c.name.lower() == "flask"]
+            self.assertEqual([(c.source, c.also_declared) for c in flask],
+                             [("requirements.txt", [{"source": "pyproject.toml", "line": 5}])])
+            fs = [f for f in res.findings if f.package.lower() == "flask"]
+            self.assertTrue(fs)
+            self.assertTrue(all(f.source == "requirements.txt" and f.also_declared == ["pyproject.toml:5"] for f in fs))
+            self.assertIn("Also pinned at this version in pyproject.toml:5; a fix edits every site.", fs[0].explanation)
+            g2 = next(g for g in p.groups if any(c.package == "flask" for c in g.changes))
+            self.assertIn("+flask==3.1.3", g2.diff)
+            self.assertIn('+    "flask==3.1.3",  # web', g2.diff)
 
 
 class DockerDemo(unittest.TestCase):

@@ -16,6 +16,7 @@ import uuid
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
+from . import sbom
 from .dockerimg import docker_available
 
 TAIL = 1500
@@ -75,7 +76,8 @@ class Verifier:
     def __init__(self, project: Path, cfg: dict, use_docker: bool | None = None):
         self.project = Path(project)
         self.cfg = cfg
-        self.kind = "python" if any(self.project.glob("requirements*.txt")) else \
+        self.kind = "python" if any(self.project.glob("requirements*.txt")) or \
+            (self.project / "pyproject.toml").exists() else \
             "node" if (self.project / "package.json").exists() else "other"
         self.venv = self.project / ".suture-venv"
         smoke = cfg["smoke"]
@@ -104,9 +106,16 @@ class Verifier:
                 r = _run("venv", [sys.executable, "-m", "venv", str(self.venv)], self.project, 300)
                 if not r.ok:
                     return r
-            req = sorted(self.project.glob("requirements*.txt"))[0].name
-            return _run("install", [self.python, "-m", "pip", "install", "-q", "--disable-pip-version-check",
-                                    "--no-input", "-r", req], self.project, 900)
+            pip = [self.python, "-m", "pip", "install", "-q", "--disable-pip-version-check", "--no-input"]
+            reqs = sorted(self.project.glob("requirements*.txt"))
+            if reqs:
+                return _run("install", pip + ["-r", reqs[0].name], self.project, 900)
+            # pyproject.toml only: install the declared dependencies (optional groups too, since tests
+            # often need them) without building the project itself
+            deps = [entry for _, entry, _ in sbom.pyproject_entries(self.project / "pyproject.toml")]
+            if not deps:
+                return None
+            return _run("install", pip + deps, self.project, 900)
         if self.kind == "node":
             return _run("install", [self.npm, "install", "--no-audit", "--no-fund", "--loglevel=error"],
                         self.project, 900)

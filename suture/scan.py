@@ -99,8 +99,12 @@ def run_scan(root: Path, cfg: dict, fetcher: Fetcher, osv_db: str | None = None,
             severity=intel.severity_of(group), kev=kev and {k: kev.get(k) for k in ("dateAdded", "knownRansomwareCampaignUse", "vulnerabilityName")},
             epss=ep, reach=reach_dict(r), internet_facing=bool(cfg.get("internet_facing")),
             fixed_in=fixed, image=c.image,
+            also_declared=[f"{d['source']}:{d['line']}" for d in c.also_declared],
         )
-        findings.append(score_finding(f))
+        f = score_finding(f)
+        if f.also_declared:
+            f.explanation.append(f"Also pinned at this version in {', '.join(f.also_declared)}; a fix edits every site.")
+        findings.append(f)
     findings.sort(key=lambda f: (-f.score, f.package, f.id))
     return ScanResult(root=str(root), config=cfg, components=comps, findings=findings,
                       advisories={f"{k[0]}|{k[1]}": v for k, v in advisories.items()}, notes=notes,

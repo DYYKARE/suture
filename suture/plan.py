@@ -47,6 +47,7 @@ class Change:
     reason: str
     spec: str = ""
     mode: str = "pin"              # pin: edit the declared version; override: npm "overrides" entry
+    also: list[dict] = field(default_factory=list)   # other {"source", "line"} pinning the same version
 
 
 @dataclass
@@ -129,6 +130,34 @@ def edit_requirement(text: str, line: int, pkg: str, old: str, new: str) -> str:
     return "".join(lines)
 
 
+
+_QUOTED = re.compile(r"""(["'])(.*?)\1""")
+
+
+def edit_pyproject(text: str, line: int, pkg: str, old: str, new: str) -> str:
+    """Change the exact pin of `pkg` from `old` to `new` in a pyproject.toml dependency string.
+
+    Only the version characters change: quotes, extras, markers, trailing commas and comments stay.
+    The entry is matched on the package name too, because one line can hold several strings.
+    """
+    lines = text.splitlines(keepends=True)
+    i = line - 1
+    want = normalize_pypi(pkg)
+    done = False
+
+    def sub(m: re.Match) -> str:
+        nonlocal done
+        q, body = m.group(1), m.group(2)
+        name = re.match(r"\s*([A-Za-z0-9][A-Za-z0-9._-]*)", body)
+        if done or not name or normalize_pypi(name.group(1)) != want:
+            return m.group(0)
+        body, n = re.subn(rf"(===?\s*){re.escape(old)}(?=[\s;,]|$)", rf"\g<1>{new}", body, count=1)
+        done = n == 1
+        return f"{q}{body}{q}"
+
+    lines[i] = _QUOTED.sub(sub, lines[i])
+    return "".join(lines)
+
 def edit_package_json(text: str, pkg: str, spec: str, new: str) -> str:
     m = re.match(r"^\s*([\^~]|>=)?\s*v?(\d+\.\d+\.\d+\S*)\s*$", spec)
     op = (m.group(1) or "") if m else "^"
@@ -169,7 +198,10 @@ def render(root: Path, changes: list[Change]) -> dict[str, str]:
             pj = (Path(ch.source).parent / "package.json").as_posix()
             files[pj] = edit_package_json(text(pj), ch.package, ch.spec or ch.current, ch.target)
         else:
-            files[ch.source] = edit_requirement(text(ch.source), ch.line, ch.package, ch.current, ch.target)
+            for site in [{"source": ch.source, "line": ch.line}] + ch.also:
+                rel = site["source"]
+                edit = edit_pyproject if Path(rel).name == "pyproject.toml" else edit_requirement
+                files[rel] = edit(text(rel), site["line"], ch.package, ch.current, ch.target)
     return files
 
 
@@ -251,9 +283,9 @@ def build_plan(scan: ScanResult, fetcher: Fetcher) -> Plan:
             continue  # handled through base images below
         if kind == "base-image":
             continue
-        if Path(source).name == "pyproject.toml":
+        if Path(source).name == "pyproject.toml" and not re.fullmatch(rf"===?\s*{re.escape(ver)}", c.spec.strip()):
             plan.deferred.append({"package": name, "version": ver, "findings": ids, "source": source,
-                                  "reason": "pyproject.toml editing is not supported yet"})
+                                  "reason": "only exact == pins in pyproject.toml are edited"})
             continue
         if not c.direct:
             parents = ", ".join(c.parents[:3]) or "unknown parent"
@@ -282,7 +314,8 @@ def build_plan(scan: ScanResult, fetcher: Fetcher) -> Plan:
             left = _affecting(recs, eco, name, target)
             return Change(ecosystem=eco, package=name, source=source, line=c.line, current=ver, target=target,
                           bump=versions.bump_kind(eco, ver, target),
-                          clears=sorted(set(pick["before"]) - set(left)), remaining=left, reason=why, spec=c.spec)
+                          clears=sorted(set(pick["before"]) - set(left)), remaining=left, reason=why, spec=c.spec,
+                          also=list(c.also_declared))
 
         if pick["full"]:
             ch = mk(pick["full"], "lowest version clean of every known advisory for this package")

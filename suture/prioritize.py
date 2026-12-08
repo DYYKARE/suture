@@ -47,6 +47,7 @@ class Finding:
     explanation: list[str] = field(default_factory=list)
     fixed_in: list[str] = field(default_factory=list)
     image: str = ""
+    also_declared: list[str] = field(default_factory=list)   # other files pinning the same version
 
     def to_dict(self) -> dict:
         return asdict(self)

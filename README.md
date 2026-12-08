@@ -158,7 +158,7 @@ replacing them.
 | Uses reachability | no | no | call analysis for Go and Rust (scanner) | | import-level, Python and JavaScript |
 | Uses KEV / EPSS in the decision | no (alerts view can show EPSS) | | | | yes, in a 0 to 100 score with reasons |
 | VEX | | | | accept VEX input | writes OpenVEX |
-| Ecosystems it can fix | many | many | npm, Maven | (scan only) | PyPI requirements, npm, Docker base image tags |
+| Ecosystems it can fix | many | many | npm, Maven | (scan only) | PyPI requirements and `pyproject.toml` pins, npm, Docker base image tags |
 
 Blank cells mean I did not find it in their documentation, not that it is
 absent.
@@ -264,8 +264,13 @@ CI runs them on Python 3.10 and 3.12 with actions pinned by SHA.
 - CVSS 4.0 vectors are recognized but not scored; the advisory's severity
   label is used and the explanation says so.
 - Python transitive dependencies come from PyPI metadata, not a lockfile,
-  unless you use `poetry.lock` or `uv.lock`. Python edits only rewrite `requirements*.txt` pins;
-  vulnerable `pyproject.toml` pins are reported and deferred, not edited.
+  unless you use `poetry.lock` or `uv.lock`. Python edits rewrite exact `==` pins in
+  `requirements*.txt` and in `pyproject.toml` dependency arrays; ranges are reported as not pinned.
+  When a `requirements*.txt` and the `pyproject.toml` next to it pin the same package at the same
+  version, that is one component and one finding (the finding's `also_declared` names the
+  `pyproject.toml` line), and a plan edits both files together. Different versions stay separate.
+  A `pyproject.toml`-only project is verified by installing its declared dependencies, optional
+  groups included, without building the project.
 - The image inventory covers the base image, not packages your Dockerfile
   installs on top.
 - `apply` runs the project's installer and tests. Point it only at code you
