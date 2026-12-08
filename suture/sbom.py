@@ -1,6 +1,6 @@
 """Inventory: turn a project directory into a list of components.
 
-Built-in parsers cover requirements*.txt, poetry.lock, package-lock.json
+Built-in parsers cover requirements*.txt, poetry.lock, uv.lock, package-lock.json
 (v1, v2, v3), package.json (when there is no lockfile), go.mod and
 Dockerfile FROM lines. If `syft` is on PATH its CycloneDX output is merged
 in, but the built-in parsers stay the source of truth for *where* a version
@@ -118,6 +118,35 @@ def parse_poetry_lock(path: Path, root: Path) -> list[Component]:
     return [Component(name=p["name"], version=p.get("version"), ecosystem="PyPI", source=rel, line=p["line"],
                       spec=f"=={p.get('version')}", direct=False, dev=p.get("category") == "dev")
             for p in out if "name" in p]
+
+
+_UV_ROOT_SOURCE = re.compile(r'^source\s*=\s*\{\s*(editable|virtual)\s*=\s*"\."\s*\}')
+
+
+def parse_uv_lock(path: Path, root: Path) -> list[Component]:
+    """Read the [[package]] tables of a uv.lock with a line parser (no tomllib, so 3.10 works).
+
+    The project's own entry (source = { editable = "." } or { virtual = "." }) is skipped.
+    """
+    out, cur = [], None
+    rel = path.relative_to(root).as_posix()
+    for i, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        s = raw.strip()
+        if s == "[[package]]":
+            cur = {"line": i}
+            out.append(cur)
+        elif raw.startswith("[") and cur is not None:
+            cur = None  # [package.dependencies], [package.metadata], ... end the name/version part
+        elif cur is not None:
+            if _UV_ROOT_SOURCE.match(s):
+                cur["root"] = True
+                continue
+            m = re.match(r'^(name|version)\s*=\s*"([^"]*)"', raw)
+            if m and m.group(1) not in cur:
+                cur[m.group(1)] = m.group(2)
+    return [Component(name=p["name"], version=p.get("version"), ecosystem="PyPI", source=rel, line=p["line"],
+                      spec=f"=={p['version']}" if p.get("version") else "", direct=False)
+            for p in out if "name" in p and not p.get("root")]
 
 
 # ------------------------------------------------------------------ npm
@@ -254,7 +283,7 @@ def discover(root: Path) -> list[Path]:
             continue
         n = p.name
         if (n.startswith("requirements") and n.endswith(".txt")) or n in (
-                "poetry.lock", "package-lock.json", "package.json", "go.mod") \
+                "poetry.lock", "uv.lock", "package-lock.json", "package.json", "go.mod") \
                 or n == "Dockerfile" or n.endswith(".Dockerfile"):
             found.append(p)
     return found
@@ -271,6 +300,8 @@ def inventory(root: Path, use_syft: bool | None = None) -> list[Component]:
             comps += parse_requirements(p, root)
         elif n == "poetry.lock":
             comps += parse_poetry_lock(p, root)
+        elif n == "uv.lock":
+            comps += parse_uv_lock(p, root)
         elif n == "package-lock.json":
             comps += parse_package_lock(p, root)
         elif n == "package.json" and p.parent not in locks:

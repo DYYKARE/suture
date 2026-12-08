@@ -48,7 +48,7 @@ python -m suture apply path/to/project --out-dir out  # worktree, verify, roll b
 
 | step | how |
 |---|---|
-| **scan** | SBOM from `requirements*.txt`, `poetry.lock`, `package-lock.json` (v1 to v3), `package.json`, `go.mod`, Dockerfile `FROM` lines; `syft` output merged in when installed. Base images are run once with `docker run --network none` to read the apk or dpkg database. Matched against OSV, online (`api.osv.dev`, cached) or fully offline from OSV's `<ECOSYSTEM>/all.zip` exports. Exports a CycloneDX 1.5 SBOM. |
+| **scan** | SBOM from `requirements*.txt`, `poetry.lock`, `uv.lock`, `package-lock.json` (v1 to v3), `package.json`, `go.mod`, Dockerfile `FROM` lines; `syft` output merged in when installed. Base images are run once with `docker run --network none` to read the apk or dpkg database. Matched against OSV, online (`api.osv.dev`, cached) or fully offline from OSV's `<ECOSYSTEM>/all.zip` exports. Exports a CycloneDX 1.5 SBOM. |
 | **prioritize** | 0 to 100 score: CVSS 3.x base score computed from the vector (up to 40), CISA KEV membership or FIRST EPSS probability (up to 35), import-level reachability for Python and JavaScript (up to 15), internet exposure from `suture.json` (10). No import path halves the total. Every score comes with a sentence per component. |
 | **VEX** | OpenVEX v0.2.0: `not_affected` with `vulnerable_code_not_in_execute_path` when nothing imports the package, `fixed` when a rescan confirms the fix, `affected` with an action statement otherwise. |
 | **plan** | For each package, the lowest version that no OSV record marks as affected, filtered by declared constraints and by the `requires_dist` of the other pinned packages. Patch and minor bumps in one manifest form one low-risk group. Each major upgrade is its own risky group with a same-major fallback. Majors that only work together (Flask 3.1 needs Werkzeug 3.1) are coupled into one group. Base images move to the newest tag in the same version line and variant. Everything is shown as a unified diff first. |
@@ -264,7 +264,7 @@ CI runs them on Python 3.10 and 3.12 with actions pinned by SHA.
 - CVSS 4.0 vectors are recognized but not scored; the advisory's severity
   label is used and the explanation says so.
 - Python transitive dependencies come from PyPI metadata, not a lockfile,
-  unless you use `poetry.lock`. Python edits only rewrite `requirements*.txt` pins.
+  unless you use `poetry.lock` or `uv.lock`. Python edits only rewrite `requirements*.txt` pins.
 - The image inventory covers the base image, not packages your Dockerfile
   installs on top.
 - `apply` runs the project's installer and tests. Point it only at code you
