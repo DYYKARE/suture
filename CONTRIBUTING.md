@@ -9,7 +9,7 @@ to keep it that way: no runtime dependencies, every network call through
 ```bash
 git clone https://github.com/Saivignesh-1177/suture && cd suture
 python -m venv .venv && . .venv/bin/activate   # Windows: .venv\Scripts\activate
-python -m unittest -v                          # 56 tests, no network
+python -m unittest -v                          # 100 tests, no network
 ```
 
 Python 3.10 or newer. Nothing to install for the tests. `apply` on the demo
@@ -40,6 +40,27 @@ Good starting points are labelled
 [good first issue](https://github.com/Saivignesh-1177/suture/labels/good%20first%20issue).
 Questions and ideas go in
 [Discussions](https://github.com/Saivignesh-1177/suture/discussions).
+
+## How reports are handled
+
+There are four issue forms: bug report, "it broke my project", feature
+request and "I tried it". What happens to each:
+
+- Every issue gets a first reply within a week, even if the reply is only
+  "reproduced" or "need more detail".
+- "It broke my project" comes first. A kept group that breaks something means
+  verification missed it, so the fix is a test or a planner rule that would
+  have caught it, plus a line in the README limits if it cannot be caught.
+- Bug reports are reproduced on a trimmed manifest before any fix, and the
+  trimmed manifest becomes a test.
+- Feature requests are weighed against the stdlib-only rule and the roadmap.
+  A no comes with the reason.
+- "I tried it" reports are thanked, and anything missing they name is
+  either filed as its own issue or answered in the thread.
+
+Each decision is logged in [docs/FEEDBACK_LOG.md](docs/FEEDBACK_LOG.md): the
+date, the issue, the kind of project, what was asked and what was decided.
+Names are not logged unless the reporter asks to be credited.
 
 ## Security issues
 
