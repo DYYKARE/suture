@@ -12,7 +12,7 @@ from pathlib import Path
 
 from suture import config, verify
 from suture.apply import run_apply
-from suture.plan import Change, Group, Plan, edit_pyproject, render, unified_diff
+from suture.plan import Change, EditMiss, Group, Plan, edit_miss, edit_pyproject, render, unified_diff
 
 CHECK = """import sys
 text = open('requirements.txt').read()
@@ -123,9 +123,6 @@ class Rendering(unittest.TestCase):
             self.assertIn('"express": "^4.20.0"', render(root, [ch])["package.json"])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 PYPROJECT = (
     '[project]\n'                                                  # 1
@@ -163,8 +160,24 @@ class PyprojectEditing(unittest.TestCase):
         self.assertEqual(self.edit(10, "pytest", "7.4.0", "7.4.4"),
                          'test = ["pytest==7.4.4", "coverage==7.4.0"]')
 
-    def test_ranged_entry_is_left_alone(self):
-        self.assertEqual(edit_pyproject(PYPROJECT, 7, "click", "8", "9"), PYPROJECT)
+    def test_an_edit_that_changes_nothing_raises(self):
+        with self.assertRaises(EditMiss):
+            edit_pyproject(PYPROJECT, 7, "click", "8", "9")            # a range, not a pin
+        with self.assertRaises(EditMiss):
+            edit_pyproject(PYPROJECT, 4, "flask", "2.0.0", "2.3.2")    # wrong version on that line
+        with self.assertRaises(EditMiss):
+            edit_pyproject(PYPROJECT, 40, "flask", "2.2.2", "2.3.2")   # line out of range
+
+    def test_edit_miss_names_the_site_that_would_not_change(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "pyproject.toml").write_text(PYPROJECT)
+            ok = change("flask", "2.2.2", "2.3.2", 4)
+            ok.source = "pyproject.toml"
+            self.assertEqual(edit_miss(root, ok), "")
+            bad = change("flask", "2.2.2", "2.3.2", 5)
+            bad.source = "pyproject.toml"
+            self.assertEqual(edit_miss(root, bad), "flask==2.2.2 not found on line 5")
 
     def test_render_edits_every_declaration_site(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -179,6 +192,48 @@ class PyprojectEditing(unittest.TestCase):
 
 
 class PyprojectInstall(unittest.TestCase):
+    def kind(self, files):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name, text in files.items():
+                (root / name).write_text(text)
+            return verify.Verifier(root, config.load(root), use_docker=False).kind
+
+    def test_project_kind(self):
+        tool_only = '[tool.ruff]\nline-length = 100\n'
+        self.assertEqual(self.kind({"pyproject.toml": PYPROJECT}), "python")
+        self.assertEqual(self.kind({"pyproject.toml": tool_only}), "other")
+        self.assertEqual(self.kind({"pyproject.toml": tool_only, "package.json": "{}"}), "node")
+        self.assertEqual(self.kind({"pyproject.toml": PYPROJECT, "package.json": "{}"}), "node")
+        self.assertEqual(self.kind({"requirements.txt": "flask==2.2.2\n", "package.json": "{}"}), "python")
+
+    def install_argv(self, files):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name, text in files.items():
+                (root / name).write_text(text)
+            cfg = config.load(root)
+            v = verify.Verifier(root, cfg, use_docker=False)
+            calls = []
+            orig = verify._run
+            verify._run = lambda name, argv, cwd, timeout=900, env=None: calls.append((name, argv)) or \
+                verify.StepResult(name, True, 0.0, "ok")
+            try:
+                v.install()
+            finally:
+                verify._run = orig
+            self.assertEqual([c[0] for c in calls], ["venv", "install"])
+            return calls[1][1][calls[1][1].index("--no-input") + 1:]
+
+    def test_requirements_and_pyproject_are_installed_together(self):
+        argv = self.install_argv({"requirements.txt": "gunicorn==21.2.0\n", "pyproject.toml": PYPROJECT})
+        self.assertEqual(argv[:2], ["-r", "requirements.txt"])
+        self.assertIn("flask==2.2.2", argv)
+
+    def test_entries_starting_with_a_dash_are_not_passed_to_pip(self):
+        argv = self.install_argv({"pyproject.toml": '[project]\ndependencies = ["--index-url=https://x", "flask==2.2.2"]\n'})
+        self.assertEqual(argv, ["flask==2.2.2"])
+
     def test_installs_declared_dependencies_without_building_the_project(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -202,3 +257,6 @@ class PyprojectInstall(unittest.TestCase):
             self.assertEqual(argv[-6:], ["flask==2.2.2", "requests[socks]==2.31.0",
                                          'pywin32==306; sys_platform == "win32"', "click>=8",
                                          "pytest==7.4.0", "coverage==7.4.0"])
+
+if __name__ == "__main__":
+    unittest.main()

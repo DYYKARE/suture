@@ -174,6 +174,36 @@ class PyprojectDemo(unittest.TestCase):
             self.assertIn('+    "flask==3.1.3",  # web', g2.diff)
 
 
+    def test_same_pin_twice_in_one_pyproject_edits_both_lines(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "app"
+            shutil.copytree(EX / "flask-app", root)
+            (root / "requirements.txt").unlink()
+            (root / "pyproject.toml").write_text(
+                self.PYPROJECT + '[project.optional-dependencies]\nweb = ["flask==2.2.2"]\n', encoding="utf-8")
+            f = Fetcher(FIX, offline=True)
+            res = run_scan(root, config.load(root), f, use_syft=False)
+            flask = [c for c in res.components if c.name.lower() == "flask"]
+            self.assertEqual([(c.line, c.also_declared) for c in flask],
+                             [(5, [{"source": "pyproject.toml", "line": 13}])])
+            p = plan.build_plan(res, f)
+            g = next(g for g in p.groups if any(c.package == "flask" for c in g.changes))
+            self.assertIn('+    "flask==3.1.3",  # web', g.diff)
+            self.assertIn('+web = ["flask==3.1.3"]', g.diff)
+
+    def test_a_pin_that_cannot_be_edited_is_deferred(self):
+        orig = plan.edit_miss
+        plan.edit_miss = lambda root, ch: "flask==2.2.2 not found on line 5" if ch.package == "flask" else orig(root, ch)
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                res, p = self.project(tmp)
+        finally:
+            plan.edit_miss = orig
+        self.assertNotIn("flask", [c.package for g in p.groups for c in g.changes])
+        d = next(d for d in p.deferred if d["package"] == "flask")
+        self.assertEqual(d["reason"], "the pin could not be edited in place (flask==2.2.2 not found on line 5); not planned")
+
+
 class DockerDemo(unittest.TestCase):
     def test_base_image(self):
         res, f = scan("docker-base")

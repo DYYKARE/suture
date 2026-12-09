@@ -155,8 +155,28 @@ def edit_pyproject(text: str, line: int, pkg: str, old: str, new: str) -> str:
         done = n == 1
         return f"{q}{body}{q}"
 
-    lines[i] = _QUOTED.sub(sub, lines[i])
+    if 0 <= i < len(lines):
+        lines[i] = _QUOTED.sub(sub, lines[i])
+    if not done:
+        raise EditMiss(f"{pkg}=={old} not found on line {line}")
     return "".join(lines)
+
+
+class EditMiss(ValueError):
+    """An edit found nothing to change, so applying it would only pretend to fix something."""
+
+
+def edit_miss(root: Path, ch: Change) -> str:
+    """Why `ch` can't be rendered as a real edit, or "" when every declaration site changes."""
+    try:
+        new = render(root, [ch])
+    except EditMiss as e:
+        return str(e)
+    for site in [{"source": ch.source, "line": ch.line}] + ch.also:
+        p = root / site["source"]
+        if p.exists() and new.get(site["source"]) == p.read_text(encoding="utf-8"):
+            return f"{ch.package}=={ch.current} not changed in {site['source']}"
+    return ""
 
 def edit_package_json(text: str, pkg: str, spec: str, new: str) -> str:
     m = re.match(r"^\s*([\^~]|>=)?\s*v?(\d+\.\d+\.\d+\S*)\s*$", spec)
@@ -283,10 +303,6 @@ def build_plan(scan: ScanResult, fetcher: Fetcher) -> Plan:
             continue  # handled through base images below
         if kind == "base-image":
             continue
-        if Path(source).name == "pyproject.toml" and not re.fullmatch(rf"===?\s*{re.escape(ver)}", c.spec.strip()):
-            plan.deferred.append({"package": name, "version": ver, "findings": ids, "source": source,
-                                  "reason": "only exact == pins in pyproject.toml are edited"})
-            continue
         if not c.direct:
             parents = ", ".join(c.parents[:3]) or "unknown parent"
             plan.deferred.append({"package": name, "version": ver, "findings": ids, "source": source,
@@ -317,6 +333,11 @@ def build_plan(scan: ScanResult, fetcher: Fetcher) -> Plan:
                           clears=sorted(set(pick["before"]) - set(left)), remaining=left, reason=why, spec=c.spec,
                           also=list(c.also_declared))
 
+        miss = edit_miss(root, mk(pick["full"] or pick["fallback"], ""))
+        if miss:
+            plan.deferred.append({"package": name, "version": ver, "findings": ids, "source": source,
+                                  "reason": f"the pin could not be edited in place ({miss}); not planned"})
+            continue
         if pick["full"]:
             ch = mk(pick["full"], "lowest version clean of every known advisory for this package")
             if ch.bump == "major":

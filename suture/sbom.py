@@ -396,7 +396,10 @@ def inventory(root: Path, use_syft: bool | None = None) -> list[Component]:
     # de-duplicate (requirements.txt -r includes can repeat a line)
     uniq: dict[str, Component] = {}
     for c in comps:
-        uniq.setdefault(c.key, c)
+        first = uniq.setdefault(c.key, c)
+        if first is not c and Path(c.source).name == "pyproject.toml" and c.line != first.line:
+            # the same pin twice in one pyproject.toml: one component, both lines edited together
+            first.also_declared.append({"source": c.source, "line": c.line})
     return fold_pyproject_pins(list(uniq.values()))
 
 

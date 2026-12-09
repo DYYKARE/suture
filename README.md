@@ -269,8 +269,11 @@ CI runs them on Python 3.10 and 3.12 with actions pinned by SHA.
   When a `requirements*.txt` and the `pyproject.toml` next to it pin the same package at the same
   version, that is one component and one finding (the finding's `also_declared` names the
   `pyproject.toml` line), and a plan edits both files together. Different versions stay separate.
-  A `pyproject.toml`-only project is verified by installing its declared dependencies, optional
-  groups included, without building the project.
+  Verification installs `pyproject.toml`'s declared dependencies (optional groups included) along
+  with `requirements*.txt`, without building the project, so an edited pin is really tested. A
+  `pyproject.toml` with no `[project]` dependencies (tool config only) doesn't make a project
+  Python, and `package.json` keeps precedence over it. A pin that can't be edited in place is
+  deferred with the reason.
 - The image inventory covers the base image, not packages your Dockerfile
   installs on top.
 - `apply` runs the project's installer and tests. Point it only at code you
