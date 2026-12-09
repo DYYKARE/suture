@@ -137,6 +137,29 @@ class FlaskDemo(unittest.TestCase):
         self.assertEqual(v2["remediations"][0]["details"], "Upgrade qs.")
         self.assertEqual([p["name"] for p in doc["product_tree"]["full_product_names"]], ["qs 6.5.2", "flask 2.3.2"])
 
+    def test_csaf_vex_is_not_written_for_a_clean_project(self):
+        openvex = {"@id": "urn:uuid:00000000-0000-0000-0000-000000000002", "author": "a",
+                   "timestamp": "2026-12-09T00:00:00Z", "statements": []}
+        self.assertIsNone(vex.to_csaf(openvex, "clean"))
+
+    def test_csaf_vex_same_package_in_two_manifests_repeats_nothing_and_never_contradicts(self):
+        def st(status, **kw):
+            d = {"vulnerability": {"name": "CVE-2024-5555", "aliases": []}, "status": status, "timestamp": "t",
+                 "products": [{"@id": "pkg:generic/x", "subcomponents": [{"@id": "pkg:pypi/werkzeug@2.2.3"}]}]}
+            d.update(kw)
+            return d
+        na = dict(justification="vulnerable_code_not_in_execute_path", impact_statement="import scan")
+        base = {"@id": "urn:uuid:00000000-0000-0000-0000-000000000003", "author": "a",
+                "timestamp": "2026-12-09T00:00:00Z"}
+        v, = vex.to_csaf(dict(base, statements=[st("not_affected", **na), st("not_affected", **na)]), "x")[
+            "vulnerabilities"]
+        self.assertEqual((len(v["flags"]), len(v["threats"])), (1, 1))     # requirements.txt and uv.lock, one entry
+        v, = vex.to_csaf(dict(base, statements=[st("not_affected", **na), st("affected", action_statement="Up.")]),
+                         "x")["vulnerabilities"]
+        self.assertEqual(v["product_status"], {"known_affected": ["ROLLGUARD-0001"]})
+        self.assertNotIn("flags", v)
+        self.assertNotIn("threats", v)
+
     def test_plan_does_not_touch_files(self):
         before = (EX / "flask-app" / "requirements.txt").read_text()
         plan.build_plan(self.res, self.f)

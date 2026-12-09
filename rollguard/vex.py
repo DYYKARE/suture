@@ -115,12 +115,25 @@ def _purl_name(purl: str) -> str:
     return f"{path.split('/', 1)[-1]} {version}".strip()
 
 
-def to_csaf(openvex: dict, project: str) -> dict:
-    """The OpenVEX document from build() as a CSAF 2.0 VEX (csaf_vex) document.
+def _add_once(items: list, item: dict) -> None:
+    """CSAF arrays are uniqueItems: the same package in two manifests must not repeat an entry."""
+    if item not in items:
+        items.append(item)
+
+
+def to_csaf(openvex: dict, project: str) -> dict | None:
+    """The OpenVEX document from build() as a CSAF 2.0 VEX (csaf_vex) document, or None.
 
     Every statement keeps its product (the package purl) and its bucket, so the two files say the
     same thing. Statements about the same vulnerability are merged into one vulnerabilities entry.
+    None when there are no statements: the csaf_vex profile requires a product tree and at least
+    one vulnerability, so a clean project gets no CSAF file rather than an invalid one. When two
+    manifests disagree about one product (affected in one, not affected in another), the product is
+    stated as known_affected only: a VEX document must not contradict itself, and the cautious
+    statement wins.
     """
+    if not openvex["statements"]:
+        return None
     stamp = openvex["timestamp"]
     purls = sorted({s["products"][0]["subcomponents"][0]["@id"] for s in openvex["statements"]})
     pid = {purl: f"ROLLGUARD-{i:04d}" for i, purl in enumerate(purls, 1)}
@@ -138,18 +151,30 @@ def to_csaf(openvex: dict, project: str) -> dict:
         if product not in v["product_status"][bucket]:
             v["product_status"][bucket].append(product)
         if st["status"] == "not_affected":
-            v.setdefault("flags", []).append({"label": st["justification"], "product_ids": [product]})
-            v.setdefault("threats", []).append({"category": "impact", "details": st["impact_statement"],
-                                                "product_ids": [product]})
+            _add_once(v.setdefault("flags", []), {"label": st["justification"], "product_ids": [product]})
+            _add_once(v.setdefault("threats", []), {"category": "impact", "details": st["impact_statement"],
+                                                    "product_ids": [product]})
         elif st["status"] == "affected":
-            v.setdefault("remediations", []).append({"category": "vendor_fix", "details": st["action_statement"],
-                                                     "product_ids": [product]})
+            _add_once(v.setdefault("remediations", []), {"category": "vendor_fix", "details": st["action_statement"],
+                                                         "product_ids": [product]})
         if st.get("status_notes"):
-            v["notes"].append({"category": "other", "title": f"Status of {_purl_name(purl)}",
-                               "text": st["status_notes"]})
+            _add_once(v["notes"], {"category": "other", "title": f"Status of {_purl_name(purl)}",
+                                   "text": st["status_notes"]})
     vulnerabilities = []
     for name in sorted(vulns):
         v = vulns[name]
+        status = v["product_status"]
+        both = set(status.get("known_affected", [])) & set(status.get("known_not_affected", []))
+        if both:
+            status["known_not_affected"] = [p for p in status["known_not_affected"] if p not in both]
+            if not status["known_not_affected"]:
+                del status["known_not_affected"]
+            for key in ("flags", "threats"):
+                kept = [x for x in v.get(key, []) if not set(x["product_ids"]) & both]
+                if kept:
+                    v[key] = kept
+                else:
+                    v.pop(key, None)
         out: dict = {}
         if _CVE.match(name):
             out["cve"] = name

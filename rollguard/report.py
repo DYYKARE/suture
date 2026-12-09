@@ -187,7 +187,8 @@ def markdown(ev: dict) -> str:
           "smoke check where a Dockerfile exists, and a behaviour diff where configured. Failed groups were rolled "
           "back automatically. A group marked applied, unverified passed those steps without any of them "
           "exercising the changed file; it is not counted as kept. OpenVEX statements are in vex.openvex.json, "
-          "and the same statements as a CSAF 2.0 VEX document in vex.csaf.json.", ""]
+          "and the same statements as a CSAF 2.0 VEX document in vex.csaf.json (not written when there are no "
+          "findings, because a CSAF VEX document must state at least one vulnerability).", ""]
     return "\n".join(L)
 
 
@@ -199,8 +200,9 @@ def write_all(out_dir: Path, scan, the_plan=None, applied=None, residual=None, o
     (out_dir / "report.md").write_text(markdown(ev), encoding="utf-8")
     openvex = vex.build(scan.config["name"], scan.findings, applied, residual)
     (out_dir / "vex.openvex.json").write_text(json.dumps(openvex, indent=2), encoding="utf-8")
-    (out_dir / "vex.csaf.json").write_text(json.dumps(vex.to_csaf(openvex, scan.config["name"]), indent=2),
-                                           encoding="utf-8")
+    csaf = vex.to_csaf(openvex, scan.config["name"])
+    if csaf is not None:      # a clean project has nothing a CSAF VEX document may state
+        (out_dir / "vex.csaf.json").write_text(json.dumps(csaf, indent=2), encoding="utf-8")
     (out_dir / "sbom.cdx.json").write_text(json.dumps(sbom.to_cyclonedx(scan.components, scan.config["name"]), indent=2),
                                            encoding="utf-8")
     return ev
