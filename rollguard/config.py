@@ -9,6 +9,11 @@ from pathlib import Path
 DEFAULTS: dict = {
     "name": None,
     "internet_facing": False,
+    "scan": {
+        "default_excludes": True, # leave out examples, docs, fixtures, vendored and package store directories
+        "include": [],            # relative directories to scan although a default or "exclude" leaves them out
+        "exclude": [],            # more directory names or relative paths to leave out
+    },
     "test_command": None,         # list of argv; auto-detected when null
     "test_timeout": 1800,         # seconds the test command may run before the step fails
     "install": True,              # install dependencies before running tests; false leaves the venv empty
