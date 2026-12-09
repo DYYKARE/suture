@@ -35,6 +35,7 @@ class Component:
     kind: str = "package"       # package | base-image | os-package
     dev: bool = False
     image: str = ""             # for os-package: the image it lives in
+    also_declared: list[dict] = field(default_factory=list)  # other {"source", "line"} pinning the same version
 
     @property
     def purl(self) -> str:
@@ -139,14 +140,13 @@ def _pep508(entry: str, rel: str, line: int, dev: bool) -> Component | None:
                      source=rel, spec=spec, line=line, dev=dev)
 
 
-def parse_pyproject(path: Path, root: Path) -> list[Component]:
-    """Read PEP 621 [project] dependencies and [project.optional-dependencies] with a line parser.
+def pyproject_entries(path: Path) -> list[tuple[int, str, bool]]:
+    """(line, requirement string, optional?) for each PEP 621 dependency in a pyproject.toml.
 
-    No tomllib, so Python 3.10 works. Optional dependency groups are reported with dev=True.
-    Each entry keeps the line its string starts on, so a planner can find it later.
+    Reads [project] dependencies and [project.optional-dependencies] with a line parser,
+    so Python 3.10 works without tomllib. The line is the one the string starts on.
     """
-    rel = path.relative_to(root).as_posix()
-    out: list[Component] = []
+    out: list[tuple[int, str, bool]] = []
     table, in_array, dev = "", False, False
     for i, raw in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
         if not in_array:
@@ -167,14 +167,16 @@ def parse_pyproject(path: Path, root: Path) -> list[Component]:
             in_array = True
             raw = raw[raw.index("[", raw.index("=")) + 1:]
         _, strings, closed = _toml_line(raw)
-        for entry in strings:
-            c = _pep508(entry, rel, i, dev)
-            if c:
-                out.append(c)
+        out += [(i, entry, dev) for entry in strings]
         if closed:
             in_array = False
     return out
 
+
+def parse_pyproject(path: Path, root: Path) -> list[Component]:
+    """Components for PEP 621 dependencies. Optional dependency groups are reported with dev=True."""
+    rel = path.relative_to(root).as_posix()
+    return [c for c in (_pep508(entry, rel, line, dev) for line, entry, dev in pyproject_entries(path)) if c]
 
 def parse_poetry_lock(path: Path, root: Path) -> list[Component]:
     out, cur = [], None
@@ -394,8 +396,34 @@ def inventory(root: Path, use_syft: bool | None = None) -> list[Component]:
     # de-duplicate (requirements.txt -r includes can repeat a line)
     uniq: dict[str, Component] = {}
     for c in comps:
-        uniq.setdefault(c.key, c)
-    return list(uniq.values())
+        first = uniq.setdefault(c.key, c)
+        if first is not c and Path(c.source).name == "pyproject.toml" and c.line != first.line:
+            # the same pin twice in one pyproject.toml: one component, both lines edited together
+            first.also_declared.append({"source": c.source, "line": c.line})
+    return fold_pyproject_pins(list(uniq.values()))
+
+
+def fold_pyproject_pins(comps: list[Component]) -> list[Component]:
+    """One component per package and version when requirements*.txt and pyproject.toml pin the same thing.
+
+    A pyproject.toml pin whose package and version are also pinned by a requirements*.txt in the
+    same directory is folded into that component's `also_declared`, so it is matched and reported
+    once, and the planner edits both declaration sites together. Different versions stay separate.
+    """
+    reqs: dict[tuple[str, str, str], Component] = {}
+    for c in comps:
+        name = Path(c.source).name
+        if c.ecosystem == "PyPI" and c.version and name.startswith("requirements") and name.endswith(".txt"):
+            reqs.setdefault((Path(c.source).parent.as_posix(), normalize_pypi(c.name), c.version), c)
+    out = []
+    for c in comps:
+        if c.ecosystem == "PyPI" and c.version and Path(c.source).name == "pyproject.toml":
+            twin = reqs.get((Path(c.source).parent.as_posix(), normalize_pypi(c.name), c.version))
+            if twin is not None:
+                twin.also_declared.append({"source": c.source, "line": c.line})
+                continue
+        out.append(c)
+    return out
 
 
 _PURL_ECO = {"pypi": "PyPI", "npm": "npm", "golang": "Go", "maven": "Maven", "cargo": "crates.io",

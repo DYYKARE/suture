@@ -16,6 +16,7 @@ import uuid
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
+from . import sbom
 from .dockerimg import docker_available
 
 TAIL = 1500
@@ -76,7 +77,8 @@ class Verifier:
         self.project = Path(project)
         self.cfg = cfg
         self.kind = "python" if any(self.project.glob("requirements*.txt")) else \
-            "node" if (self.project / "package.json").exists() else "other"
+            "node" if (self.project / "package.json").exists() else \
+            "python" if self._pyproject_deps() else "other"
         self.venv = self.project / ".suture-venv"
         smoke = cfg["smoke"]
         dockerfile = self.project / smoke.get("dockerfile", "Dockerfile")
@@ -86,6 +88,16 @@ class Verifier:
         self.npm = shutil.which("npm") or "npm"
 
     # ------------------------------------------------------------- helpers
+    def _pyproject_deps(self) -> list[str]:
+        """PEP 621 dependency strings (optional groups too, since tests often need them).
+
+        Entries starting with "-" are dropped so none can be read by pip as an option.
+        """
+        path = self.project / "pyproject.toml"
+        if not path.is_file():
+            return []
+        return [e.strip() for _, e, _ in sbom.pyproject_entries(path) if e.strip() and not e.strip().startswith("-")]
+
     @property
     def python(self) -> str:
         sub = "Scripts/python.exe" if os.name == "nt" else "bin/python"
@@ -104,9 +116,14 @@ class Verifier:
                 r = _run("venv", [sys.executable, "-m", "venv", str(self.venv)], self.project, 300)
                 if not r.ok:
                     return r
-            req = sorted(self.project.glob("requirements*.txt"))[0].name
-            return _run("install", [self.python, "-m", "pip", "install", "-q", "--disable-pip-version-check",
-                                    "--no-input", "-r", req], self.project, 900)
+            pip = [self.python, "-m", "pip", "install", "-q", "--disable-pip-version-check", "--no-input"]
+            reqs = sorted(self.project.glob("requirements*.txt"))
+            # pyproject.toml's declared dependencies are installed too, without building the project,
+            # so a pin edited there is really installed and tested, next to requirements or alone
+            argv = (["-r", reqs[0].name] if reqs else []) + self._pyproject_deps()
+            if not argv:
+                return None
+            return _run("install", pip + argv, self.project, 900)
         if self.kind == "node":
             return _run("install", [self.npm, "install", "--no-audit", "--no-fund", "--loglevel=error"],
                         self.project, 900)
