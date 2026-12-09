@@ -135,7 +135,7 @@ def cmd_report(a) -> int:
     _, _, fetcher, res = _scan(a)
     p = planmod.build_plan(res, fetcher)
     report.write_all(a.out_dir, res, p, offline=a.offline)
-    print(f"wrote {a.out_dir}/report.md, evidence.json, vex.openvex.json, sbom.cdx.json")
+    print(f"wrote {a.out_dir}/report.md, evidence.json, vex.openvex.json, vex.csaf.json, sbom.cdx.json")
     return 0
 
 
